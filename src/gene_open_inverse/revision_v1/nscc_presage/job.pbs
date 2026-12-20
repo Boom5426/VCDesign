@@ -1,0 +1,42 @@
+#!/bin/bash
+#PBS -q normal
+#PBS -P PROJECT_ID
+#PBS -j oe
+#
+# Generic CPU or GPU job for the PRESAGE revision run. submit.sh sets -N, the resources, -o and passes
+# RUN_DIR and NGPUS. The command in $RUN_DIR/run.sh runs inside the NGC container.
+set -euo pipefail
+: "${RUN_DIR:?RUN_DIR must be passed with qsub -v}"
+NGPUS="${NGPUS:-0}"
+source "$RUN_DIR/env.sh"
+cd "$RUN_DIR"
+diag() { echo "\$ $*"; "$@" 2>&1 || echo "[diag exit $?]"; }
+{
+  diag date -Is
+  diag hostname
+  echo "PBS_JOBID=${PBS_JOBID:-} RUN_DIR=$RUN_DIR"
+  diag nproc
+  diag free -g
+  if (( NGPUS > 0 )); then
+    diag nvidia-smi --query-gpu=index,name,memory.total,driver_version --format=csv
+  fi
+  diag stat -c "%n %s bytes, mtime %Y" "$SIF"
+} > environment.txt 2>&1
+set +u
+module purge
+module load apptainer
+set -u
+echo "\$ apptainer --version: $(apptainer --version)" >> environment.txt
+GPU_FLAG=()
+if (( NGPUS > 0 )); then GPU_FLAG=(--nv); fi
+start=$(date +%s)
+echo "start $(date -Is)"
+set +e
+apptainer exec "${GPU_FLAG[@]}" --env RUN_DIR="$RUN_DIR",PYTHONUNBUFFERED=1 "$SIF" bash "$RUN_DIR/run.sh"
+rc=$?
+set -e
+end=$(date +%s)
+printf '{"exit_code": %d, "start_epoch": %d, "end_epoch": %d, "elapsed_s": %d, "pbs_jobid": "%s"}\n' \
+  "$rc" "$start" "$end" "$((end - start))" "${PBS_JOBID:-}" > exit.json
+echo "end $(date -Is) exit=$rc elapsed=$((end - start))s"
+exit "$rc"

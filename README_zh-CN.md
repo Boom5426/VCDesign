@@ -16,7 +16,7 @@
 <p><strong>排序真正值得做的实验，而不只是识别干预身份。</strong></p>
 
 <p>
-  <a href="https://boom5426.github.io/VCDesign-CED/">🌐 项目主页</a> ·
+  <a href="https://boom5426.github.io/VCDesign/">🌐 项目主页</a> ·
   <a href="#快速开始">🚀 快速开始</a> ·
   <a href="#从预测到设计">🧭 工作原理</a> ·
   <a href="https://huggingface.co/datasets/Boom5426/VCDesign">🤗 数据</a> ·
@@ -68,8 +68,8 @@
 **需要 Python 3.11。** 仓库自带的 demo 使用合成数据，不会下载真实生物数据。
 
 ~~~bash
-git clone https://github.com/Boom5426/VCDesign-CED.git
-cd VCDesign-CED
+git clone https://github.com/Boom5426/VCDesign.git
+cd VCDesign
 python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e ".[model,data,dev]"
@@ -96,12 +96,10 @@ STRING + MAP-KG 候选特征 ─────────► ridge effect predict
 
 ### 外部评审后的两处修正
 
-提交版实现中有两处缺陷由审稿人指出，这里已修正。
+外部评审发现最初发布的实现中有两处缺陷，这里已修正。
 
-- **ridge penalty selection。** 提交版按行号切交叉验证折，并在切折之前用全部行拟合一个 response basis。一个基因若在多个训练环境中都有行，就可能同时落在折的两侧，而被留出的响应也参与了重建其自身预测的那个基空间。`src/gene_open_inverse/revision_v1/grouped_fit.py` 改为按基因身份切折，并在每折内部重新拟合 basis；`four_context_v1.predictors.fit` 默认使用它，传 `selection="frozen"` 可复现提交版的选择。在论文用到的候选池上所选 penalty 不变，因此已报告的数字不受影响；`revision_v1/test_grouped_fit.py` 在一个合成池上显示提交版切法会让 173 个基因身份跨折，修正后为 0。
-- **fusion normalization。** 两个分支按 query 行、在传入矩阵的全部列上标准化，在论文运行中就是整个打分候选池，而不是其中被评价的子集。代码一直如此，是提交版论文中的公式描述不准确，修订版已按实现写明；`four_context_v1.evaluate.fuse` 的文档字符串现在写明了在哪个池上标准化。`paper/` 下的 PDF 仍是此前的构建。
-
-`release/VCDesign_ICLR2027_code/` 保持为提交时的代码，未作改动，便于对照。
+- **ridge penalty selection。** 最初按行号切交叉验证折，并在切折之前用全部行拟合一个 response basis。一个基因若在多个训练环境中都有行，就可能同时落在折的两侧，而被留出的响应也参与了重建其自身预测的那个基空间。`src/gene_open_inverse/revision_v1/grouped_fit.py` 改为按基因身份切折，并在每折内部重新拟合 basis；`four_context_v1.predictors.fit` 默认使用它，传 `selection="frozen"` 可复现最初的选择。在论文用到的候选池上所选 penalty 不变，因此已报告的数字不受影响；`revision_v1/test_grouped_fit.py` 在一个合成池上显示最初的切法会让 173 个基因身份跨折，修正后为 0。
+- **fusion normalization。** 两个分支按 query 行、在传入矩阵的全部列上标准化，在论文运行中就是整个打分候选池，而不是其中被评价的子集。代码一直如此，是早期草稿中的公式描述不准确，修订版已按实现写明；`four_context_v1.evaluate.fuse` 的文档字符串现在写明了在哪个池上标准化。
 
 ## 🌍 评价环境
 

@@ -18,7 +18,7 @@
 
 
 <p>
-  <a href="https://boom5426.github.io/VCDesign-CED/">🌐 Project website</a> ·
+  <a href="https://boom5426.github.io/VCDesign/">🌐 Project website</a> ·
   <a href="#quick-start">🚀 Quick start</a> ·
   <a href="#how-it-works">🧭 How it works</a> ·
   <a href="https://huggingface.co/datasets/Boom5426/VCDesign">🤗 Data</a> ·
@@ -70,6 +70,8 @@ Both routes use the same downstream decision interface: a candidate pool, an exp
 
 - In three held-out cellular contexts, masking candidate responses from the CED atlas gives a pooled paired BU@20 gain of `+0.0492` over the same base scorer and, among 20 selections, `1.11` more top-5% candidates on average.
 - When candidate responses have been measured in other contexts, direct profile retrieval scores higher than VCDesign-CED (pooled BU@20 `0.675` versus `0.508`).
+- A non-learned average over a candidate's STRING neighbours ranks above the learned effect map on single-gene targets, at every neighbourhood size from 1 to 200 (pooled BU@20 `0.530` versus `0.499`). On programme targets the two are indistinguishable.
+- Response-prediction accuracy does not track decision quality: a matched-capacity forward model that fits held-out responses as well as the ridge ranks candidates far worse, and within the neighbour family better fit comes with worse ranking.
 - Response masking applies to the CED atlas, not to all prior supervision: the fixed base scorer was trained on 68% of masked candidate identities. The manuscript also reports a base-scorer-unseen subset and a locked K562 identity test.
 
 These are retrospective results for transcriptomic directional prioritization, not prospective evidence of improved biological endpoints. The unit-direction held-context configuration was selected on the same evaluation pools and fixed before external baselines were run; the K562 configuration was fixed before its locked split was scored.
@@ -81,8 +83,8 @@ These are retrospective results for transcriptomic directional prioritization, n
 **Python 3.11 is required.** The bundled demo is synthetic and does not download biological data.
 
 ```bash
-git clone https://github.com/Boom5426/VCDesign-CED.git
-cd VCDesign-CED
+git clone https://github.com/Boom5426/VCDesign.git
+cd VCDesign
 python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e ".[model,data,dev]"
@@ -123,16 +125,28 @@ The deployment candidate's measured response is never an input. Candidates missi
 
 ### Corrections made after external review
 
-Two defects in the submitted implementation were reported by a reviewer and are corrected here.
+External review found two defects in the implementation as first released. Both are corrected here.
 
-- **Ridge penalty selection.** The submitted selection cut cross-validation folds over row indices and fitted one response basis over every row before the folds were cut. A gene with rows in several training contexts could therefore sit on both sides of a fold, and held-out responses shaped the basis their own prediction was reconstructed in. `src/gene_open_inverse/revision_v1/grouped_fit.py` cuts folds over gene identities and refits the basis inside each fold, and `four_context_v1.predictors.fit` uses it by default. `selection="frozen"` reproduces the submitted selection. On every pool checked, the three held-out contexts of the main analysis with their masking folds and the K562 pool of the vocabulary-size curve, the selected penalty is unchanged, so those numbers stand. The held-out cosine recorded during selection changes because it is measured on gene folds, and each selection record names the selection that produced it. The K562 Candidate Effect Distillation entry point keeps the submitted selection; its pool has one row per gene, so its folds are already gene folds, but its basis is fitted before the folds are cut. `revision_v1/test_grouped_fit.py` shows the submitted folds splitting 173 gene identities on a synthetic pool where the corrected folds split none.
-- **Fusion normalization.** The two branches are standardized per query row over every column they are given, which in the published runs is the whole scored pool rather than the evaluated subset of it. The code always did this; the submitted manuscript equation described it imprecisely, and the revision states it as implemented. `four_context_v1.evaluate.fuse` now says which pool it standardizes over. The PDF in `paper/` is the earlier build.
+- **Ridge penalty selection.** The original selection cut cross-validation folds over row indices and fitted one response basis over every row before the folds were cut. A gene with rows in several training contexts could therefore sit on both sides of a fold, and held-out responses shaped the basis their own prediction was reconstructed in. `src/gene_open_inverse/revision_v1/grouped_fit.py` cuts folds over gene identities and refits the basis inside each fold, and `four_context_v1.predictors.fit` uses it by default. `selection="frozen"` reproduces the original selection. On every pool checked, the three held-out contexts of the main analysis with their masking folds and the K562 pool of the vocabulary-size curve, the selected penalty is unchanged, so those numbers stand. The held-out cosine recorded during selection changes because it is measured on gene folds, and each selection record names the selection that produced it. The K562 Candidate Effect Distillation entry point keeps the original selection; its pool has one row per gene, so its folds are already gene folds, but its basis is fitted before the folds are cut. `revision_v1/test_grouped_fit.py` shows the original folds splitting 173 gene identities on a synthetic pool where the corrected folds split none.
+- **Fusion normalization.** The two branches are standardized per query row over every column they are given, which in the published runs is the whole scored pool rather than the evaluated subset of it. The code always did this; an earlier draft of the manuscript described it imprecisely, and the paper states it as implemented. `four_context_v1.evaluate.fuse` now says which pool it standardizes over.
 
 The fusion normalization is also available as an option. `four_context_v1.evaluate.fuse(base, effect, standardize_over=mask)` standardizes both branches over the columns selected by a boolean mask or an index array only, and returns 0.0 elsewhere, so those columns must not be graded. `python -m gene_open_inverse.open_vocab_generalization_v1.poolsize --packs PACKS --output OUT --standardize subset` does the same inside every subsample of the vocabulary-size curve. The defaults, `standardize_over=None` and `--standardize pool`, are the computation described above and reproduce the published numbers. Tests 61 to 63 in `four_context_v1/test_protocol.py` cover the option.
 
 The protocol checks in `revision_v1`, `external_baselines_v1` and `open_vocab_generalization_v1` now fail their test under pytest when they do not hold; before, only their standalone runners reported a failure. `requirements-cpu.txt` installs the CPU build of PyTorch.
 
-`release/VCDesign_ICLR2027_code/` is the code as submitted and is left unchanged, so the two versions can be compared.
+### Controls, baselines and robustness analyses
+
+`src/gene_open_inverse/revision_v1/` holds the analyses of the paper's Appendix G: the STRING-kNN
+neighbourhood curve, programme and disease-signature targets, the matched-capacity forward model,
+community-aware masking, MAP-KG and GenePT knowledge baselines, STATE and PRESAGE as external
+effect models, utility sensitivity, base-scorer seeds and the strict-protocol rerun of the
+headline. `src/gene_open_inverse/knowledge_baselines_v1/` holds the non-learned STRING-kNN scorer
+they compare against, and the availability router.
+
+Each analysis reruns a frozen code path and gates on reproducing its recorded number before
+reporting a new one, so a gate failure means the inputs are not the ones the paper used. They read
+run outputs that are not part of this repository; pass their locations on the command line, or in
+the `VCDESIGN_*` environment variables that the two cluster-side scripts document.
 
 ## 🌍 Evaluation contexts
 
@@ -201,7 +215,8 @@ src/gene_open_inverse/
 ├── four_context_v1/                   K562/RPE1/HepG2/Jurkat data contracts
 ├── external_baselines_v1/             comparator adapters and reporting
 ├── open_vocab_generalization_v1/      masking and open-vocabulary analyses
-├── revision_v1/                       corrections made after external review
+├── knowledge_baselines_v1/            STRING-kNN and availability routing (non-learned)
+├── revision_v1/                       Appendix G controls, baselines and robustness analyses
 └── model/                             knowledge features and model components
 
 configs/                               portable paper-run configuration

@@ -7,7 +7,9 @@ src/gene_open_inverse/
 ├── four_context_v1/                   K562/RPE1/HepG2/Jurkat data contracts
 ├── external_baselines_v1/             comparator adapters and reporting
 ├── open_vocab_generalization_v1/      masking and open-vocabulary analyses
-├── revision_v1/                       gene-grouped ridge penalty selection (the default)
+├── knowledge_baselines_v1/            STRING-kNN and availability routing (non-learned)
+├── revision_v1/                       gene-grouped ridge penalty selection (the default) and
+│                                      the Appendix G controls, baselines and robustness analyses
 └── model/                             frozen knowledge features and model components
 
 configs/                               portable asset paths and paper-run configuration
@@ -26,6 +28,10 @@ paper/                                 final manuscript PDF
 | Candidate Effect Distillation | `python3 -m gene_open_inverse.candidate_effect_distillation_v1.run` |
 | Four-context processing | `python3 -m gene_open_inverse.four_context_v1.build` |
 | External-baseline reports | `python3 -m gene_open_inverse.external_baselines_v1.tables` |
+| STRING-kNN across neighbourhood size | `python3 -m gene_open_inverse.revision_v1.knn_curve` |
+| Programme and disease-signature targets | `python3 -m gene_open_inverse.revision_v1.programme_targets`, `.disease_targets` |
+| Matched-capacity forward baseline | `python3 -m gene_open_inverse.revision_v1.forward_baseline` |
+| Community-aware masking | `python3 -m gene_open_inverse.revision_v1.community_masking` |
 
 Use explicit input and new output paths for all long-running stages. The complete
 command sequence is in [REPRODUCE.md](REPRODUCE.md).
