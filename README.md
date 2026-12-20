@@ -136,11 +136,11 @@ The protocol checks in `revision_v1`, `external_baselines_v1` and `open_vocab_ge
 
 ### Controls, baselines and robustness analyses
 
-`src/gene_open_inverse/revision_v1/` holds the analyses of the paper's Appendix G: the STRING-kNN
+`src/gene_open_inverse/revision_v1/` holds the analyses of the paper's Appendix G (the STRING-kNN
 neighbourhood curve, programme and disease-signature targets, the matched-capacity forward model,
-community-aware masking, MAP-KG and GenePT knowledge baselines, STATE and PRESAGE as external
-effect models, utility sensitivity, base-scorer seeds and the strict-protocol rerun of the
-headline. `src/gene_open_inverse/knowledge_baselines_v1/` holds the non-learned STRING-kNN scorer
+community-aware masking, MAP-KG and GenePT knowledge baselines, base-scorer seeds and the
+strict-protocol rerun of the headline) and the STATE and PRESAGE comparisons of Appendix D. It also
+holds a utility-sensitivity analysis that the paper does not report. `src/gene_open_inverse/knowledge_baselines_v1/` holds the non-learned STRING-kNN scorer
 they compare against, and the availability router.
 
 Each analysis reruns a frozen code path and gates on reproducing its recorded number before
@@ -216,7 +216,7 @@ src/gene_open_inverse/
 ├── external_baselines_v1/             comparator adapters and reporting
 ├── open_vocab_generalization_v1/      masking and open-vocabulary analyses
 ├── knowledge_baselines_v1/            STRING-kNN and availability routing (non-learned)
-├── revision_v1/                       Appendix G controls, baselines and robustness analyses
+├── revision_v1/                       Appendix D and G controls, baselines and robustness analyses
 └── model/                             knowledge features and model components
 
 configs/                               portable paper-run configuration
