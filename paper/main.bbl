@@ -1,0 +1,517 @@
+\begin{thebibliography}{50}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Adduri et~al.(2026)Adduri, Gautam, Bevilacqua, Naghipourfar, Imran,
+  Shah, Teyssier, Verma, Carpenter, Eraslan, Chalissery, Ilango, Subramanyam,
+  Ricci-Tam, Nagaraj, Winters, Dong, Fellinger, Krejci, Burckstummer,
+  Tirukkovular, Sullivan, Plosky, Youngblut, Leskovec, Gilbert, Konermann, Hsu,
+  Dobin, Burke, Goodarzi, and Roohani]{state2026}
+Abhinav~K. Adduri, Dhruv Gautam, Beatrice Bevilacqua, Mohsen Naghipourfar,
+  Alishba Imran, Rohan Shah, Noam Teyssier, Rishi Verma, Christopher Carpenter,
+  Basak Eraslan, Francis Chalissery, Rajesh Ilango, Vishvak Subramanyam, Chiara
+  Ricci-Tam, Sanjay Nagaraj, Aidan Winters, Mingze Dong, Stefanie Fellinger,
+  Adam Krejci, Tilmann Burckstummer, Sravya Tirukkovular, Jeremy Sullivan,
+  Brian~S. Plosky, Nicholas~D. Youngblut, Jure Leskovec, Luke~A. Gilbert,
+  Silvana Konermann, Patrick~D. Hsu, Alexander Dobin, Dave~P. Burke, Hani
+  Goodarzi, and Yusuf~H. Roohani.
+\newblock Predicting cellular responses to perturbation across diverse contexts
+  with {State}.
+\newblock \emph{Cell}, 189\penalty0 (19):\penalty0 5914--5931.e20, 2026.
+\newblock \doi{10.1016/j.cell.2026.07.052}.
+
+\bibitem[Ahlmann-Eltze et~al.(2025)Ahlmann-Eltze, Huber, and
+  Anders]{ahlmanneltze2025}
+Constantin Ahlmann-Eltze, Wolfgang Huber, and Simon Anders.
+\newblock Deep-learning-based gene perturbation effect prediction does not yet
+  outperform simple linear baselines.
+\newblock \emph{Nature Methods}, 22\penalty0 (8):\penalty0 1657--1661, 2025.
+\newblock \doi{10.1038/s41592-025-02772-6}.
+
+\bibitem[Benjamini \& Hochberg(1995)Benjamini and Hochberg]{benjamini1995fdr}
+Yoav Benjamini and Yosef Hochberg.
+\newblock Controlling the false discovery rate: A practical and powerful
+  approach to multiple testing.
+\newblock \emph{Journal of the Royal Statistical Society Series B: Statistical
+  Methodology}, 57\penalty0 (1):\penalty0 289--300, 1995.
+\newblock \doi{10.1111/j.2517-6161.1995.tb02031.x}.
+
+\bibitem[Brahmana et~al.(2026)Brahmana, Hopper, Lee, and
+  Cho]{brahmana2026nudge}
+Ferio Brahmana, Corbin Hopper, Woojeong Lee, and Kwang-Hyun Cho.
+\newblock Uncovering minimal control of cell fate by natural dynamics.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 123\penalty0
+  (38):\penalty0 e2604777123, 2026.
+\newblock \doi{10.1073/pnas.2604777123}.
+
+\bibitem[Bunne et~al.(2023)Bunne, Stark, Gut, del Castillo, Levesque, Lehmann,
+  Pelkmans, Krause, and Rätsch]{bunne2023cellot}
+Charlotte Bunne, Stefan~G. Stark, Gabriele Gut, Jacobo~Sarabia del Castillo,
+  Mitch Levesque, Kjong-Van Lehmann, Lucas Pelkmans, Andreas Krause, and Gunnar
+  Rätsch.
+\newblock Learning single-cell perturbation responses using neural optimal
+  transport.
+\newblock \emph{Nature Methods}, 20\penalty0 (11):\penalty0 1759--1768, 2023.
+\newblock \doi{10.1038/s41592-023-01969-x}.
+
+\bibitem[Bunne et~al.(2024)Bunne, Roohani, Rosen, Gupta, Zhang, Roed,
+  Alexandrov, AlQuraishi, Brennan, Burkhardt, Califano, Cool, Dernburg, Ewing,
+  Fox, Haury, Herr, Horvitz, Hsu, Jain, Johnson, Kalil, Kelley, Kelley,
+  Kreshuk, Mitchison, Otte, Shendure, Sofroniew, Theis, Theodoris, Upadhyayula,
+  Valer, Wang, Xing, Yeung-Levy, Zitnik, Karaletsos, Regev, Lundberg, Leskovec,
+  and Quake]{bunne2024aivc}
+Charlotte Bunne, Yusuf Roohani, Yanay Rosen, Ankit Gupta, Xikun Zhang, Marcel
+  Roed, Theo Alexandrov, Mohammed AlQuraishi, Patricia Brennan, Daniel~B.
+  Burkhardt, Andrea Califano, Jonah Cool, Abby~F. Dernburg, Kirsty Ewing,
+  Emily~B. Fox, Matthias Haury, Amy~E. Herr, Eric Horvitz, Patrick~D. Hsu,
+  Viren Jain, Gregory~R. Johnson, Thomas Kalil, David~R. Kelley, Shana~O.
+  Kelley, Anna Kreshuk, Tim Mitchison, Stephani Otte, Jay Shendure, Nicholas~J.
+  Sofroniew, Fabian Theis, Christina~V. Theodoris, Srigokul Upadhyayula, Marc
+  Valer, Bo~Wang, Eric Xing, Serena Yeung-Levy, Marinka Zitnik, Theofanis
+  Karaletsos, Aviv Regev, Emma Lundberg, Jure Leskovec, and Stephen~R. Quake.
+\newblock How to build the virtual cell with artificial intelligence:
+  Priorities and opportunities.
+\newblock \emph{Cell}, 187\penalty0 (25):\penalty0 7045--7063, 2024.
+\newblock \doi{10.1016/j.cell.2024.11.015}.
+
+\bibitem[Cao et~al.(2025)Cao, Guo, Li, Zhang, Lu, Gu, Guo, and
+  Gao]{cascade2025}
+Zhi-Jie Cao, Tianzi Guo, Cheng Li, Fan Zhang, Ping Lu, Chan Gu, Fan Guo, and
+  Ge~Gao.
+\newblock Causality-oriented regulatory inference and rational transcriptomic
+  reprogramming design with {CASCADE}.
+\newblock \emph{bioRxiv}, 2025.
+\newblock \doi{10.1101/2025.11.20.689377}.
+
+\bibitem[Chen \& Zou(2024)Chen and Zou]{chen2024genept}
+Yiqun Chen and James Zou.
+\newblock Simple and effective embedding model for single-cell biology built
+  from {ChatGPT}.
+\newblock \emph{Nature Biomedical Engineering}, 9\penalty0 (4):\penalty0
+  483--493, 2024.
+\newblock \doi{10.1038/s41551-024-01284-6}.
+
+\bibitem[Cui et~al.(2024)Cui, Wang, Maan, Pang, Luo, Duan, and
+  Wang]{cui2024scgpt}
+Haotian Cui, Chloe Wang, Hassaan Maan, Kuan Pang, Fengning Luo, Nan Duan, and
+  Bo~Wang.
+\newblock {scGPT}: toward building a foundation model for single-cell
+  multi-omics using generative {AI}.
+\newblock \emph{Nature Methods}, 21\penalty0 (8):\penalty0 1470--1480, 2024.
+\newblock \doi{10.1038/s41592-024-02201-0}.
+
+\bibitem[DeMeo et~al.(2025)DeMeo, Nesbitt, Miller, Burkhardt, Lipchina, Fu,
+  Holderrieth, Kim, Kolchenko, Szalata, Gupta, Kerr, Pfefer, Rojas-Rodriguez,
+  Kuppassani, Kruidenier, Doshi, Zamanighomi, Collins, Shalek, Theis, and
+  Cortes]{demeo2025adlf}
+Benjamin DeMeo, Charlotte Nesbitt, Samuel~A. Miller, Daniel~B. Burkhardt, Inna
+  Lipchina, Doris Fu, Peter Holderrieth, David Kim, Sergey Kolchenko, Artur
+  Szalata, Ishan Gupta, Christine Kerr, Thomas Pfefer, Raziel Rojas-Rodriguez,
+  Sunil Kuppassani, Laurens Kruidenier, Parul~B. Doshi, Mahdi Zamanighomi,
+  James~J. Collins, Alex~K. Shalek, Fabian~J. Theis, and Mauricio Cortes.
+\newblock Active learning framework leveraging transcriptomics identifies
+  modulators of disease phenotypes.
+\newblock \emph{Science}, 390\penalty0 (6776):\penalty0 eadi8577, 2025.
+\newblock \doi{10.1126/science.adi8577}.
+
+\bibitem[Feng et~al.(2026)Feng, Zhao, Zhang, Liu, Chen, Quan, Fu, Zhang, Wang,
+  Zhang, and Xie]{feng2026mapkg}
+Jinghao Feng, Ziheng Zhao, Xiaoman Zhang, Mingfei Liu, Jingyi Chen, Xingran
+  Quan, Boyang Fu, Jian Zhang, Yanfeng Wang, Ya~Zhang, and Weidi Xie.
+\newblock A knowledge-driven framework for predicting single-cell responses for
+  unprofiled drugs.
+\newblock \emph{Nature Machine Intelligence}, 8\penalty0 (9):\penalty0
+  1478--1491, 2026.
+\newblock \doi{10.1038/s42256-026-01286-w}.
+
+\bibitem[Gonzalez et~al.(2026)Gonzalez, Lin, Herath, Veselkov, Bronstein, and
+  Zitnik]{gonzalez2026pdgrapher}
+Guadalupe Gonzalez, Xiang Lin, Isuru Herath, Kirill Veselkov, Michael
+  Bronstein, and Marinka Zitnik.
+\newblock Combinatorial prediction of therapeutic perturbations using causally
+  inspired neural networks.
+\newblock \emph{Nature Biomedical Engineering}, 10\penalty0 (5):\penalty0
+  1008--1025, 2026.
+\newblock \doi{10.1038/s41551-025-01481-x}.
+
+\bibitem[Halko et~al.(2011)Halko, Martinsson, and Tropp]{halko2011}
+N.~Halko, P.~G. Martinsson, and J.~A. Tropp.
+\newblock Finding structure with randomness: Probabilistic algorithms for
+  constructing approximate matrix decompositions.
+\newblock \emph{SIAM Review}, 53\penalty0 (2):\penalty0 217--288, 2011.
+\newblock \doi{10.1137/090771806}.
+
+\bibitem[Han et~al.(2025)Han, Kim, Lee, and Cho]{pairing2025}
+Younghyun Han, Hyunjin Kim, Chun-Kyung Lee, and Kwang-Hyun Cho.
+\newblock Identifying an optimal perturbation to induce a desired cell state by
+  generative deep learning.
+\newblock \emph{Cell Systems}, 16\penalty0 (10):\penalty0 101405, 2025.
+\newblock \doi{10.1016/j.cels.2025.101405}.
+
+\bibitem[Huang et~al.(2023)Huang, Lopez, Hütter, Kudo, Rios, and
+  Regev]{huang2024iterpert}
+Kexin Huang, Romain Lopez, Jan-Christian Hütter, Takamasa Kudo, Antonio Rios,
+  and Aviv Regev.
+\newblock Sequential optimal experimental design of perturbation screens guided
+  by multi-modal priors.
+\newblock \emph{bioRxiv}, 2023.
+\newblock \doi{10.1101/2023.12.12.571389}.
+
+\bibitem[Järvelin \& Kekäläinen(2002)Järvelin and
+  Kekäläinen]{jarvelin2002ndcg}
+Kalervo Järvelin and Jaana Kekäläinen.
+\newblock Cumulated gain-based evaluation of {IR} techniques.
+\newblock \emph{ACM Transactions on Information Systems}, 20\penalty0
+  (4):\penalty0 422--446, 2002.
+\newblock \doi{10.1145/582415.582418}.
+
+\bibitem[Kamimoto et~al.(2023)Kamimoto, Stringa, Hoffmann, Jindal,
+  Solnica-Krezel, and Morris]{kamimoto2023celloracle}
+Kenji Kamimoto, Blerta Stringa, Christy~M. Hoffmann, Kunal Jindal, Lilianna
+  Solnica-Krezel, and Samantha~A. Morris.
+\newblock Dissecting cell identity via network inference and in silico gene
+  perturbation.
+\newblock \emph{Nature}, 614\penalty0 (7949):\penalty0 742--751, 2023.
+\newblock \doi{10.1038/s41586-022-05688-9}.
+
+\bibitem[Karpukhin et~al.(2020)Karpukhin, Oguz, Min, Lewis, Wu, Edunov, Chen,
+  and Yih]{karpukhin2020dpr}
+Vladimir Karpukhin, Barlas Oguz, Sewon Min, Patrick Lewis, Ledell Wu, Sergey
+  Edunov, Danqi Chen, and Wen-tau Yih.
+\newblock Dense passage retrieval for open-domain question answering.
+\newblock In \emph{Proceedings of the 2020 Conference on Empirical Methods in
+  Natural Language Processing (EMNLP)}, pp.\  6769--6781, 2020.
+\newblock \doi{10.18653/v1/2020.emnlp-main.550}.
+
+\bibitem[Lamb et~al.(2006)Lamb, Crawford, Peck, Modell, Blat, Wrobel, Lerner,
+  Brunet, Subramanian, Ross, Reich, Hieronymus, Wei, Armstrong, Haggarty,
+  Clemons, Wei, Carr, Lander, and Golub]{cmap}
+Justin Lamb, Emily~D. Crawford, David Peck, Joshua~W. Modell, Irene~C. Blat,
+  Matthew~J. Wrobel, Jim Lerner, Jean-Philippe Brunet, Aravind Subramanian,
+  Kenneth~N. Ross, Michael Reich, Haley Hieronymus, Guo Wei, Scott~A.
+  Armstrong, Stephen~J. Haggarty, Paul~A. Clemons, Ru~Wei, Steven~A. Carr,
+  Eric~S. Lander, and Todd~R. Golub.
+\newblock The {Connectivity} {Map}: Using gene-expression signatures to connect
+  small molecules, genes, and disease.
+\newblock \emph{Science}, 313\penalty0 (5795):\penalty0 1929--1935, 2006.
+\newblock \doi{10.1126/science.1132939}.
+
+\bibitem[Liang et~al.(2026)Liang, Yang, Wang, and Li]{revpert2026}
+Shiyang Liang, Cheng Yang, Jingjie Wang, and Yunqi Li.
+\newblock {RevPert}: predicting candidate drivers of transcriptomic state
+  transitions via gallery-native reverse perturbation.
+\newblock \emph{bioRxiv}, 2026.
+\newblock \doi{10.64898/2026.08.19.745674}.
+
+\bibitem[Liberzon et~al.(2015)Liberzon, Birger, Thorvaldsdóttir, Ghandi,
+  Mesirov, and Tamayo]{liberzon2015hallmark}
+Arthur Liberzon, Chet Birger, Helga Thorvaldsdóttir, Mahmoud Ghandi, Jill~P.
+  Mesirov, and Pablo Tamayo.
+\newblock The molecular signatures database hallmark gene set collection.
+\newblock \emph{Cell Systems}, 1\penalty0 (6):\penalty0 417--425, 2015.
+\newblock \doi{10.1016/j.cels.2015.12.004}.
+
+\bibitem[Lin et~al.(2023)Lin, Akin, Rao, Hie, Zhu, Lu, Smetanin, Verkuil,
+  Kabeli, Shmueli, dos Santos~Costa, Fazel-Zarandi, Sercu, Candido, and
+  Rives]{lin2023esm2}
+Zeming Lin, Halil Akin, Roshan Rao, Brian Hie, Zhongkai Zhu, Wenting Lu, Nikita
+  Smetanin, Robert Verkuil, Ori Kabeli, Yaniv Shmueli, Allan dos Santos~Costa,
+  Maryam Fazel-Zarandi, Tom Sercu, Salvatore Candido, and Alexander Rives.
+\newblock Evolutionary-scale prediction of atomic-level protein structure with
+  a language model.
+\newblock \emph{Science}, 379\penalty0 (6637):\penalty0 1123--1130, 2023.
+\newblock \doi{10.1126/science.ade2574}.
+
+\bibitem[Littman et~al.(2025)Littman, Levine, Maleki, Lee, Ermakov, Qiu, Wu,
+  Huang, Lopez, Scalia, Biancalani, Richmond, Regev, and
+  Hütter]{littman2025presage}
+Russell Littman, Jacob Levine, Sepideh Maleki, Yongju Lee, Vladimir Ermakov,
+  Lin Qiu, Alexander Wu, Kexin Huang, Romain Lopez, Gabriele Scalia, Tommaso
+  Biancalani, David Richmond, Aviv Regev, and Jan-Christian Hütter.
+\newblock Gene-embedding-based prediction and functional evaluation of
+  perturbation expression responses with {PRESAGE}.
+\newblock \emph{bioRxiv}, 2025.
+\newblock \doi{10.1101/2025.06.03.657653}.
+
+\bibitem[Loshchilov \& Hutter(2019)Loshchilov and Hutter]{loshchilov2019adamw}
+Ilya Loshchilov and Frank Hutter.
+\newblock Decoupled weight decay regularization.
+\newblock In \emph{International Conference on Learning Representations}, 2019.
+
+\bibitem[Lotfollahi et~al.(2019)Lotfollahi, Wolf, and
+  Theis]{lotfollahi2019scgen}
+Mohammad Lotfollahi, F.~Alexander Wolf, and Fabian~J. Theis.
+\newblock {scGen} predicts single-cell perturbation responses.
+\newblock \emph{Nature Methods}, 16\penalty0 (8):\penalty0 715--721, 2019.
+\newblock \doi{10.1038/s41592-019-0494-8}.
+
+\bibitem[Lotfollahi et~al.(2023)Lotfollahi, Klimovskaia~Susmelj, De~Donno,
+  Hetzel, Ji, Ibarra, Srivatsan, Naghipourfar, Daza, Martin, Shendure,
+  McFaline-Figueroa, Boyeau, Wolf, Yakubova, Günnemann, Trapnell, Lopez-Paz,
+  and Theis]{lotfollahi2023cpa}
+Mohammad Lotfollahi, Anna Klimovskaia~Susmelj, Carlo De~Donno, Leon Hetzel,
+  Yuge Ji, Ignacio~L Ibarra, Sanjay~R Srivatsan, Mohsen Naghipourfar, Riza~M
+  Daza, Beth Martin, Jay Shendure, Jose~L McFaline-Figueroa, Pierre Boyeau,
+  F~Alexander Wolf, Nafissa Yakubova, Stephan Günnemann, Cole Trapnell, David
+  Lopez-Paz, and Fabian~J Theis.
+\newblock Predicting cellular responses to complex perturbations in
+  high-throughput screens.
+\newblock \emph{Molecular Systems Biology}, 19\penalty0 (6), 2023.
+\newblock \doi{10.15252/msb.202211517}.
+
+\bibitem[Lyle et~al.(2023)Lyle, Mehrjou, Notin, Jesson, Bauer, Gal, and
+  Schwab]{lyle2023discobax}
+Clare Lyle, Arash Mehrjou, Pascal Notin, Andrew Jesson, Stefan Bauer, Yarin
+  Gal, and Patrick Schwab.
+\newblock {DiscoBAX}: Discovery of optimal intervention sets in genomic
+  experiment design.
+\newblock In \emph{International Conference on Machine Learning}, 2023.
+
+\bibitem[Mandi et~al.(2024)Mandi, Kotary, Berden, Mulamba, Bucarey, Guns, and
+  Fioretto]{mandi2024dfl}
+Jayanta Mandi, James Kotary, Senne Berden, Maxime Mulamba, Victor Bucarey, Tias
+  Guns, and Ferdinando Fioretto.
+\newblock Decision-focused learning: Foundations, {State} of the art, benchmark
+  and future opportunities.
+\newblock \emph{Journal of Artificial Intelligence Research}, 80:\penalty0
+  1623--1701, 2024.
+\newblock \doi{10.1613/jair.1.15320}.
+
+\bibitem[Mehrjou et~al.(2022)Mehrjou, Soleymani, Jesson, Notin, Gal, Bauer, and
+  Schwab]{mehrjou2022genedisco}
+Arash Mehrjou, Ashkan Soleymani, Andrew Jesson, Pascal Notin, Yarin Gal, Stefan
+  Bauer, and Patrick Schwab.
+\newblock {GeneDisco}: A benchmark for experimental design in drug discovery.
+\newblock In \emph{International Conference on Learning Representations}, 2022.
+
+\bibitem[Nadig et~al.(2025)Nadig, Replogle, Pogson, Murthy, McCarroll,
+  Weissman, Robinson, and O'Connor]{nadig2025}
+Ajay Nadig, Joseph~M. Replogle, Angela~N. Pogson, Mukundh Murthy, Steven~A.
+  McCarroll, Jonathan~S. Weissman, Elise~B. Robinson, and Luke~J. O'Connor.
+\newblock Transcriptome-wide analysis of differential expression in
+  perturbation atlases.
+\newblock \emph{Nature Genetics}, 57\penalty0 (5):\penalty0 1228--1237, 2025.
+\newblock \doi{10.1038/s41588-025-02169-3}.
+
+\bibitem[Peng et~al.(2026)Peng, Wang, Li, Wang, Xiao, and Zhou]{upert2026}
+Qiangwei Peng, Yuchuan Wang, Jianzhe Li, Xinyu Wang, Yao Xiao, and Peijie Zhou.
+\newblock Unbalanced perturbation dynamics for cell fate design.
+\newblock \emph{bioRxiv}, 2026.
+\newblock \doi{10.64898/2026.06.30.735555}.
+
+\bibitem[Perez et~al.(2018)Perez, Strub, De~Vries, Dumoulin, and
+  Courville]{perez2018film}
+Ethan Perez, Florian Strub, Harm De~Vries, Vincent Dumoulin, and Aaron
+  Courville.
+\newblock {FiLM}: Visual reasoning with a general conditioning layer.
+\newblock \emph{Proceedings of the AAAI Conference on Artificial Intelligence},
+  32\penalty0 (1), 2018.
+\newblock \doi{10.1609/aaai.v32i1.11671}.
+
+\bibitem[Rackham et~al.(2016)Rackham, Firas, Fang, Oates, Holmes, Knaupp,
+  Suzuki, Nefzger, Daub, Shin, Petretto, Forrest, Hayashizaki, Polo, Gough, and
+  {The FANTOM Consortium}]{rackham2016mogrify}
+Owen J~L Rackham, Jaber Firas, Hai Fang, Matt~E Oates, Melissa~L Holmes, Anja~S
+  Knaupp, Harukazu Suzuki, Christian~M Nefzger, Carsten~O Daub, Jay~W Shin,
+  Enrico Petretto, Alistair R~R Forrest, Yoshihide Hayashizaki, Jose~M Polo,
+  Julian Gough, and {The FANTOM Consortium}.
+\newblock A predictive computational framework for direct reprogramming between
+  human cell types.
+\newblock \emph{Nature Genetics}, 48\penalty0 (3):\penalty0 331--335, 2016.
+\newblock \doi{10.1038/ng.3487}.
+
+\bibitem[Radford et~al.(2021)Radford, Kim, Hallacy, Ramesh, Goh, Agarwal,
+  Sastry, Askell, Mishkin, Clark, Krueger, and Sutskever]{radford2021clip}
+Alec Radford, Jong~Wook Kim, Chris Hallacy, Aditya Ramesh, Gabriel Goh,
+  Sandhini Agarwal, Girish Sastry, Amanda Askell, Pamela Mishkin, Jack Clark,
+  Gretchen Krueger, and Ilya Sutskever.
+\newblock Learning transferable visual models from natural language
+  supervision.
+\newblock In \emph{International Conference on Machine Learning}, 2021.
+
+\bibitem[Replogle et~al.(2022)Replogle, Saunders, Pogson, Hussmann, Lenail,
+  Guna, Mascibroda, Wagner, Adelman, Lithwick-Yanai, Iremadze, Oberstrass,
+  Lipson, Bonnar, Jost, Norman, and Weissman]{replogle2022}
+Joseph~M. Replogle, Reuben~A. Saunders, Angela~N. Pogson, Jeffrey~A. Hussmann,
+  Alexander Lenail, Alina Guna, Lauren Mascibroda, Eric~J. Wagner, Karen
+  Adelman, Gila Lithwick-Yanai, Nika Iremadze, Florian Oberstrass, Doron
+  Lipson, Jessica~L. Bonnar, Marco Jost, Thomas~M. Norman, and Jonathan~S.
+  Weissman.
+\newblock Mapping information-rich genotype-phenotype landscapes with
+  genome-scale {Perturb}-seq.
+\newblock \emph{Cell}, 185\penalty0 (14):\penalty0 2559--2575.e28, 2022.
+\newblock \doi{10.1016/j.cell.2022.05.013}.
+
+\bibitem[Roohani et~al.(2024{\natexlab{a}})Roohani, Huang, and
+  Leskovec]{roohani2024gears}
+Yusuf Roohani, Kexin Huang, and Jure Leskovec.
+\newblock Predicting transcriptional outcomes of novel multigene perturbations
+  with {GEARS}.
+\newblock \emph{Nature Biotechnology}, 42\penalty0 (6):\penalty0 927--935,
+  2024{\natexlab{a}}.
+\newblock \doi{10.1038/s41587-023-01905-6}.
+
+\bibitem[Roohani et~al.(2024{\natexlab{b}})Roohani, Lee, Huang, Vora,
+  Steinhart, Huang, Marson, Liang, and Leskovec]{roohani2025biodiscoveryagent}
+Yusuf Roohani, Andrew Lee, Qian Huang, Jian Vora, Zachary Steinhart, Kexin
+  Huang, Alexander Marson, Percy Liang, and Jure Leskovec.
+\newblock {BioDiscoveryAgent}: An {AI} agent for designing genetic perturbation
+  experiments.
+\newblock \emph{arXiv preprint arXiv:2405.17631}, 2024{\natexlab{b}}.
+
+\bibitem[Subramanian et~al.(2017)Subramanian, Narayan, Corsello, Peck, Natoli,
+  Lu, Gould, Davis, Tubelli, Asiedu, Lahr, Hirschman, Liu, Donahue, Julian,
+  Khan, Wadden, Smith, Lam, Liberzon, Toder, Bagul, Orzechowski, Enache,
+  Piccioni, Johnson, Lyons, Berger, Shamji, Brooks, Vrcic, Flynn, Rosains,
+  Takeda, Hu, Davison, Lamb, Ardlie, Hogstrom, Greenside, Gray, Clemons,
+  Silver, Wu, Zhao, Read-Button, Wu, Haggarty, Ronco, Boehm, Schreiber, Doench,
+  Bittker, Root, Wong, and Golub]{lincs}
+Aravind Subramanian, Rajiv Narayan, Steven~M. Corsello, David~D. Peck, Ted~E.
+  Natoli, Xiaodong Lu, Joshua Gould, John~F. Davis, Andrew~A. Tubelli, Jacob~K.
+  Asiedu, David~L. Lahr, Jodi~E. Hirschman, Zihan Liu, Melanie Donahue, Bina
+  Julian, Mariya Khan, David Wadden, Ian~C. Smith, Daniel Lam, Arthur Liberzon,
+  Courtney Toder, Mukta Bagul, Marek Orzechowski, Oana~M. Enache, Federica
+  Piccioni, Sarah~A. Johnson, Nicholas~J. Lyons, Alice~H. Berger, Alykhan~F.
+  Shamji, Angela~N. Brooks, Anita Vrcic, Corey Flynn, Jacqueline Rosains,
+  David~Y. Takeda, Roger Hu, Desiree Davison, Justin Lamb, Kristin Ardlie,
+  Larson Hogstrom, Peyton Greenside, Nathanael~S. Gray, Paul~A. Clemons, Serena
+  Silver, Xiaoyun Wu, Wen-Ning Zhao, Willis Read-Button, Xiaohua Wu, Stephen~J.
+  Haggarty, Lucienne~V. Ronco, Jesse~S. Boehm, Stuart~L. Schreiber, John~G.
+  Doench, Joshua~A. Bittker, David~E. Root, Bang Wong, and Todd~R. Golub.
+\newblock A next generation {Connectivity} {Map}: {L1000} platform and the
+  first 1,000,000 profiles.
+\newblock \emph{Cell}, 171\penalty0 (6):\penalty0 1437--1452.e17, 2017.
+\newblock \doi{10.1016/j.cell.2017.10.049}.
+
+\bibitem[Szklarczyk et~al.(2023)Szklarczyk, Kirsch, Koutrouli, Nastou,
+  Mehryary, Hachilif, Gable, Fang, Doncheva, Pyysalo, Bork, Jensen, and von
+  Mering]{szklarczyk2023string}
+Damian Szklarczyk, Rebecca Kirsch, Mikaela Koutrouli, Katerina Nastou, Farrokh
+  Mehryary, Radja Hachilif, Annika~L Gable, Tao Fang, Nadezhda~T Doncheva,
+  Sampo Pyysalo, Peer Bork, Lars~J Jensen, and Christian von Mering.
+\newblock The {STRING} database in 2023: protein--protein association networks
+  and functional enrichment analyses for any sequenced genome of interest.
+\newblock \emph{Nucleic Acids Research}, 51\penalty0 (D1):\penalty0 D638--D646,
+  2023.
+\newblock \doi{10.1093/nar/gkac1000}.
+
+\bibitem[Theodoris et~al.(2023)Theodoris, Xiao, Chopra, Chaffin, Al~Sayed,
+  Hill, Mantineo, Brydon, Zeng, Liu, and Ellinor]{theodoris2023geneformer}
+Christina~V. Theodoris, Ling Xiao, Anant Chopra, Mark~D. Chaffin, Zeina~R.
+  Al~Sayed, Matthew~C. Hill, Helene Mantineo, Elizabeth~M. Brydon, Zexian Zeng,
+  X.~Shirley Liu, and Patrick~T. Ellinor.
+\newblock Transfer learning enables predictions in network biology.
+\newblock \emph{Nature}, 618\penalty0 (7965):\penalty0 616--624, 2023.
+\newblock \doi{10.1038/s41586-023-06139-9}.
+
+\bibitem[Traag et~al.(2019)Traag, Waltman, and van Eck]{traag2019leiden}
+V.~A. Traag, L.~Waltman, and N.~J. van Eck.
+\newblock From louvain to leiden: guaranteeing well-connected communities.
+\newblock \emph{Scientific Reports}, 9\penalty0 (1):\penalty0 5233, 2019.
+\newblock \doi{10.1038/s41598-019-41695-z}.
+
+\bibitem[Viñas~Torné et~al.(2026)Viñas~Torné, Wiatrak, Piran, Fan, Jiang,
+  Teichmann, Nitzan, and Brbić]{systema2025}
+Ramon Viñas~Torné, Maciej Wiatrak, Zoe Piran, Shuyang Fan, Liangze Jiang,
+  Sarah~A. Teichmann, Mor Nitzan, and Maria Brbić.
+\newblock Systema: a framework for evaluating genetic perturbation response
+  prediction beyond systematic variation.
+\newblock \emph{Nature Biotechnology}, 44\penalty0 (6):\penalty0 1050--1059,
+  2026.
+\newblock \doi{10.1038/s41587-025-02777-8}.
+
+\bibitem[Wang et~al.(2025)Wang, Pan, Ju, Zheng, Liu, Min, Jiang, Liu, Xia, Liu,
+  Liu, and Deng]{wang2025cellnavi}
+Tianze Wang, Yan Pan, Fusong Ju, Shuxin Zheng, Chang Liu, Yaosen Min, Qun
+  Jiang, Xinwei Liu, Huanhuan Xia, Guoqing Liu, Haiguang Liu, and Pan Deng.
+\newblock {CellNavi} predicts genes directing cellular transitions by learning
+  a gene graph-enhanced cell state manifold.
+\newblock \emph{Nature Cell Biology}, 27\penalty0 (10):\penalty0 1863--1874,
+  2025.
+\newblock \doi{10.1038/s41556-025-01755-1}.
+
+\bibitem[Wang et~al.(2016)Wang, Monteiro, Jagodnik, Fernandez, Gundersen,
+  Rouillard, Jenkins, Feldmann, Hu, McDermott, Duan, Clark, Jones, Kou, Goff,
+  Woodland, Amaral, Szeto, Fuchs, Schüssler-Fiorenza~Rose, Sharma, Schwartz,
+  Bausela, Szymkiewicz, Maroulis, Salykin, Barra, Kruth, Bongio, Mathur,
+  Todoric, Rubin, Malatras, Fulp, Galindo, Motiejunaite, Jüschke, Dishuck,
+  Lahl, Jafari, Aibar, Zaravinos, Steenhuizen, Allison, Gamallo,
+  de~Andres~Segura, Dae~Devlin, Pérez-García, and Ma'ayan]{wang2016creeds}
+Zichen Wang, Caroline~D. Monteiro, Kathleen~M. Jagodnik, Nicolas~F. Fernandez,
+  Gregory~W. Gundersen, Andrew~D. Rouillard, Sherry~L. Jenkins, Axel~S.
+  Feldmann, Kevin~S. Hu, Michael~G. McDermott, Qiaonan Duan, Neil~R. Clark,
+  Matthew~R. Jones, Yan Kou, Troy Goff, Holly Woodland, Fabio M~R. Amaral,
+  Gregory~L. Szeto, Oliver Fuchs, Sophia~M. Schüssler-Fiorenza~Rose, Shvetank
+  Sharma, Uwe Schwartz, Xabier~Bengoetxea Bausela, Maciej Szymkiewicz,
+  Vasileios Maroulis, Anton Salykin, Carolina~M. Barra, Candice~D. Kruth,
+  Nicholas~J. Bongio, Vaibhav Mathur, Radmila~D Todoric, Udi~E. Rubin,
+  Apostolos Malatras, Carl~T. Fulp, John~A. Galindo, Ruta Motiejunaite,
+  Christoph Jüschke, Philip~C. Dishuck, Katharina Lahl, Mohieddin Jafari, Sara
+  Aibar, Apostolos Zaravinos, Linda~H. Steenhuizen, Lindsey~R. Allison, Pablo
+  Gamallo, Fernando de~Andres~Segura, Tyler Dae~Devlin, Vicente Pérez-García,
+  and Avi Ma'ayan.
+\newblock Extraction and analysis of signatures from the gene expression
+  omnibus by the crowd.
+\newblock \emph{Nature Communications}, 7\penalty0 (1):\penalty0 12846, 2016.
+\newblock \doi{10.1038/ncomms12846}.
+
+\bibitem[Wenkel et~al.(2025)Wenkel, Tu, Masschelein, Shirzad, Eastwood,
+  Whitfield, Bendidi, Russell, Hodgson, Mesbahi, Ding, Fay, Earnshaw, Noutahi,
+  and Denton]{txpert2025}
+Frederik Wenkel, Wilson Tu, Cassandra Masschelein, Hamed Shirzad, Cian
+  Eastwood, Shawn~T. Whitfield, Ihab Bendidi, Craig Russell, Liam Hodgson,
+  Yassir~El Mesbahi, Jiarui Ding, Marta~M. Fay, Berton Earnshaw, Emmanuel
+  Noutahi, and Alisandra~K. Denton.
+\newblock {TxPert}: Leveraging biochemical relationships for
+  out-of-distribution transcriptomic perturbation prediction.
+\newblock \emph{arXiv preprint arXiv:2505.14919}, 2025.
+
+\bibitem[Xing \& Song(2026)Xing and Song]{xing2026vcwm}
+Eric~P. Xing and Le~Song.
+\newblock A world model of the virtual cell.
+\newblock \emph{Cell}, 189\penalty0 (19):\penalty0 5831--5844, 2026.
+\newblock \doi{10.1016/j.cell.2026.08.042}.
+
+\bibitem[Xing et~al.(2026)Xing, Tan, Leshchiner, Sun, Abdelgied, Huang,
+  Paithankar, Uhl, Shankar, Lisabeth, Aleiwi, Jager, Lawson, Chen, Giletto,
+  Girgis, Neubig, So, Ellsworth, Li, Chua, Zhou, and Chen]{xing2026gps}
+Jing Xing, Mingdian Tan, Dmitry Leshchiner, Mengying Sun, Mohamed Abdelgied,
+  Li~Huang, Shreya Paithankar, Katie Uhl, Rama Shankar, Erika Lisabeth, Bilal
+  Aleiwi, Tara Jager, Cameron Lawson, Ruoqiao Chen, Matthew Giletto, Reda
+  Girgis, Richard~R. Neubig, Samuel So, Edmund Ellsworth, Xiaopeng Li, Mei-Sze
+  Chua, Jiayu Zhou, and Bin Chen.
+\newblock Deep-learning-based de novo discovery and design of therapeutics that
+  reverse disease-associated transcriptional phenotypes.
+\newblock \emph{Cell}, 189\penalty0 (9):\penalty0 2556--2572.e19, 2026.
+\newblock \doi{10.1016/j.cell.2026.02.016}.
+
+\bibitem[Yu et~al.(2025)Yu, Qian, Song, and Welch]{yu2025perturbnet}
+Hengshi Yu, Weizhou Qian, Yuxuan Song, and Joshua~D Welch.
+\newblock {PerturbNet} predicts single-cell responses to unseen chemical and
+  genetic perturbations.
+\newblock \emph{Molecular Systems Biology}, 21\penalty0 (8), 2025.
+\newblock \doi{10.1038/s44320-025-00131-3}.
+
+\bibitem[Zeng et~al.(2025)Zeng, Xie, Shangguan, Wei, Li, Su, Yang, Zhang,
+  Zhang, Fang, Zhang, Lu, Zhao, Fan, Yu, and Yang]{cellfm2025}
+Yuansong Zeng, Jiancong Xie, Ningyuan Shangguan, Zhuoyi Wei, Wenbing Li, Yun
+  Su, Shuangyu Yang, Chengyang Zhang, Jinbo Zhang, Nan Fang, Hongyu Zhang,
+  Yutong Lu, Huiying Zhao, Jue Fan, Weijiang Yu, and Yuedong Yang.
+\newblock {CellFM}: a large-scale foundation model pre-trained on
+  transcriptomics of 100 million human cells.
+\newblock \emph{Nature Communications}, 16\penalty0 (1):\penalty0 4679, 2025.
+\newblock \doi{10.1038/s41467-025-59926-5}.
+
+\bibitem[Zhang et~al.(2023)Zhang, Cammarata, Squires, Sapsis, and
+  Uhler]{zhang2023activeinterv}
+Jiaqi Zhang, Louis Cammarata, Chandler Squires, Themistoklis~P. Sapsis, and
+  Caroline Uhler.
+\newblock Active learning for optimal intervention design in causal models.
+\newblock \emph{Nature Machine Intelligence}, 5\penalty0 (10):\penalty0
+  1066--1075, 2023.
+\newblock \doi{10.1038/s42256-023-00719-0}.
+
+\end{thebibliography}

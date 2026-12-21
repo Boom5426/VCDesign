@@ -7,9 +7,9 @@ const regimes = {
   },
   unseen: {
     eyebrow: "Response-unseen regime",
-    title: "Predict the candidate effect from static knowledge.",
-    copy: "CED learns from historical perturbation responses, STRING, and MAP-KG, then scores a new candidate without using that candidate's own measured response at deployment.",
-    flow: ["candidate knowledge", "predicted effect", "ranked candidates"]
+    title: "Transfer effects from measured related genes.",
+    copy: "VCDesign-CED (a learned map from STRING and MAP-KG knowledge) or STRING-kNN (a neighbour average) infers a candidate's effect from the measured responses of related genes, never its own, and adds it to a direct candidate score.",
+    flow: ["related genes' responses", "transferred effect", "ranked candidates"]
   }
 };
 

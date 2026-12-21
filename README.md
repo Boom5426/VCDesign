@@ -28,12 +28,12 @@
 
 </div>
 
-**VCDesign** formulates cellular intervention design as finite-budget ranking over a variable candidate set. A solver ranks feasible interventions for a source-to-target transition; evaluation scores the executable top-$B$ prefix using independently measured held-out outcomes. In this CRISPRi benchmark, utility measures the direction of the transcriptomic response. **VCDesign-CED** combines direct candidate scoring with effects inferred from historical perturbation measurements and biological knowledge when a candidate's own response is absent from the CED effect atlas.
+**VCDesign** evaluates cellular intervention design by the outcomes an experiment would observe. Given source and target states, a library of feasible interventions and a budget $B$, a solver ranks the library and its first $B$ candidates are tested; each is scored by its transcriptomic response measured in held-out replicates. On this objective, retrieval, identification, forward simulation and direct scoring sit on one scale. Candidates whose own responses were never available for effect learning can still be ranked from the measured responses of related genes, by a learned map (**VCDesign-CED**) or a simple STRING neighbour average (**STRING-kNN**).
 
 <p align="center">
-  <a href="paper/VCDesign.pdf"><img src="assets/vcdesign_overview.png" alt="VCDesign framework: finite-budget candidate ranking, outcome-based evaluation, and Candidate Effect Distillation for response-unseen deployment" width="960"></a>
+  <a href="paper/VCDesign.pdf"><img src="assets/vcdesign_overview.png" alt="VCDesign overview. a, a screening question (source and target states, a library of N knockdowns, a budget B) and how prediction, identification, retrieval and VCDesign approach it. b, the first B picks scored by their measured responses in a held-out replicate (BU@B). c, measured candidates go to profile retrieval; response-unseen candidates are ranked from related genes by VCDesign-CED or STRING-kNN." width="960"></a>
   <br>
-  <sub>VCDesign framework and VCDesign-CED reference realization · Figure 1 · <a href="paper/VCDesign.pdf">Read the paper ↗</a></sub>
+  <sub>Figure 1 · VCDesign evaluates intervention design by the measured outcomes of budgeted selections · <a href="paper/VCDesign.pdf">Read the paper ↗</a></sub>
 </p>
 
 <a id="how-it-works"></a>
@@ -43,38 +43,40 @@
 <table>
   <tr>
     <td valign="top" width="33%">
-      <b>🎯 Rank a candidate set</b><br><br>
-      Score a variable set of feasible interventions for a requested source-to-target transition and select the top-B prefix.
+      <b>🎯 Rank a variable library</b><br><br>
+      Any solver, whether retrieval, identification, forward simulation or direct scoring, ranks a library that can change between queries. The first B candidates are tested.
     </td>
     <td valign="top" width="33%">
-      <b>🧪 Evaluate decisions by outcomes</b><br><br>
-      Exclude the query identity and grade selected candidates using independently measured held-out outcomes.
+      <b>🧪 Score the first B by measured outcomes</b><br><br>
+      Each pick is valued by the cosine between the target and its response in a held-out replicate. BU@B is 0 for random ranking and 1 for the best ordering.
     </td>
     <td valign="top" width="33%">
-      <b>🧬 Transfer to unmeasured candidates</b><br><br>
-      Distill historical responses into an effect predictor using STRING and MAP-KG candidate knowledge.
+      <b>🧬 Route by what was measured</b><br><br>
+      Candidates measured in other contexts are retrieved. Response-unseen candidates are ranked by effects transferred from the measured responses of related genes.
     </td>
   </tr>
 </table>
 
-### Choose the information regime
+### Choose the route by what was measured
 
-| Candidate information at decision time | Recommended route |
-| :--- | :--- |
-| Measured candidate responses are available | Direct response-profile retrieval |
-| Candidate responses are unavailable | VCDesign-CED predicted-effect scoring |
+| Candidate information at decision time | Route | Pooled BU@20 |
+| :--- | :--- | :--- |
+| Own response measured in other contexts | Profile retrieval | `0.675` (VCDesign-CED: `0.508`) |
+| Own response unavailable (response-unseen) | Effect transfer from related genes, added to a direct candidate score: STRING-kNN or VCDesign-CED | `0.530` / `0.499` (direct score alone: `0.440`) |
+| Mixed library | Retrieval for measured candidates, effect transfer for the rest | `+0.0125` over transfer alone when half the pool is response-unseen |
 
-Both routes use the same downstream decision interface: a candidate pool, an experimental budget, and outcome-based evaluation.
+All routes share one decision interface: a candidate pool, an experimental budget, and outcome-based evaluation.
 
 ### What the manuscript establishes
 
-- In three held-out cellular contexts, masking candidate responses from the CED atlas gives a pooled paired BU@20 gain of `+0.0492` over the same base scorer and, among 20 selections, `1.11` more top-5% candidates on average.
-- When candidate responses have been measured in other contexts, direct profile retrieval scores higher than VCDesign-CED (pooled BU@20 `0.675` versus `0.508`).
-- A non-learned average over a candidate's STRING neighbours ranks above the learned effect map on single-gene targets, at every neighbourhood size from 1 to 200 (pooled BU@20 `0.530` versus `0.499`). On programme targets the two are indistinguishable.
-- Response-prediction accuracy does not track decision quality: a matched-capacity forward model that fits held-out responses as well as the ridge ranks candidates far worse, and within the neighbour family better fit comes with worse ranking.
-- Response masking applies to the CED atlas, not to all prior supervision: the fixed base scorer was trained on 68% of masked candidate identities. The manuscript also reports a base-scorer-unseen subset and a locked K562 identity test.
+- **Historical responses improve response-unseen selection.** Pooled over the held-out RPE1, HepG2 and Jurkat contexts, median BU@20 rises from `0.440` for the base scorer to `0.499` with VCDesign-CED and `0.530` with Base + STRING-kNN. The paired VCDesign-CED gain is `+0.0492`, and its first 20 selections hold on average `6.92` of the pool's top-5% candidates, against `5.81` for the base scorer and `1.06` at random.
+- **The gain holds for targets that are not a single gene's response:** `+0.066` on 39 Hallmark programmes (in all three contexts and 33 of 39 programmes) and `+0.037` on 514 disease-versus-normal signatures.
+- **Measured responses of related genes carry the gain.** Atlases built from one, two and three training contexts give gains of `+0.025`, `+0.042` and `+0.049`. Masking each candidate's STRING community with it roughly halves the gain of both transfer solvers, and on single-gene targets the non-learned STRING-kNN is ahead of the learned map at every neighbourhood size from 1 to 200.
+- **The best solver follows what was measured.** Where a candidate's own response was measured in other contexts, profile retrieval reaches `0.675`, against `0.508` for VCDesign-CED.
+- **Better prediction does not ensure better design.** As STRING-kNN's neighbourhood grows from 1 to 200 genes, its fit to held-out responses rises (cosine `0.040` to `0.232`) while its effect-only BU@20 falls (`0.437` to `0.370`). A matched-capacity forward model fits held-out responses at least as well as the ridge but ranks candidates far worse.
+- **Masking applies to the effect atlas, not to all prior supervision.** The fixed base scorer was trained on 68% of the masked candidate identities; on the other 32%, VCDesign-CED gains `+0.033`. The manuscript also reports a K562 evaluation split whose candidates neither branch has seen.
 
-These are retrospective results for transcriptomic directional prioritization, not prospective evidence of improved biological endpoints. The unit-direction held-context configuration was selected on the same evaluation pools and fixed before external baselines were run; the K562 configuration was fixed before its locked split was scored.
+These are retrospective results for transcriptomic directional prioritization in single-gene CRISPRi screens of four cell lines, not prospective evidence of improved biological endpoints. On a realized-outcome endpoint graded across batch-disjoint quarters (PHR@20), the gain is `+0.0171` in mean and `0.000` in median, and in a K562 stress test the transfer weakens as the library grows towards genome scale. All K562 choices were made on the training and development splits; unit-direction training targets were first chosen on the held-context pools, and a nested selection that never reads the held context makes the same choice in all three contexts.
 
 <a id="quick-start"></a>
 
@@ -152,10 +154,12 @@ the `VCDESIGN_*` environment variables that the two cluster-side scripts documen
 
 | Context | Perturbation setting | Role |
 | :--- | :--- | :--- |
-| **K562** | CRISPRi Perturb-seq | Primary genome-scale setting |
-| **RPE1** | CRISPRi Perturb-seq | Cross-context evaluation |
-| **HepG2** | CRISPRi Perturb-seq | External cellular context |
-| **Jurkat** | CRISPRi Perturb-seq | External cellular context |
+| **K562** | CRISPRi Perturb-seq | Base-scorer training and development; evaluation split unseen by both branches; genome-scale stress test |
+| **RPE1** | CRISPRi Perturb-seq | Held-out context, 1,273 eligible candidates |
+| **HepG2** | CRISPRi Perturb-seq | Held-out context, 764 eligible candidates |
+| **Jurkat** | CRISPRi Perturb-seq | Held-out context, 1,450 eligible candidates |
+
+RPE1, HepG2 and Jurkat are held out in turn; the effect atlas is built from the other contexts.
 
 Exact source versions, variants, and citations are listed in [DATA_SOURCES.md](DATA_SOURCES.md).
 
@@ -222,7 +226,7 @@ src/gene_open_inverse/
 configs/                               portable paper-run configuration
 examples/                              synthetic end-to-end demonstration
 tools/                                 integrity and release utilities
-paper/                                 manuscript PDF
+paper/                                 manuscript PDF and LaTeX source
 ```
 
 > [!IMPORTANT]

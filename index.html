@@ -9,7 +9,7 @@
   <meta property="og:title" content="VCDesign: Finite-Budget Intervention Design for Virtual Cells">
   <meta property="og:description" content="Rank the experiments worth running, including candidates whose perturbational responses have not yet been measured.">
   <meta property="og:image" content="https://boom5426.github.io/VCDesign/assets/vcdesign_overview.png">
-  <meta property="og:image:alt" content="VCDesign framework and Candidate Effect Distillation overview">
+  <meta property="og:image:alt" content="VCDesign overview: a screening question and how prediction, identification, retrieval and VCDesign approach it; the first B picks scored by measured held-out responses; routes for measured and response-unseen candidates">
   <link rel="canonical" href="https://boom5426.github.io/VCDesign/">
   <title>VCDesign: Finite-Budget Intervention Design for Virtual Cells</title>
   <link rel="icon" href="assets/site/favicon.svg" type="image/svg+xml">
@@ -45,7 +45,7 @@
         <p class="kicker">VCDesign / finite-budget intervention design</p>
         <h1>Design the experiment, not just the prediction.</h1>
         <p class="hero-lead">Rank a feasible intervention set toward a desired cellular state under a finite experimental budget.</p>
-        <p class="hero-description">VCDesign evaluates models by the utility of the experiments they prioritize. VCDesign-CED uses historical perturbation measurements and biological knowledge to infer effects for candidates whose own responses are unavailable to its effect atlas.</p>
+        <p class="hero-description">VCDesign evaluates models by the measured outcomes of the experiments they prioritize, placing retrieval, identification, forward simulation and direct scoring on one scale. Candidates whose own responses are unavailable can be ranked from the measured responses of related genes, by VCDesign-CED or a STRING neighbour average.</p>
         <div class="hero-actions">
           <a class="button primary" href="paper/VCDesign.pdf" target="_blank" rel="noopener">Read the paper <span>↗</span></a>
           <a class="button data-button" href="https://huggingface.co/datasets/Boom5426/VCDesign" target="_blank" rel="noopener noreferrer">Get data &amp; artifacts <span>↗</span></a>
@@ -61,9 +61,9 @@
       <figure class="figure-shell">
         <div class="figure-head"><span>Framework overview</span><span>Figure 1</span></div>
         <a href="paper/VCDesign.pdf" target="_blank" rel="noopener">
-          <img src="assets/vcdesign_overview.png" alt="VCDesign finite-budget ranking, outcome-based evaluation, and Candidate Effect Distillation for response-unseen deployment">
+          <img src="assets/vcdesign_overview.png" alt="VCDesign overview: a screening question and how prediction, identification, retrieval and VCDesign approach it; the first B picks scored by measured held-out responses; routes for measured and response-unseen candidates">
         </a>
-        <figcaption>Prediction maps an intervention to an outcome. VCDesign instead ranks a supplied candidate set and evaluates the selected experiments by independently measured outcomes.</figcaption>
+        <figcaption>Which knockdowns should be tested under a budget? Any solver can rank the library; VCDesign scores only the first B picks by their measured held-out responses, and which route a candidate can use depends on what was measured.</figcaption>
       </figure>
     </section>
 
@@ -112,7 +112,7 @@
             <span class="section-kicker">02 / Information regime</span>
             <h2>Choose the solver that matches what is known at decision time.</h2>
           </div>
-          <p class="section-intro">Measured responses provide direct evidence when they exist. CED addresses the prospective setting in which a candidate must be prioritized before its own perturbational response is available.</p>
+          <p class="section-intro">Measured responses provide direct evidence when they exist. For a candidate that must be prioritized before its own response is available, effects are transferred from the measured responses of related genes, by VCDesign-CED or the non-learned STRING-kNN.</p>
         </div>
 
         <div class="regime-tabs" role="tablist" aria-label="Candidate information regimes">
@@ -120,7 +120,7 @@
             <span>Measured response available</span><strong>Direct retrieval</strong>
           </button>
           <button class="regime-tab" data-regime="unseen" role="tab" aria-selected="false">
-            <span>Response not yet measured</span><strong>VCDesign-CED</strong>
+            <span>Response not yet measured</span><strong>Effect transfer</strong>
           </button>
         </div>
 
@@ -163,10 +163,10 @@
       </div>
 
       <div class="context-grid" aria-label="Evaluation contexts">
-        <article><strong>K562</strong><span>Primary genome-scale setting</span></article>
-        <article><strong>RPE1</strong><span>Cross-context evaluation</span></article>
-        <article><strong>HepG2</strong><span>External cellular context</span></article>
-        <article><strong>Jurkat</strong><span>External cellular context</span></article>
+        <article><strong>K562</strong><span>Base-scorer training and evaluation split</span></article>
+        <article><strong>RPE1</strong><span>Held-out context</span></article>
+        <article><strong>HepG2</strong><span>Held-out context</span></article>
+        <article><strong>Jurkat</strong><span>Held-out context</span></article>
       </div>
 
       <div class="evaluation-note">

@@ -26,12 +26,12 @@
 
 </div>
 
-**VCDesign** 将细胞干预设计表述为：在一个可变候选集合上进行**有限预算排序**。给定从起始状态到目标状态的转变需求，求解器需要对可执行干预进行排序；评价时，则使用独立测量、未参与排序的真实结果，对实际会执行的 top-$B$ 候选进行评分。在当前 CRISPRi benchmark 中，utility 衡量转录组响应方向与目标方向的一致程度。对于自身响应不在 CED effect atlas 中的候选，**VCDesign-CED** 将直接候选打分与基于历史扰动测量和生物学知识推断得到的候选效应结合起来。
+**VCDesign** 用实验真正会观测到的结果来评价细胞干预设计。给定起始状态、目标状态、一个可行干预库和预算 $B$，求解器对干预库排序，排在前 $B$ 位的候选被拿去实验；每个候选按它在 held-out replicate 中实测的转录组响应来计分。在这一目标下，retrieval、identification、forward simulation 和 direct scoring 落在同一把尺子上。对于自身响应从未用于效应学习的候选（response-unseen），仍可以借助相关基因的实测响应来排序：用学习得到的映射（**VCDesign-CED**），或者用 STRING 邻居的简单平均（**STRING-kNN**）。
 
 <p align="center">
-  <a href="paper/VCDesign.pdf"><img src="assets/vcdesign_overview.png" alt="VCDesign 框架：有限预算候选排序、基于结果的评价，以及面向响应未测候选的 Candidate Effect Distillation" width="960"></a>
+  <a href="paper/VCDesign.pdf"><img src="assets/vcdesign_overview.png" alt="VCDesign 概览。a：干预筛选问题（起始与目标状态、N 个 knockdown 组成的干预库、预算 B），以及 prediction、identification、retrieval 和 VCDesign 各自的做法；b：用 held-out replicate 中的实测响应给前 B 个候选计分（BU@B）；c：已在别处测过的候选走 profile retrieval，response-unseen 候选借助相关基因由 VCDesign-CED 或 STRING-kNN 排序。" width="960"></a>
   <br>
-  <sub>VCDesign 框架与 VCDesign-CED 参考实现 · Figure 1 · <a href="paper/VCDesign.pdf">阅读论文 ↗</a></sub>
+  <sub>Figure 1 · VCDesign 用预算内所选候选的实测结果来评价干预设计 · <a href="paper/VCDesign.pdf">阅读论文 ↗</a></sub>
 </p>
 
 <a id="从预测到设计"></a>
@@ -40,26 +40,30 @@
 
 | 核心环节 | 含义 |
 | :--- | :--- |
-| 🎯 对候选集合排序 | 面向给定的起始态到目标态转变，对一个可变的可行干预集合进行打分，并选择 top-B 候选。 |
-| 🧪 用真实结果评价决策 | 排除 query 自身的干预身份，并使用独立测量、held-out 的真实结果评价最终选出的候选。 |
-| 🧬 向未测候选迁移 | 利用 STRING 和 MAP-KG 候选知识，将历史扰动响应蒸馏为候选效应预测器。 |
+| 🎯 对可变干预库排序 | 任何求解器（retrieval、identification、forward simulation 或 direct scoring）都可以对一个随 query 变化的干预库排序，排在前 B 位的候选被拿去实验。 |
+| 🧪 用实测结果给前 B 个候选计分 | 每个候选的价值是目标与它在 held-out replicate 中实测响应的余弦；BU@B 在随机排序时为 0，最优排序时为 1。 |
+| 🧬 按“测过什么”选择路径 | 已在其他 context 中测过的候选直接 retrieval；response-unseen 候选用相关基因实测响应迁移得到的效应来排序。 |
 
-### 根据信息条件选择路径
+### 按“测过什么”选择路径
 
-| 决策时可用的候选信息 | 推荐路径 |
-| :--- | :--- |
-| 已有候选的实测响应 | Direct response-profile retrieval |
-| 候选响应尚未测量 | VCDesign-CED predicted-effect scoring |
+| 决策时可用的候选信息 | 路径 | Pooled BU@20 |
+| :--- | :--- | :--- |
+| 自身响应已在其他 context 中测过 | Profile retrieval | `0.675`（VCDesign-CED：`0.508`） |
+| 自身响应不可用（response-unseen） | 从相关基因迁移效应，再与 direct candidate score 相加：STRING-kNN 或 VCDesign-CED | `0.530` / `0.499`（仅 direct score：`0.440`） |
+| 混合干预库 | 测过的候选走 retrieval，其余走效应迁移 | 候选池一半为 response-unseen 时，比全部用迁移高 `+0.0125` |
 
-两条路径共享相同的下游决策接口：候选池、实验预算，以及基于真实结果的评价。
+所有路径共享同一个决策接口：候选池、实验预算，以及基于实测结果的评价。
 
 ### 论文目前支持的主要结论
 
-- 在三个 held-out 细胞环境中，从 CED atlas 中屏蔽候选响应后，相比相同 base scorer，pooled paired BU@20 提升 `+0.0492`；在 20 个被选候选中，平均额外选中 `1.11` 个 top-5% 候选。
-- 当候选响应已经在其他 context 中被测量时，direct profile retrieval 的得分高于 VCDesign-CED（pooled BU@20：`0.675` vs `0.508`）。
-- Response masking 仅作用于 CED atlas，并不意味着抹去所有历史监督：冻结的 base scorer 曾在 68% 的 masked candidate identities 上接受过训练。论文同时报告了 base-scorer-unseen 子集和锁定的 K562 identity test。
+- **历史响应提升 response-unseen 候选的选择。** 在 held-out 的 RPE1、HepG2 和 Jurkat 上 pooled，median BU@20 从 base scorer 的 `0.440` 提升到 VCDesign-CED 的 `0.499` 和 Base + STRING-kNN 的 `0.530`。VCDesign-CED 的 paired gain 为 `+0.0492`；它选出的前 20 个候选中平均有 `6.92` 个属于候选池 top-5%，base scorer 为 `5.81`，随机为 `1.06`。
+- **目标不是单个基因的响应时，增益依然存在：** 39 个 Hallmark programme 上 `+0.066`（三个 context 都为正，39 个 programme 中 33 个为正），514 个 disease-versus-normal signature 上 `+0.037`。
+- **增益主要来自相关基因的实测响应。** 用一个、两个、三个训练 context 构建 atlas，增益分别为 `+0.025`、`+0.042`、`+0.049`。把每个候选所在的 STRING community 一并屏蔽，两种迁移方法的增益都大约减半；在单基因目标上，不需学习的 STRING-kNN 在邻居数 1 到 200 的每个取值下都领先于学习得到的映射。
+- **最佳求解器取决于测过什么。** 当候选自身响应已在其他 context 中测过时，profile retrieval 达到 `0.675`，VCDesign-CED 为 `0.508`。
+- **预测更准不等于设计更好。** STRING-kNN 的邻居数从 1 增加到 200 时，它对 held-out 响应的拟合上升（cosine `0.040` 到 `0.232`），而 effect-only BU@20 下降（`0.437` 到 `0.370`）。一个容量匹配的 forward model 对 held-out 响应的拟合不逊于 ridge，排序却差得多。
+- **屏蔽只作用于 effect atlas，并不抹去全部先验监督。** 固定的 base scorer 训练时见过 68% 的被屏蔽候选身份；在其余 32% 上，VCDesign-CED 仍有 `+0.033` 的增益。论文还报告了一个两个分支都没见过的 K562 evaluation split。
 
-这些结果是针对**转录组方向性优先级排序**的回顾性结果，并不构成对真实生物学终点改善的前瞻性证据。held-context 的 unit-direction 配置是在相同评价池上选定，并在运行外部 baselines 前冻结；K562 配置则在其 locked split 打分前冻结。
+这些是针对四个细胞系单基因 CRISPRi 筛选中**转录组方向性优先级排序**的回顾性结果，并不构成对真实生物学终点改善的前瞻性证据。在按 batch-disjoint quarters 评分的 realized-outcome 指标（PHR@20）上，增益均值为 `+0.0171`、中位数为 `0.000`；在 K562 压力测试中，干预库扩大到接近全基因组规模时迁移效果减弱。所有 K562 上的选择都在 training 和 development split 上完成；unit-direction 训练目标最初是在 held-context 候选池上选定的，而一个从不读取 held context 的 nested selection 在三个 context 中都做出了相同选择。
 
 <a id="快速开始"></a>
 
@@ -105,10 +109,12 @@ STRING + MAP-KG 候选特征 ─────────► ridge effect predict
 
 | Context | 扰动设置 | 作用 |
 | :--- | :--- | :--- |
-| **K562** | CRISPRi Perturb-seq | 主要 genome-scale 场景 |
-| **RPE1** | CRISPRi Perturb-seq | 跨 context 评价 |
-| **HepG2** | CRISPRi Perturb-seq | 外部细胞环境 |
-| **Jurkat** | CRISPRi Perturb-seq | 外部细胞环境 |
+| **K562** | CRISPRi Perturb-seq | base scorer 的训练与开发；两个分支都没见过的 evaluation split；全基因组规模压力测试 |
+| **RPE1** | CRISPRi Perturb-seq | held-out context，1,273 个合格候选 |
+| **HepG2** | CRISPRi Perturb-seq | held-out context，764 个合格候选 |
+| **Jurkat** | CRISPRi Perturb-seq | held-out context，1,450 个合格候选 |
+
+RPE1、HepG2 和 Jurkat 轮流作为 held-out context，effect atlas 由其余 context 构建。
 
 精确的数据来源版本、variants 和引用见 [DATA_SOURCES.md](DATA_SOURCES.md)。
 
@@ -174,7 +180,7 @@ src/gene_open_inverse/
 configs/                               可移植的 paper-run 配置
 examples/                              合成端到端 demo
 tools/                                 完整性校验与 release utilities
-paper/                                 论文 PDF
+paper/                                 论文 PDF 与 LaTeX 源码
 ~~~
 
 > [!IMPORTANT]

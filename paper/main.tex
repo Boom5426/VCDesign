@@ -1,0 +1,3016 @@
+\documentclass{article}
+\usepackage{vcpreprint,times}
+\usepackage{placeins}
+
+\ClearShipoutPicture
+  \renewcommand{\headrulewidth}{0pt}
+  \makeatletter
+  \def\@maketitle{\vbox{\hsize\textwidth{\LARGE\sc \@title\par}\vskip 0.3in minus 0.1in}}
+  \makeatother
+
+
+
+\usepackage{amsmath,amsfonts,bm}
+
+\newcommand{\figleft}{{\em (Left)}}
+\newcommand{\figcenter}{{\em (Center)}}
+\newcommand{\figright}{{\em (Right)}}
+\newcommand{\figtop}{{\em (Top)}}
+\newcommand{\figbottom}{{\em (Bottom)}}
+\newcommand{\captiona}{{\em (a)}}
+\newcommand{\captionb}{{\em (b)}}
+\newcommand{\captionc}{{\em (c)}}
+\newcommand{\captiond}{{\em (d)}}
+
+\newcommand{\newterm}[1]{{\bf #1}}
+
+
+\def\figref#1{figure~\ref{#1}}
+\def\Figref#1{Figure~\ref{#1}}
+\def\twofigref#1#2{figures \ref{#1} and \ref{#2}}
+\def\quadfigref#1#2#3#4{figures \ref{#1}, \ref{#2}, \ref{#3} and \ref{#4}}
+\def\secref#1{section~\ref{#1}}
+\def\Secref#1{Section~\ref{#1}}
+\def\twosecrefs#1#2{sections \ref{#1} and \ref{#2}}
+\def\secrefs#1#2#3{sections \ref{#1}, \ref{#2} and \ref{#3}}
+\def\eqref#1{equation~\ref{#1}}
+\def\Eqref#1{Equation~\ref{#1}}
+\def\plaineqref#1{\ref{#1}}
+\def\chapref#1{chapter~\ref{#1}}
+\def\Chapref#1{Chapter~\ref{#1}}
+\def\rangechapref#1#2{chapters\ref{#1}--\ref{#2}}
+\def\algref#1{algorithm~\ref{#1}}
+\def\Algref#1{Algorithm~\ref{#1}}
+\def\twoalgref#1#2{algorithms \ref{#1} and \ref{#2}}
+\def\Twoalgref#1#2{Algorithms \ref{#1} and \ref{#2}}
+\def\partref#1{part~\ref{#1}}
+\def\Partref#1{Part~\ref{#1}}
+\def\twopartref#1#2{parts \ref{#1} and \ref{#2}}
+
+\def\ceil#1{\lceil #1 \rceil}
+\def\floor#1{\lfloor #1 \rfloor}
+\def\1{\bm{1}}
+\newcommand{\train}{\mathcal{D}}
+\newcommand{\valid}{\mathcal{D_{\mathrm{valid}}}}
+\newcommand{\test}{\mathcal{D_{\mathrm{test}}}}
+
+\def\eps{{\epsilon}}
+
+
+\def\reta{{\textnormal{$\eta$}}}
+\def\ra{{\textnormal{a}}}
+\def\rb{{\textnormal{b}}}
+\def\rc{{\textnormal{c}}}
+\def\rd{{\textnormal{d}}}
+\def\re{{\textnormal{e}}}
+\def\rf{{\textnormal{f}}}
+\def\rg{{\textnormal{g}}}
+\def\rh{{\textnormal{h}}}
+\def\ri{{\textnormal{i}}}
+\def\rj{{\textnormal{j}}}
+\def\rk{{\textnormal{k}}}
+\def\rl{{\textnormal{l}}}
+\def\rn{{\textnormal{n}}}
+\def\ro{{\textnormal{o}}}
+\def\rp{{\textnormal{p}}}
+\def\rq{{\textnormal{q}}}
+\def\rr{{\textnormal{r}}}
+\def\rs{{\textnormal{s}}}
+\def\rt{{\textnormal{t}}}
+\def\ru{{\textnormal{u}}}
+\def\rv{{\textnormal{v}}}
+\def\rw{{\textnormal{w}}}
+\def\rx{{\textnormal{x}}}
+\def\ry{{\textnormal{y}}}
+\def\rz{{\textnormal{z}}}
+
+\def\rvepsilon{{\mathbf{\epsilon}}}
+\def\rvtheta{{\mathbf{\theta}}}
+\def\rva{{\mathbf{a}}}
+\def\rvb{{\mathbf{b}}}
+\def\rvc{{\mathbf{c}}}
+\def\rvd{{\mathbf{d}}}
+\def\rve{{\mathbf{e}}}
+\def\rvf{{\mathbf{f}}}
+\def\rvg{{\mathbf{g}}}
+\def\rvh{{\mathbf{h}}}
+\def\rvu{{\mathbf{i}}}
+\def\rvj{{\mathbf{j}}}
+\def\rvk{{\mathbf{k}}}
+\def\rvl{{\mathbf{l}}}
+\def\rvm{{\mathbf{m}}}
+\def\rvn{{\mathbf{n}}}
+\def\rvo{{\mathbf{o}}}
+\def\rvp{{\mathbf{p}}}
+\def\rvq{{\mathbf{q}}}
+\def\rvr{{\mathbf{r}}}
+\def\rvs{{\mathbf{s}}}
+\def\rvt{{\mathbf{t}}}
+\def\rvu{{\mathbf{u}}}
+\def\rvv{{\mathbf{v}}}
+\def\rvw{{\mathbf{w}}}
+\def\rvx{{\mathbf{x}}}
+\def\rvy{{\mathbf{y}}}
+\def\rvz{{\mathbf{z}}}
+
+\def\erva{{\textnormal{a}}}
+\def\ervb{{\textnormal{b}}}
+\def\ervc{{\textnormal{c}}}
+\def\ervd{{\textnormal{d}}}
+\def\erve{{\textnormal{e}}}
+\def\ervf{{\textnormal{f}}}
+\def\ervg{{\textnormal{g}}}
+\def\ervh{{\textnormal{h}}}
+\def\ervi{{\textnormal{i}}}
+\def\ervj{{\textnormal{j}}}
+\def\ervk{{\textnormal{k}}}
+\def\ervl{{\textnormal{l}}}
+\def\ervm{{\textnormal{m}}}
+\def\ervn{{\textnormal{n}}}
+\def\ervo{{\textnormal{o}}}
+\def\ervp{{\textnormal{p}}}
+\def\ervq{{\textnormal{q}}}
+\def\ervr{{\textnormal{r}}}
+\def\ervs{{\textnormal{s}}}
+\def\ervt{{\textnormal{t}}}
+\def\ervu{{\textnormal{u}}}
+\def\ervv{{\textnormal{v}}}
+\def\ervw{{\textnormal{w}}}
+\def\ervx{{\textnormal{x}}}
+\def\ervy{{\textnormal{y}}}
+\def\ervz{{\textnormal{z}}}
+
+\def\rmA{{\mathbf{A}}}
+\def\rmB{{\mathbf{B}}}
+\def\rmC{{\mathbf{C}}}
+\def\rmD{{\mathbf{D}}}
+\def\rmE{{\mathbf{E}}}
+\def\rmF{{\mathbf{F}}}
+\def\rmG{{\mathbf{G}}}
+\def\rmH{{\mathbf{H}}}
+\def\rmI{{\mathbf{I}}}
+\def\rmJ{{\mathbf{J}}}
+\def\rmK{{\mathbf{K}}}
+\def\rmL{{\mathbf{L}}}
+\def\rmM{{\mathbf{M}}}
+\def\rmN{{\mathbf{N}}}
+\def\rmO{{\mathbf{O}}}
+\def\rmP{{\mathbf{P}}}
+\def\rmQ{{\mathbf{Q}}}
+\def\rmR{{\mathbf{R}}}
+\def\rmS{{\mathbf{S}}}
+\def\rmT{{\mathbf{T}}}
+\def\rmU{{\mathbf{U}}}
+\def\rmV{{\mathbf{V}}}
+\def\rmW{{\mathbf{W}}}
+\def\rmX{{\mathbf{X}}}
+\def\rmY{{\mathbf{Y}}}
+\def\rmZ{{\mathbf{Z}}}
+
+\def\ermA{{\textnormal{A}}}
+\def\ermB{{\textnormal{B}}}
+\def\ermC{{\textnormal{C}}}
+\def\ermD{{\textnormal{D}}}
+\def\ermE{{\textnormal{E}}}
+\def\ermF{{\textnormal{F}}}
+\def\ermG{{\textnormal{G}}}
+\def\ermH{{\textnormal{H}}}
+\def\ermI{{\textnormal{I}}}
+\def\ermJ{{\textnormal{J}}}
+\def\ermK{{\textnormal{K}}}
+\def\ermL{{\textnormal{L}}}
+\def\ermM{{\textnormal{M}}}
+\def\ermN{{\textnormal{N}}}
+\def\ermO{{\textnormal{O}}}
+\def\ermP{{\textnormal{P}}}
+\def\ermQ{{\textnormal{Q}}}
+\def\ermR{{\textnormal{R}}}
+\def\ermS{{\textnormal{S}}}
+\def\ermT{{\textnormal{T}}}
+\def\ermU{{\textnormal{U}}}
+\def\ermV{{\textnormal{V}}}
+\def\ermW{{\textnormal{W}}}
+\def\ermX{{\textnormal{X}}}
+\def\ermY{{\textnormal{Y}}}
+\def\ermZ{{\textnormal{Z}}}
+
+\def\vzero{{\bm{0}}}
+\def\vone{{\bm{1}}}
+\def\vmu{{\bm{\mu}}}
+\def\vtheta{{\bm{\theta}}}
+\def\va{{\bm{a}}}
+\def\vb{{\bm{b}}}
+\def\vc{{\bm{c}}}
+\def\vd{{\bm{d}}}
+\def\ve{{\bm{e}}}
+\def\vf{{\bm{f}}}
+\def\vg{{\bm{g}}}
+\def\vh{{\bm{h}}}
+\def\vi{{\bm{i}}}
+\def\vj{{\bm{j}}}
+\def\vk{{\bm{k}}}
+\def\vl{{\bm{l}}}
+\def\vm{{\bm{m}}}
+\def\vn{{\bm{n}}}
+\def\vo{{\bm{o}}}
+\def\vp{{\bm{p}}}
+\def\vq{{\bm{q}}}
+\def\vr{{\bm{r}}}
+\def\vs{{\bm{s}}}
+\def\vt{{\bm{t}}}
+\def\vu{{\bm{u}}}
+\def\vv{{\bm{v}}}
+\def\vw{{\bm{w}}}
+\def\vx{{\bm{x}}}
+\def\vy{{\bm{y}}}
+\def\vz{{\bm{z}}}
+
+\def\evalpha{{\alpha}}
+\def\evbeta{{\beta}}
+\def\evepsilon{{\epsilon}}
+\def\evlambda{{\lambda}}
+\def\evomega{{\omega}}
+\def\evmu{{\mu}}
+\def\evpsi{{\psi}}
+\def\evsigma{{\sigma}}
+\def\evtheta{{\theta}}
+\def\eva{{a}}
+\def\evb{{b}}
+\def\evc{{c}}
+\def\evd{{d}}
+\def\eve{{e}}
+\def\evf{{f}}
+\def\evg{{g}}
+\def\evh{{h}}
+\def\evi{{i}}
+\def\evj{{j}}
+\def\evk{{k}}
+\def\evl{{l}}
+\def\evm{{m}}
+\def\evn{{n}}
+\def\evo{{o}}
+\def\evp{{p}}
+\def\evq{{q}}
+\def\evr{{r}}
+\def\evs{{s}}
+\def\evt{{t}}
+\def\evu{{u}}
+\def\evv{{v}}
+\def\evw{{w}}
+\def\evx{{x}}
+\def\evy{{y}}
+\def\evz{{z}}
+
+\def\mA{{\bm{A}}}
+\def\mB{{\bm{B}}}
+\def\mC{{\bm{C}}}
+\def\mD{{\bm{D}}}
+\def\mE{{\bm{E}}}
+\def\mF{{\bm{F}}}
+\def\mG{{\bm{G}}}
+\def\mH{{\bm{H}}}
+\def\mI{{\bm{I}}}
+\def\mJ{{\bm{J}}}
+\def\mK{{\bm{K}}}
+\def\mL{{\bm{L}}}
+\def\mM{{\bm{M}}}
+\def\mN{{\bm{N}}}
+\def\mO{{\bm{O}}}
+\def\mP{{\bm{P}}}
+\def\mQ{{\bm{Q}}}
+\def\mR{{\bm{R}}}
+\def\mS{{\bm{S}}}
+\def\mT{{\bm{T}}}
+\def\mU{{\bm{U}}}
+\def\mV{{\bm{V}}}
+\def\mW{{\bm{W}}}
+\def\mX{{\bm{X}}}
+\def\mY{{\bm{Y}}}
+\def\mZ{{\bm{Z}}}
+\def\mBeta{{\bm{\beta}}}
+\def\mPhi{{\bm{\Phi}}}
+\def\mLambda{{\bm{\Lambda}}}
+\def\mSigma{{\bm{\Sigma}}}
+
+\DeclareMathAlphabet{\mathsfit}{\encodingdefault}{\sfdefault}{m}{sl}
+\SetMathAlphabet{\mathsfit}{bold}{\encodingdefault}{\sfdefault}{bx}{n}
+\newcommand{\tens}[1]{\bm{\mathsfit{#1}}}
+\def\tA{{\tens{A}}}
+\def\tB{{\tens{B}}}
+\def\tC{{\tens{C}}}
+\def\tD{{\tens{D}}}
+\def\tE{{\tens{E}}}
+\def\tF{{\tens{F}}}
+\def\tG{{\tens{G}}}
+\def\tH{{\tens{H}}}
+\def\tI{{\tens{I}}}
+\def\tJ{{\tens{J}}}
+\def\tK{{\tens{K}}}
+\def\tL{{\tens{L}}}
+\def\tM{{\tens{M}}}
+\def\tN{{\tens{N}}}
+\def\tO{{\tens{O}}}
+\def\tP{{\tens{P}}}
+\def\tQ{{\tens{Q}}}
+\def\tR{{\tens{R}}}
+\def\tS{{\tens{S}}}
+\def\tT{{\tens{T}}}
+\def\tU{{\tens{U}}}
+\def\tV{{\tens{V}}}
+\def\tW{{\tens{W}}}
+\def\tX{{\tens{X}}}
+\def\tY{{\tens{Y}}}
+\def\tZ{{\tens{Z}}}
+
+
+\def\gA{{\mathcal{A}}}
+\def\gB{{\mathcal{B}}}
+\def\gC{{\mathcal{C}}}
+\def\gD{{\mathcal{D}}}
+\def\gE{{\mathcal{E}}}
+\def\gF{{\mathcal{F}}}
+\def\gG{{\mathcal{G}}}
+\def\gH{{\mathcal{H}}}
+\def\gI{{\mathcal{I}}}
+\def\gJ{{\mathcal{J}}}
+\def\gK{{\mathcal{K}}}
+\def\gL{{\mathcal{L}}}
+\def\gM{{\mathcal{M}}}
+\def\gN{{\mathcal{N}}}
+\def\gO{{\mathcal{O}}}
+\def\gP{{\mathcal{P}}}
+\def\gQ{{\mathcal{Q}}}
+\def\gR{{\mathcal{R}}}
+\def\gS{{\mathcal{S}}}
+\def\gT{{\mathcal{T}}}
+\def\gU{{\mathcal{U}}}
+\def\gV{{\mathcal{V}}}
+\def\gW{{\mathcal{W}}}
+\def\gX{{\mathcal{X}}}
+\def\gY{{\mathcal{Y}}}
+\def\gZ{{\mathcal{Z}}}
+
+\def\sA{{\mathbb{A}}}
+\def\sB{{\mathbb{B}}}
+\def\sC{{\mathbb{C}}}
+\def\sD{{\mathbb{D}}}
+\def\sF{{\mathbb{F}}}
+\def\sG{{\mathbb{G}}}
+\def\sH{{\mathbb{H}}}
+\def\sI{{\mathbb{I}}}
+\def\sJ{{\mathbb{J}}}
+\def\sK{{\mathbb{K}}}
+\def\sL{{\mathbb{L}}}
+\def\sM{{\mathbb{M}}}
+\def\sN{{\mathbb{N}}}
+\def\sO{{\mathbb{O}}}
+\def\sP{{\mathbb{P}}}
+\def\sQ{{\mathbb{Q}}}
+\def\sR{{\mathbb{R}}}
+\def\sS{{\mathbb{S}}}
+\def\sT{{\mathbb{T}}}
+\def\sU{{\mathbb{U}}}
+\def\sV{{\mathbb{V}}}
+\def\sW{{\mathbb{W}}}
+\def\sX{{\mathbb{X}}}
+\def\sY{{\mathbb{Y}}}
+\def\sZ{{\mathbb{Z}}}
+
+\def\emLambda{{\Lambda}}
+\def\emA{{A}}
+\def\emB{{B}}
+\def\emC{{C}}
+\def\emD{{D}}
+\def\emE{{E}}
+\def\emF{{F}}
+\def\emG{{G}}
+\def\emH{{H}}
+\def\emI{{I}}
+\def\emJ{{J}}
+\def\emK{{K}}
+\def\emL{{L}}
+\def\emM{{M}}
+\def\emN{{N}}
+\def\emO{{O}}
+\def\emP{{P}}
+\def\emQ{{Q}}
+\def\emR{{R}}
+\def\emS{{S}}
+\def\emT{{T}}
+\def\emU{{U}}
+\def\emV{{V}}
+\def\emW{{W}}
+\def\emX{{X}}
+\def\emY{{Y}}
+\def\emZ{{Z}}
+\def\emSigma{{\Sigma}}
+
+\newcommand{\etens}[1]{\mathsfit{#1}}
+\def\etLambda{{\etens{\Lambda}}}
+\def\etA{{\etens{A}}}
+\def\etB{{\etens{B}}}
+\def\etC{{\etens{C}}}
+\def\etD{{\etens{D}}}
+\def\etE{{\etens{E}}}
+\def\etF{{\etens{F}}}
+\def\etG{{\etens{G}}}
+\def\etH{{\etens{H}}}
+\def\etI{{\etens{I}}}
+\def\etJ{{\etens{J}}}
+\def\etK{{\etens{K}}}
+\def\etL{{\etens{L}}}
+\def\etM{{\etens{M}}}
+\def\etN{{\etens{N}}}
+\def\etO{{\etens{O}}}
+\def\etP{{\etens{P}}}
+\def\etQ{{\etens{Q}}}
+\def\etR{{\etens{R}}}
+\def\etS{{\etens{S}}}
+\def\etT{{\etens{T}}}
+\def\etU{{\etens{U}}}
+\def\etV{{\etens{V}}}
+\def\etW{{\etens{W}}}
+\def\etX{{\etens{X}}}
+\def\etY{{\etens{Y}}}
+\def\etZ{{\etens{Z}}}
+
+\newcommand{\pdata}{p_{\rm{data}}}
+\newcommand{\ptrain}{\hat{p}_{\rm{data}}}
+\newcommand{\Ptrain}{\hat{P}_{\rm{data}}}
+\newcommand{\pmodel}{p_{\rm{model}}}
+\newcommand{\Pmodel}{P_{\rm{model}}}
+\newcommand{\ptildemodel}{\tilde{p}_{\rm{model}}}
+\newcommand{\pencode}{p_{\rm{encoder}}}
+\newcommand{\pdecode}{p_{\rm{decoder}}}
+\newcommand{\precons}{p_{\rm{reconstruct}}}
+
+\newcommand{\laplace}{\mathrm{Laplace}} %
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Ls}{\mathcal{L}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\emp}{\tilde{p}}
+\newcommand{\lr}{\alpha}
+\newcommand{\reg}{\lambda}
+\newcommand{\rect}{\mathrm{rectifier}}
+\newcommand{\softmax}{\mathrm{softmax}}
+\newcommand{\sigmoid}{\sigma}
+\newcommand{\softplus}{\zeta}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\standarderror}{\mathrm{SE}}
+\newcommand{\Cov}{\mathrm{Cov}}
+\newcommand{\normlzero}{L^0}
+\newcommand{\normlone}{L^1}
+\newcommand{\normltwo}{L^2}
+\newcommand{\normlp}{L^p}
+\newcommand{\normmax}{L^\infty}
+
+\newcommand{\parents}{Pa} %
+
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+
+\DeclareMathOperator{\sign}{sign}
+\DeclareMathOperator{\Tr}{Tr}
+\let\ab\allowbreak
+
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\usepackage{url}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\usepackage[capitalize,noabbrev]{cleveref}
+
+\graphicspath{{figures/}}
+
+\setlength{\textfloatsep}{10pt}
+
+\newcommand{\draftnote}[1]{\textcolor{red}{[DRAFT: #1]}}
+
+\newcommand{\ours}{VCDesign}
+\newcommand{\vcced}{VCDesign-CED}
+\newcommand{\ced}{CED}
+
+\newcommand{\mbu}{\ensuremath{\overline{\mathrm{BU}}}}
+\newcommand{\bu}[1]{\ensuremath{\mathrm{BU}@#1}}
+\newcommand{\muat}[1]{\ensuremath{\mathrm{MU}@#1}}
+\newcommand{\hvhit}[1]{\ensuremath{\mathrm{HvHit}@#1}}
+
+\newcommand{\Cq}{\mathcal{C}_q}                  %
+\newcommand{\sbase}{s_{\mathrm{base}}}           %
+\newcommand{\seff}{s_{\mathrm{eff}}}             %
+\newcommand{\dq}{\mathbf{d}_q}                   %
+\newcommand{\kc}{\mathbf{k}_c}                   %
+\newcommand{\respc}{\mathbf{r}_c}                %
+\newcommand{\ehat}{\hat{\mathbf{e}}_c}           %
+\newcommand{\zhat}{\hat{\mathbf{z}}_c}           %
+\newcommand{\Wb}{\mathbf{W}}                     %
+
+\newcommand{\ci}[2]{\ensuremath{[#1,\,#2]}}
+\newcommand{\sci}[3]{\begin{tabular}[c]{@{}c@{}}#1\\[-2pt]{\scriptsize\ci{#2}{#3}}\end{tabular}}
+
+\definecolor{vcdblue}{HTML}{0072B2}
+\definecolor{vcdorange}{HTML}{E69F00}
+\definecolor{vcdgreen}{HTML}{009E73}
+\definecolor{vcdpink}{HTML}{CC79A7}
+\definecolor{vcdgrey}{HTML}{999999}
+
+\newcommand{\vcarxivauthors}{%
+  Bo Li$^{1,2,*}$,
+  Lin Wang$^{3,*}$,
+  Bob Zhang$^{1,\dagger}$,
+  Mengran Li$^{4}$,
+  Zhenchao Tang$^{5}$,
+  Chengyang Zhang$^{6}$,
+  Minghao Sun$^{2}$,
+  Chengliang Liu$^{1}$,
+  Zhiyuan Liu$^{2}$,
+  Yang Zhang$^{2,\dagger}$ \\[4pt]
+  $^{1}$University of Macau \quad
+  $^{2}$National University of Singapore \\
+  $^{3}$Institute of Systems Medicine, Chinese Academy of Medical Sciences \\
+  $^{4}$Sun Yat-sen University \quad
+  $^{5}$Tencent \quad
+  $^{6}$Sichuan University \\[4pt]
+  $^{*}$Equal contribution. \quad
+  $^{\dagger}$Corresponding authors.%
+}
+
+\newcommand{\vcarxivacknowledgments}{}
+
+  \makeatletter
+  \def\@maketitle{\vbox{\hsize\textwidth{\LARGE\sc \@title\par}\vskip 0.2in
+    {\raggedright \vcarxivauthors\par}\vskip 0.3in minus 0.1in}}
+  \makeatother
+
+
+\title{VCDesign: Finite-Budget Intervention Design for Virtual Cells}
+
+\author{%
+Bo Li$^{1}$,
+Lin Wang,
+Bob Zhang,
+Mengran Li,
+Zhenchao Tang,
+Chengyang Zhang,
+Minghao Sun,
+Chengliang Liu,
+Zhiyuan Liu,
+Yang Zhang \\
+$^{1}$University of Macau
+}
+
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Virtual-cell models aim to predict how cells respond to perturbations, but experimental planning asks a different question: given a desired cell state, the interventions a laboratory can test and a budget for only a few of them, which should be tested? Current methods are usually judged by response-prediction accuracy or by recovery of a known perturbation, and neither scores the experiments a researcher would run. We introduce VCDesign, which casts intervention design as ranking a library of candidates under a budget and evaluates the selected candidates by their transcriptomic responses measured in held-out replicates, placing retrieval, identification, forward simulation and direct scoring on one scale. In CRISPRi Perturb-seq screens of three held-out cell lines, historical perturbation responses improve the selection of candidates whose own responses were never available for effect learning. At a budget of 20 selections, normalized utility (0 for random ranking, 1 for the best ordering) rises from 0.440 with direct scoring to 0.499 when effects are transferred from other genes' responses by a learned map (VCDesign-CED), and to 0.530 by a simple average over neighbours in the STRING protein network. Transfer also improves selection for Hallmark programme and disease-signature targets. Measured responses of functionally related genes are a major source of the gain: masking each candidate's functional neighbourhood roughly halves it on single-gene targets. Response-prediction accuracy does not reliably indicate decision quality: models that fit held-out responses better or equally well can rank candidates worse. These findings show that intervention-design capability depends on the functional coverage of measured perturbations and must be assessed by the utility of the interventions selected.
+
+\end{abstract}
+
+\section{Introduction}
+\label{sec:introduction}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{Fig1.pdf}
+    \caption{\textbf{\ours{} evaluates intervention design by the measured outcomes of budgeted selections.}
+    \textbf{a,}~Given source and target states, a library of $N$ feasible knockdowns and a budget
+    $B\ll N$, which interventions should be tested? Prediction is judged by response fit,
+    identification names a driver from an output set fixed at training, and retrieval needs each
+    candidate's own measured response. \ours{} lets any route rank a library that can change between
+    queries, and scores only the first $B$ by their measured outcomes.
+    \textbf{b,}~Utility is the cosine between the target (a gene's response or a signed programme) and
+    each pick's response in the held-out replicate view; $\bu{B}$ maps rank-weighted utility to 0 for
+    random and 1 for the best ordering. The query gene is removed for single-gene targets.
+    \textbf{c,}~Candidates measured in other contexts can be retrieved; response-unseen candidates are
+    ranked by effects transferred from related genes' responses, by \vcced{} (learned map) or
+    STRING-kNN (neighbour average), added to a direct candidate score.}
+    \label{fig:overview}
+\end{figure}
+
+Virtual-cell models aim to predict how cells respond to perturbations and to help identify interventions that move cells towards desired states~\citep{bunne2024aivc,xing2026vcwm}. Most models are trained and evaluated on two tasks (\cref{fig:overview}a). Prediction maps a given intervention to its outcome~\citep{lotfollahi2019scgen,lotfollahi2023cpa,state2026}: it tells what an intervention would do, not which one to test. Identification maps a given transition to the perturbation behind it, chosen from a fixed output set~\citep{wang2025cellnavi}: it recovers a driver, and its candidates cannot change with the experiment. Experimental planning poses a third task, design. Its candidates are the interventions a laboratory can test, which differ between experiments and exceed the budget~\citep{demeo2025adlf}. Its goal is to find those most likely to realize a desired transition, whether or not a known driver exists, and success is judged by what the tested candidates do.
+
+Design is a long-standing goal, pursued by several routes: retrieval of measured profiles~\citep{cmap,lincs}, inverse prediction of drivers or therapeutic targets~\citep{wang2025cellnavi,gonzalez2026pdgrapher}, forward simulation with ranking~\citep{cellfm2025,xing2026gps}, and search through generative models, optimization or control of gene-regulatory networks~\citep{pairing2025,cascade2025,brahmana2026nudge}. Yet these routes are usually judged by the measures of the other two tasks. Response-prediction metrics~\citep{ahlmanneltze2025,systema2025} score how closely predicted responses match measured ones, and identity recovery scores whether a method names the perturbation behind a query transition. Neither scores the list a researcher would test: an experiment runs only the top of a ranking, and several interventions can be similarly valuable. Neither distinguishes a candidate whose response was measured in another context from one whose response is unavailable for effect learning, although ranking the two draws on different information.
+
+Here we introduce VCDesign (\cref{fig:overview}a), which formalizes design as \textbf{finite-budget ranking over a variable candidate set}: given source and target states, a library of feasible interventions and a budget $B$, a solver ranks the library from the information available for each candidate, and its first $B$ candidates are tested. The evaluation scores only these $B$ candidates and values each by its measured response in held-out replicates (\cref{fig:overview}b). Several interventions can therefore be rewarded for one target, and any method that ranks the library, whether by retrieval, identification, forward simulation or direct scoring, is scored under the same objective. VCDesign also specifies what a solver may use for each candidate (\cref{fig:overview}c), separating candidates whose responses were measured in other contexts from response-unseen candidates, whose own responses are absent from the measurements used to infer effects. Retrieval cannot serve response-unseen candidates. For them we develop VCDesign-CED, which learns from historical measurements how prior biological knowledge relates to perturbation effects, and ranks candidates by how well their inferred effects match the requested transition.
+
+We evaluate VCDesign on CRISPRi Perturb-seq screens of four cell lines, three held out in turn, and score rankings by a normalized utility of the first 20 selections ($\bu{20}$: 0 for random ranking, 1 for the best ordering). For response-unseen candidates, direct scoring reaches 0.440, and effects transferred from other genes' responses raise it to 0.499 through the learned map of VCDesign-CED and to 0.530 through a simple average over neighbours in the STRING protein network. Transfer also improves selection when the target is not any candidate's response, by $+0.066$ on 39 Hallmark programmes and $+0.037$ on 514 disease-versus-normal signatures for VCDesign-CED. The simple average matches or exceeds the learned map, so the measurements are a major source of the gain. Design quality follows what has been measured: masking each candidate's functional neighbourhood roughly halves either gain, enlarging the atlas from one to three measured contexts raises the VCDesign-CED gain from $+0.025$ to $+0.049$, and where the candidate's own response was measured in other contexts, retrieving it selects best (0.675, against 0.508 for VCDesign-CED). Better fit to responses, by contrast, did not give better selections: a neighbour average over more genes fit held-out responses better but ranked candidates worse, and a matched-capacity forward model fit them as well as the learned map but ranked far worse.
+
+Our contributions are threefold:
+\begin{itemize}
+    \item \textbf{\ours{} evaluates intervention design by the outcomes an experiment would observe.} It scores the first $B$ of a ranking over a variable library by measured held-out responses, on one scale for retrieval, identification, forward simulation and direct scoring.
+    \item \textbf{Response-unseen candidates can be ranked from the responses of related genes.} Effects transferred by a learned map (VCDesign-CED) or a simple neighbour average improve on direct scoring for single-gene, programme and disease-signature targets.
+    \item \textbf{Design quality depends on the functional coverage of measured perturbations.} Whether a candidate or its neighbours were measured shapes which solver selects best and how much transfer gains, and better prediction does not ensure better selection.
+\end{itemize}
+
+\section{Related Work}
+\label{sec:related_work}
+
+\paragraph{Forward perturbation prediction.}
+Virtual-cell models have mainly been built to predict molecular responses to specified
+interventions: in learned latent spaces~\citep{lotfollahi2019scgen,lotfollahi2023cpa}, by transport
+maps or gene-relationship graphs~\citep{bunne2023cellot,roohani2024gears}, with pretrained cellular
+representations~\citep{cui2024scgpt,cellfm2025}, and for unseen perturbations and
+contexts~\citep{yu2025perturbnet,state2026}. Common prediction metrics can be dominated by shared
+variation~\citep{ahlmanneltze2025,systema2025}. Forward models can support design by simulating
+candidate outcomes, but prediction accuracy and the utility of the resulting choices are distinct
+objectives~\citep{mandi2024dfl}, and VCDesign evaluates the latter directly.
+
+\paragraph{Inverse perturbation and design.}
+A complementary line of work starts from a desired state or transition and searches for
+interventions that could induce it. Connectivity Map and LINCS retrieve perturbations by matching
+or reversing expression signatures against measured profiles~\citep{cmap,lincs}. CellNavi predicts
+genes that drive transitions between cell states, and PDGrapher predicts therapeutic perturbations
+toward a healthy state~\citep{wang2025cellnavi,gonzalez2026pdgrapher}. PAIRING matches perturbation
+effects to a desired transition in latent space~\citep{pairing2025}, RevPert ranks drivers from a
+fixed genetic catalog~\citep{revpert2026}, CASCADE optimizes interventions in a learned causal
+regulatory model~\citep{cascade2025}, and U-Pert screens candidates through learned perturbation
+dynamics~\citep{upert2026}. These routes differ in output space, access to candidate responses and
+evaluation objective. Signature retrieval ranks interventions whose responses have been measured,
+the response-unseen setting ranks candidates without such a measurement, and VCDesign evaluates
+all of these routes through one finite-budget decision.
+
+\paragraph{Target-state ranking and knowledge-based prediction.}
+Mogrify ranks transcription factors for conversion between cell types from expression and
+regulatory-network data~\citep{rackham2016mogrify}; CellOracle simulates transcription-factor
+perturbations on inferred regulatory networks~\citep{kamimoto2023celloracle}; Geneformer and scGPT
+perturb pretrained cell representations in silico~\citep{theodoris2023geneformer,cui2024scgpt}.
+Knowledge-based forward predictors such as GEARS, TxPert and PRESAGE use gene graphs or gene
+embeddings, including text-derived ones~\citep{chen2024genept}, to predict responses to unseen
+perturbations~\citep{roohani2024gears,txpert2025,littman2025presage}. Our STRING-kNN and
+matched-capacity forward baselines are simple members of this family, compared by the selections
+they enable rather than by response accuracy.
+
+\paragraph{Budgeted experimental design.}
+Active learning and Bayesian optimization choose which perturbations to test next under a budget,
+usually over several rounds and towards genes with a strong phenotype: GeneDisco benchmarks batch
+acquisition~\citep{mehrjou2022genedisco}, DiscoBAX selects diverse intervention
+sets~\citep{lyle2023discobax}, IterPert guides sequential Perturb-seq screens with
+priors~\citep{huang2024iterpert}, BioDiscoveryAgent uses a language-model
+agent~\citep{roohani2025biodiscoveryagent}, and active learning in causal models seeks interventions
+that shift a system towards a target~\citep{zhang2023activeinterv}. VCDesign evaluates a single
+round of this decision, conditioned on source and target states and scored by measured outcomes.
+
+\section{The VCDesign Framework}
+\label{sec:problem}
+
+\subsection{Design Under a Finite Budget}
+\label{sec:problem-design}
+\label{sec:problem-interface}
+A query $q=(x_s,x_t)$ specifies source and target states, with transition $\dq=x_t-x_s$.
+Given a feasible candidate set $\Cq$ and budget $B$, a solver scores each candidate from the
+information available for it (knowledge, responses measured elsewhere or predicted effects), ranks
+the set and selects the first $B$ for testing~\citep{mehrjou2022genedisco}. Candidates enter through their own information rather
+than a fixed output layer, so the library can change between queries. Our reference scorer,
+$s(q,c)=f(x_s,x_t,c)$, uses candidate knowledge $\kc$ available before profiling.
+
+\subsection{Evaluation by Measured Outcomes}
+\label{sec:problem-eval}
+\label{sec:utility}
+The first $B$ candidates are graded by independently measured held-out outcomes
+(\cref{fig:overview}b), with earlier
+ranks weighted more, so several interventions can be useful for one target. What counts as a
+useful outcome is application-specific.
+
+In our CRISPRi benchmark, useful interventions reproduce the direction of a desired transcriptomic
+change. Each screen is split into batch-disjoint views $v\in\{1,2\}$; a query formed in one
+view is evaluated in the other. The response $\mathbf r_g^{(v)}$ is the log-normalized
+pseudobulk of knockdown $g$ minus its view-specific control. For query identity $g_q$, utility is
+\begin{equation}
+U(q,c)=\cos\!\left(\mathbf r_{g_q}^{(\bar v_q)},\mathbf r_c^{(\bar v_q)}\right),
+\label{eq:utility}
+\end{equation}
+where $\bar v_q$ is the held-out evaluation view. The query gene $g_q$ is removed from the pool, so the task is to find
+other interventions that realize the transition, not to recover its driver. Alternative utilities
+are compared in \cref{app:variants}.
+
+A target need not be the response of any library member. For an externally specified signed gene
+programme, the target direction $\mathbf t$ has entries $+1$ or $-1$ on the programme's genes and
+$0$ elsewhere, the query's target state is the control state shifted along $\mathbf t$, and
+$U(\mathbf t,c)=\cos(\mathbf t,\mathbf r_c^{(\bar v)})$. Both vectors omit the candidate's own gene,
+because CRISPRi lowers that transcript directly, and no candidate is excluded.
+
+Budgeted utility measures the value recovered within $B$ experiments. Let $\mathrm{RU}@B$
+be their discounted mean utility, with DCG-style rank weights $1/\log_2(j+1)$~\citep{jarvelin2002ndcg}.
+We normalize against random selection and the best ranking under measured utility:
+\begin{equation}
+\bu{B}(q)=\frac{\mathrm{RU}@B(q)-\mathrm{RU}_{\rm rand}(q)}
+{\mathrm{RU}^{\star}@B(q)-\mathrm{RU}_{\rm rand}(q)}.
+\label{eq:bu}
+\end{equation}
+Zero denotes random selection in expectation; one denotes the best ordering of that pool under
+$U$. We report $\bu{20}$ and the budget average \phantomsection\label{eq:mbu}%
+$\mbu=\tfrac13(\bu{10}+\bu{20}+\bu{50})$.
+Mean selected utility $\muat{B}$ and high-value hit counts $\hvhit{B}$ complement this score;
+high-value candidates are in their pool's top 5\% by utility. Queries must have reproducible
+responses across views (definitions and eligibility test in \cref{app:data,app:metrics}).
+
+\subsection{Context and Response Generalization}
+\label{sec:problem-generalization}
+A new cellular context and an unmeasured candidate pose distinct transfer problems.
+\emph{Context transfer} withholds the evaluation context from training; the candidate may
+still have measured responses in other contexts. \emph{Response-unseen transfer} also removes an
+evaluated candidate's responses, in every training context, from the effect atlas: the historical
+responses from which effects are inferred. The task is then to rank candidates from responses
+measured for other genes in other contexts. Masking acts on the effect atlas alone. The base scorer
+is trained once on K562, where 68\% of the masked candidates are training identities, so gains under
+masking are attributable to the effect branch.
+
+\section{VCDesign-CED}
+\label{sec:method}
+
+Candidate Effect Distillation (CED) learns from historical responses how prior biological knowledge
+maps to perturbation effects, scores each candidate's inferred effect by its alignment with the
+requested transition, and adds this score to a direct candidate score (\cref{fig:overview}c).
+
+\subsection{Learning Effects from Candidate Knowledge}
+\label{sec:method-ced}
+Candidate features combine STRING
+physical-interaction information and MAP-KG features derived from protein
+representations~\citep{szklarczyk2023string,feng2026mapkg,lin2023esm2}.
+
+CED represents training responses in a low-dimensional basis. Let the rows of $\mathbf R$ be training consensus responses and let $\Wb$ contain its 256
+leading uncentered right singular vectors~\citep{halko2011}. Ridge regression maps standardized
+knowledge $\tilde{\mathbf k}_c$ to coefficients in this response basis:
+\begin{align}
+(\hat{\mathbf A},\hat{\mathbf b})&=\argmin_{\mathbf A,\mathbf b}
+\sum_c\|\Wb^\top\respc-\mathbf b-\mathbf A\tilde{\mathbf k}_c\|_2^2+
+\lambda\|\mathbf A\|_F^2, \label{eq:ridge}\\
+\ehat&=\Wb(\hat{\mathbf A}\tilde{\mathbf k}_c+\hat{\mathbf b}),\qquad
+\seff(q,c)=\cos(\dq,\ehat). \label{eq:eff}
+\end{align}
+The penalty $\lambda$ is chosen by five-fold cross-validation over gene identities, with $\Wb$
+refit inside each fold; it is $\lambda=10^4$ in every held-context fit (\cref{app:implementation}).
+At deployment, $\ehat$ is computed from knowledge alone.
+Ridge regression is the reference effect-transfer map, with richer alternatives in
+\cref{sec:analysis}.
+
+Held-context results use unit-direction targets $\respc/\|\respc\|$; K562 results use raw targets (\cref{app:implementation,app:variants-target}).
+
+\subsection{Direct Candidate Scoring and Fusion}
+\label{sec:method-scorer}
+\label{sec:method-fusion}
+A dual encoder maps $(x_s,\dq)$ and $\kc$ to unit vectors $\mathbf u_q$ and $\mathbf v_c$,
+respectively~\citep{radford2021clip,karpukhin2020dpr}, giving
+$\sbase(q,c)=\tau\langle\mathbf u_q,\mathbf v_c\rangle$. It is trained once, on K562 cross-view
+utility labels, with a replicate-informed pairwise loss and a top-20 set loss
+(\cref{app:implementation}). \ced{} learns from a different signal, measured responses, and is
+refit for every held context and masking fold. Each branch is standardized per query and the
+two are added without a fitted weight, so combining them needs no response from the evaluation
+context; this form and the equal weight were chosen on the K562 development split:
+\begin{equation}
+s(q,c)=z_q(\sbase(q,c))+z_q(\seff(q,c)).
+\label{eq:fusion}
+\end{equation}
+Here $z_q$ standardizes a branch over all candidates the scorer ranks in the context, of which the
+eligible subset is graded (\cref{app:rev-checks}).
+
+\label{sec:method-multi}
+In a new context, CED pools responses from the other contexts on their shared $6{,}550$-gene axis;
+the evaluation context contributes no training response, and the base scorer stays fixed.
+
+\section{Experiments}
+\label{sec:experiments}
+
+\subsection{Experimental Setup}
+\label{sec:setup}
+We use CRISPRi Perturb-seq screens from K562 and RPE1~\citep{replogle2022} and HepG2 and
+Jurkat~\citep{nadig2025}. K562 provides disjoint training, development and evaluation
+identities; RPE1, HepG2 and Jurkat are held out in turn, with eligible pools of 1{,}273, 764 and
+1{,}450 candidates (\cref{app:data}). Five-fold cross-fitting removes each evaluated candidate's
+responses from all training contexts (\cref{app:masking-details}); the measured setting retains them.
+
+\paragraph{Baselines.} Profile retrieval matches measured historical responses to the requested
+transition by cosine. CellNavi, GEARS and STATE adaptations are detailed in
+\cref{app:external-baselines}. A second, non-learned solver transfers effects from the same masked
+atlas as \ced{}: \textbf{STRING-kNN} predicts a candidate's effect as the similarity-weighted mean
+measured response of its $k$ nearest STRING neighbours ($k=20$ primary; every $k$ from 1 to 200 is
+reported, \cref{app:rev-knn}), and is scored and fused exactly as \ced{}. A \textbf{matched-capacity forward MLP}
+(24.9M parameters; the base scorer has 30.1M) predicts a candidate's response from the source state
+and candidate knowledge, trains on the \ced{} rows of each fold, and ranks candidates by cosine to
+the requested transition (\cref{app:rev-forward}).
+
+\paragraph{Programme targets.} To test targets not derived from any candidate's response, we use the 50
+MSigDB Hallmark programmes~\citep{liberzon2015hallmark}, each as an up and a down target
+(\cref{sec:problem-eval}). Inclusion used K562 data alone, on size, reliability and independence from the shared response axis, which keeps 39 programmes
+(\cref{app:rev-programme}). The same protocol scores
+514 human disease-versus-normal signatures~\citep{wang2016creeds}, each as a reversal and as a
+mimic target.
+
+\paragraph{Statistics and selection.} Levels and paired gains are medians over query-view rows, or
+over programme $\times$ direction $\times$ context $\times$ view rows, with 95\% cluster-bootstrap
+intervals over query genes or Hallmark programmes (\cref{app:statistics}); hit-count gains are
+means. Hallmark utilities are correlated, so programme gains also
+carry an interval over 12 groups of correlated programmes. All K562 choices are
+made on the training and development splits. Unit-direction training targets were first chosen on
+the held-context pools, and a nested selection that never reads the held context makes the same choice
+in all three contexts (\cref{app:rev-checks}).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Intervention ranking under one finite-budget objective, grouped by the information
+each solver requires.} Median BU over query-view rows, compared within a column (pools and
+information differ): $\mbu$ on the K562 evaluation split, unseen by both branches; $\bu{20}$ in
+held-out contexts, each candidate's own response masked from the effect atlas or measured elsewhere;
+$\bu{20}$ on 39 Hallmark programme targets (both directions, masked). STRING-kNN: $k=20$. Bold:
+highest median in the column; programme differences among \ced{}, STRING-kNN and their fusions are
+not resolved (STRING-kNN alone: $0.179$ at $k=200$). The candidate's own measured response, not
+deployable, reaches 0.814, 0.951 and 0.697 in the K562, held-context and programme columns. --: not
+applicable; blank: not run.}
+\label{tab:solvers}
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+& & Held-out & \multicolumn{2}{c}{Held-out contexts} & Programme \\
+\cmidrule(lr){4-5}
+Solver & Interface & identities & masked & measured & targets \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Can score without a candidate-specific measured response}} \\
+Random & none & $-0.005$ & $0.002$ & $-0.005$ & \\
+Goal-blind prior & effect size, ignores target & $0.181$ & $0.170$ & $0.194$ & \\
+Forward MLP & forward model + match & & $0.128$ & & \\
+CED effect only & learned effect map + match & $0.125$ & $0.294$ & $0.396$ & $0.126$ \\
+STRING-kNN effect only & neighbour average + match & & $0.383$ & & $\mathbf{0.145}$ \\
+Text-augmented ranker & direct scoring + text & $0.385$ & & & \\
+Base scorer & direct scoring & $0.355$ & $0.440$ & $0.440$ & $0.049$ \\
+\vcced{} & direct scoring + CED & $\mathbf{0.391}$ & $0.499$ & $0.508$ & $0.115$ \\
+Base + STRING-kNN & direct scoring + kNN & & $\mathbf{0.530}$ & & $0.128$ \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Requires a candidate-specific measured response}} \\
+CellNavi, official$^{\ast}$ & fixed-output identification & & -- & $-0.020$ & -- \\
+CellNavi, native$^{\ast}$ & fixed-output identification & & -- & $0.015$ & -- \\
+STATE, zero-shot$^{\dagger}$ & pretrained forward model + match & & -- & $0.369$ & -- \\
+Base + STATE$^{\dagger}$ & direct scoring + STATE & & -- & $0.545$ & -- \\
+Profile retrieval & retrieval & & -- & $\mathbf{0.675}$ & -- \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\parbox{\linewidth}{\scriptsize $^{\ast}$Official or candidate-library classes; one fine-tune per
+context. $^{\dagger}$Released ST-HVG-Replogle checkpoints, trained on the other contexts' measured
+responses to the same perturbations. Details in \cref{app:external-baselines}.}
+\end{table}
+
+
+\Cref{tab:solvers} places every solver on one objective, and the best solver changes with the
+information available: retrieval where the candidate's response was measured in other contexts
+($0.675$), effect transfer where it was not ($0.530$ and $0.499$ against $0.440$ for direct
+scoring), and the effect branch on programme targets (\cref{sec:context}).
+
+\subsection{Historical Evidence Improves Response-Unseen Selection}
+\label{sec:heldout}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_design_v3.pdf}
+\caption{\textbf{Historical response evidence improves response-unseen selection for single-gene and
+programme targets.} \textbf{a,}~Single-gene targets: median $\bu{20}$ per held-out context; open:
+own response absent from the effect atlas; filled: responses measured in training contexts.
+STRING-kNN: $k=20$. \textbf{b,}~Paired gain over the base scorer, 95\% query-gene intervals
+(most within the marker). \textbf{c,}~Programme targets (39 Hallmark programmes, both directions):
+pooled median $\bu{20}$, 95\% Hallmark-programme intervals; STRING proximity ranks candidates by
+their STRING similarity to the programme's genes; measured response: the
+candidate's own held-context response from the other replicate half (not deployable).
+\textbf{d,}~Programme gain of \vcced{} over the base scorer by context and direction, with
+programme intervals; pooled with 39 programme clusters and with 12 clusters of correlated
+programmes.}
+\label{fig:design}
+\end{figure}
+
+
+Historical response evidence lifts finite-budget selection in held-out contexts for candidates
+whose own responses are masked from the effect atlas (\cref{fig:design}a,b). Pooled over RPE1,
+HepG2 and Jurkat, the base scorer reaches a median $\bu{20}$ of $0.440$, \vcced{} $0.499$ and
+Base + STRING-kNN $0.530$ (\cref{tab:solvers}). The first 20 selections of \vcced{} hold on average
+$6.92$ of the pool's top-5\% candidates, against $5.81$ for the base scorer and $1.06$ at random.
+\vcced{} gains $+0.0492$
+\ci{+0.0456}{+0.0534}, with 78.5\% of rows improving, and Base + STRING-kNN gains $+0.0668$
+\ci{+0.0616}{+0.0709}, more than \vcced{} in every context (\cref{fig:design}b): the transfer
+does not require a learned map, and \cref{sec:context} traces it to the measurements. On the 32\% of masked
+candidates outside the base scorer's training identities, \vcced{} gains $+0.033$ \ci{+0.030}{+0.037}
+over the base scorer (\cref{app:joint-unseen}). Across two further base-scorer seeds, a second
+masking assignment and standardization over the eligible pool, the \vcced{} gain ranges from
+$+0.0492$ to $+0.0548$ (\cref{app:rev-checks}). On the K562 evaluation split, whose candidates neither branch has seen,
+\vcced{} reaches a median $\mbu$ of $0.3905$ against $0.3551$ for the base scorer (paired $+0.0319$
+\ci{+0.0282}{+0.0378}; \cref{tab:main}). About half of this gain comes from moving 97
+candidates without knowledge features out of the base scorer's top ranks: with them ranked last,
+the gain is $+0.0148$ \ci{+0.0108}{+0.0199} (\cref{fig:hero,app:rev-k562}). No eligible
+held-context candidate lacks these features.
+
+The gain does not require targets derived from a single-gene response. On the 39 Hallmark
+programmes, \vcced{} improves on the base scorer by $+0.066$ \ci{+0.042}{+0.087}
+(\cref{fig:design}c,d), in all three contexts and in 33 of 39 programmes, and the interval is
+\ci{+0.031}{+0.080} when the 12 groups of correlated programmes are resampled. Here the effect branch
+carries the signal: the base scorer reaches $0.049$, fusion adds nothing detectable to \ced{} alone
+($0.115$ against $0.126$; \ced{} alone minus fusion, $+0.028$ \ci{-0.014}{+0.077}), and STRING-kNN
+and \ced{} differ by no detectable margin (fused difference $+0.002$ \ci{-0.005}{+0.015}). The gain is not network proximity: ranking by
+STRING proximity to the programme's genes, which carries no direction, stays at chance ($0.000$
+pooled), and \vcced{} exceeds Base + proximity by $+0.090$ \ci{+0.061}{+0.117}. On the
+514 disease-versus-normal signatures, the gain is $+0.037$ \ci{+0.030}{+0.044}, and STRING-kNN leads \ced{} by a fused $+0.012$ \ci{+0.009}{+0.015}
+(\cref{app:rev-programme}).
+
+\subsection{Measured Responses of Related Genes Carry the Gain}
+\label{sec:context}
+\label{sec:vocabulary}
+\label{sec:analysis}
+\label{sec:scaling}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_evidence_v3.pdf}
+\caption{\textbf{The response-unseen gain depends on measured responses of functionally related
+genes.} Response-unseen candidates, $\bu{20}$. \textbf{a,}~Gain of \vcced{} over the base scorer
+with all atlas rows (solid) or a fixed row count per held context, 840 on average (dashed); row
+matching also lowers identity coverage.
+\textbf{b,}~Change relative to \ced{} (linear ridge), fused with the base scorer. \textbf{c,}~STRING-kNN
+minus \ced{} across neighbourhood size $k$, fused with the base scorer (solid) or effect alone
+(dashed); bands: 95\% query-gene (single-gene) or Hallmark-programme (programme) intervals.
+\textbf{d,}~Gain over the base scorer when each candidate's own responses are masked in
+random-gene folds, and when its STRING community is masked with it; labels:
+retained fraction with 95\% interval. Intervals in a, b, d: 95\% over query genes, some within the
+marker.}
+\label{fig:evidence}
+\end{figure}
+
+
+Which solver serves a candidate depends on what has been measured for it. Where its response was
+measured in other contexts, profile retrieval uses that measurement directly and beats \vcced{} by
+$+0.1519$ \ci{+0.1424}{+0.1602} (\cref{tab:solvers}). In mixed libraries, routing measured
+candidates to retrieval and the rest to effect transfer adds $+0.0125$ \ci{+0.0100}{+0.0150} over
+scoring every candidate with \ced{}, when half the pool is response-unseen (\cref{fig:generalization}, \cref{app:routing}).
+
+The amount of measured evidence moves the gain more than refinements of the effect map
+(\cref{fig:evidence}a,b). Atlases built from one, two and three training contexts with all their
+rows give pooled gains of $+0.025$, $+0.042$ and $+0.049$ over the base scorer (row-matched
+atlases: \cref{app:scaling-regression}). Among knowledge
+sources, STRING carries most of the signal: removing it lowers $\bu{20}$ by $0.0211$
+\ci{0.0177}{0.0235}, against $0.0013$ for MAP-KG. The tested refinements of \ced{} gain at most
+$+0.0009$ \ci{+0.0006}{+0.0013}.
+
+The structure of the target decides how local the transfer should be. On single-gene targets,
+the non-learned STRING-kNN is ahead of \ced{} at every $k$ from 1 to 200, by $+0.004$ to $+0.027$
+fused with the base scorer and by $+0.033$ to $+0.063$ alone (\cref{fig:evidence}c; controls in
+\cref{app:rev-knn}). On
+programme targets close neighbours lose their edge ($k=1$: $-0.017$), only broad averages lead
+($k=200$: $+0.034$, effect alone), and at $k=20$ the difference is not detectable.
+
+Both transfer solvers depend on the functional coverage of the atlas. Community-aware masking removed each candidate's STRING
+community (Leiden~\citep{traag2019leiden}) together with it, leaving 40\% of its 20 nearest
+neighbours in the atlas, against 80\% for size-matched random folds (\cref{fig:evidence}d). Each
+gain roughly halved: \vcced{} kept $0.569$ \ci{0.508}{0.645} of its gain and Base + STRING-kNN
+$0.518$ \ci{0.461}{0.574}, which stayed ahead of \vcced{}. About half of the transfer therefore
+depends on measured functional neighbours (\cref{app:rev-community}).
+
+\subsection{Better Prediction Does Not Ensure Better Design}
+\label{sec:prediction-design}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig4_decision_v3.pdf}
+\caption{\textbf{Better response prediction does not ensure better ranking.} Response-unseen
+candidates. \textbf{a,}~STRING-kNN across $k$ (labels) and the ridge (CED): median cosine between
+the predicted effect and the measured held-context response against effect-only $\bu{20}$, pooled
+over held contexts. \textbf{b,}~Matched-capacity forward MLP and the ridge, per held context
+(markers): validation fit (cosine on a gene-held-out split of the training contexts; both seeds), mean cosine of each
+candidate's prediction to the mean prediction, and effect-only $\bu{20}$, with the paired
+difference from \ced{} alone.
+\textbf{c,}~Effect-only $\bu{20}$ against held-context prediction across 18 atlas and input
+configurations per context, and within one atlas (point estimates).}
+\label{fig:diagnosis}
+\end{figure}
+
+
+Response fit and decision quality can diverge, within one estimator family and between model
+classes (\cref{fig:diagnosis}a,b). As $k$ in STRING-kNN grew from 1 to 200, the median cosine between its predicted effect and the measured
+held-context response rose from $0.040$ to $0.232$, while its effect-only $\bu{20}$ fell from
+$0.437$ to $0.370$. The predictions also became more alike, with mean cosine to the average
+prediction rising from $0.21$ to $0.78$. A fit criterion therefore selects the largest $k$, the
+worst for design: the kNN's own inner cross-validation does exactly this (\cref{app:rev-knn}).
+Across families the relation is not monotone. \ced{} fits the measured response better than
+STRING-kNN at $k=20$ ($0.219$ against $0.164$), and does so in every stratum of neighbour support,
+yet ranks worse ($0.294$ against $0.383$).
+
+A matched-capacity forward MLP fitted gene-held-out validation responses at least as well as \ced{}
+in every context, with cosines of $0.139$ to $0.167$ against $0.136$ to $0.154$, but ranked
+candidates far worse (\cref{fig:diagnosis}b). Alone it scores $0.128$, $-0.189$ \ci{-0.204}{-0.173} below \ced{} alone and $-0.330$
+\ci{-0.344}{-0.309} below \vcced{}; fused with the base scorer it changes $\bu{20}$ by $+0.0009$
+\ci{-0.0005}{+0.0021}, where \ced{} adds $+0.049$. Its predictions collapse towards the
+shared response: their mean cosine to the average prediction is $0.90$ to $0.96$, against $0.74$ to
+$0.78$ for \ced{} (one architecture and training recipe, \cref{app:rev-forward}).
+
+Prediction accuracy does track large changes in the available data: across atlas and input
+configurations it is rank-correlated with effect-only design utility in each held context
+(Spearman $\rho=0.31$ to $0.71$, $p<10^{-4}$; \cref{fig:diagnosis}c). Within a fixed atlas, four of
+five changes to basis rank or candidate features move prediction and design in opposite directions.
+Accuracy can flag a change in the evidence, but it did not choose among the tested estimator variants.
+
+\section{Discussion and Conclusion}
+\label{sec:conclusion}
+\label{sec:discussion}
+VCDesign evaluates intervention design by the outcomes an experiment would observe: the measured
+responses of the candidates a budget allows. On this objective retrieval, identification, forward
+simulation and direct scoring become comparable, and the best solver follows from what has been
+measured. Candidates whose own responses are absent from the measurements used to infer effects can
+still be ranked from the responses of functionally related genes, by a learned map or a simple
+neighbour average, for single-gene, programme and disease-signature targets. Masking a candidate's
+functional neighbourhood roughly halves this gain, and better response fit did not give better
+selections. Design quality therefore depends on the functional coverage of measured perturbations,
+and response-prediction accuracy does not stand in for it.
+
+These results cover single-gene CRISPRi in four cell lines, with outcomes scored by transcriptomic
+direction. On a realized-outcome endpoint graded across batch-disjoint quarters (PHR@20, which moves
+in steps of 0.05), the gain is $+0.0171$ in mean and $0.000$ in median
+(\cref{app:external-baselines}), and the Hallmark programmes are correlated, with an effective
+number of 4.5. Two results bound the transfer. In a K562 stress test it weakened as the library grew
+towards genome scale (\cref{app:vocab-details}), and a candidate's own measured response remains far
+ahead of any transferred estimate ($0.697$ against at most $0.18$ $\bu{20}$ on programme targets).
+Progress may therefore depend as much on which perturbations are measured as on the models that use
+them.
+\textbf{Design capability is a property of a model together with the measurements it can draw on,
+and it has to be evaluated by the decisions it supports.}
+
+\FloatBarrier
+\label{mainmatter:end} %
+
+
+\subsection*{AI Use Statement}
+Generative AI tools were used to brainstorm and refine hypotheses and conceptual framing; provide
+feedback on methodology and experimental design; assist method implementation, data-reformatting
+code, and debugging; search and synthesize literature; interpret experimental results; revise
+scientific figures; and draft, translate, and edit manuscript text. They were not used to generate
+synthetic datasets, formulate or prove mathematical claims, or conduct qualitative or thematic
+data analysis. The authors checked AI-assisted
+ideas against the literature, reviewed and tested code, verified reported values against the analysis outputs, and approved every scientific decision and claim. The authors take responsibility for
+the final content.
+
+\subsection*{Ethics Statement}
+This work uses only publicly released CRISPRi Perturb-seq data from established human cell lines
+(K562 and RPE1 from \citet{replogle2022}; HepG2 and Jurkat from \citet{nadig2025}) and public
+knowledge resources \citep{szklarczyk2023string,feng2026mapkg,lin2023esm2}. No new experiments
+were performed, and no human-subjects or patient data were collected or used. \vcced{} ranks
+genetic interventions by how well they are predicted to realize a desired transcriptional
+transition in cultured cells. Its outputs are hypotheses that prioritize laboratory experiments,
+and they require experimental validation before any biological conclusion is drawn. The dual-use
+potential of such a ranking is limited, for three reasons. It ranks gene knockdowns, an
+intervention class already screened genome-wide in public atlases. It scores transcriptomic
+states of cell lines rather than organismal phenotypes. It creates no new biological agent or
+delivery method. Use in disease-related or therapeutic settings would call for functional
+validation and the biosafety and ethics review that such work normally requires.
+
+\subsection*{Reproducibility Statement}
+\Cref{sec:problem} defines the design problem, the model interface and the evaluation interface,
+including the utility and the metrics, and \cref{app:metrics} gives their exact computation. \Cref{sec:method} and \cref{app:implementation} specify the base scorer,
+Candidate Effect Distillation and the fusion rule, with all hyperparameters, random seeds and
+compute. For Candidate Effect Distillation this covers the response basis, the features, the ridge
+penalty grid and how the penalty is selected. \Cref{app:data} describes the data sources,
+preprocessing, batch-disjoint replicate views, identity splits and the query-eligibility rule.
+Every split used in the paper (identity roles, replicate views and masking folds) is a function of
+public identifiers, so it can be regenerated from the public data. \Cref{app:statistics} lists the statistic, bootstrap procedure, seeds
+and resampling unit for every result family. \Cref{app:additional,app:variants}
+report secondary endpoints and effect-model variants.
+
+The code release contains the
+source for preprocessing, model fitting
+and evaluation, a portable run configuration, tests and a synthetic example.
+
+\subsection*{Data and Code Availability}
+All experimental inputs are previously released datasets or public knowledge resources. K562 and
+RPE1 data come from the release associated with \citet{replogle2022}; HepG2 and Jurkat data are
+available from GEO under accession GSE264667~\citep{nadig2025}. STRING v12.0, MAP-KG, and ESM-2 are
+available from their cited releases. Code is available at
+\url{https://github.com/Boom5426/VCDesign}; it contains the model and
+evaluation source, a run configuration, tests and an example.
+
+\vcarxivacknowledgments
+
+
+\bibliography{references}
+
+\appendix
+\section{Data and Metrics}
+\label{app:data}
+
+\paragraph{Contexts.}
+\Cref{tab:app-data} summarizes the four CRISPRi Perturb-seq screens. K562 and RPE1 come from
+\citet{replogle2022}. HepG2 and Jurkat come from the dual-sgRNA CRISPRi screens of
+\citet{nadig2025} (GEO GSE264667, day 7, 10x Genomics 3$'$ v3), used as released in the public
+single-cell data, without reprocessing. In these two screens, identities are taken from the gene-level
+perturbation annotation, cells labelled non-targeting form the controls, and batches are the 10x
+GEM groups. All released cells are retained.
+
+Two gene axes connect the contexts. K562 and RPE1 share 7{,}094 measured genes, 86.0\% of the
+8{,}248 K562 genes. The RPE1 zero-shot experiment places RPE1 states on the K562 gene axis at these
+shared genes. All four contexts share 6{,}550 genes, and the leave-one-context-out, masking and
+atlas-scale experiments all use this shared axis.
+
+HepG2 is shallower than Jurkat. Over all perturbed identities of each screen, including those below
+the usable depth, the median identity has 45 cells in HepG2 and 83 in Jurkat, summed over both
+views.
+
+\begin{table}[h]
+\centering
+\caption{\textbf{Per-context data.} K562 trains the model; RPE1, HepG2 and Jurkat are held
+out. Sources: K562 and RPE1, \citet{replogle2022}; HepG2 and Jurkat, \citet{nadig2025}. Usable
+identities have at least 25 cells in each of the two batch-disjoint replicate views. The shared axis
+is the 6{,}550-gene axis common to the four contexts. Eligible queries pass the measurability rule
+of \cref{app:data-eligibility}; for K562 they are counted on the K562 evaluation split. Candidate
+pools are listed per experiment, and a query's own identity is always excluded from its pool. The
+three held-out contexts together contribute 1{,}333 queries (2{,}666 query-view rows) from 976
+query genes to the pooled masking results. --: not applicable.}
+\label{tab:app-data}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & K562 & RPE1 & HepG2 & Jurkat \\
+\midrule
+Role & training & held-out & held-out & held-out \\
+Cells & 1{,}989{,}578 & 247{,}914 & 145{,}473 & 262{,}956 \\
+Perturbations & 9{,}866 & 2{,}393 & 2{,}393 & 2{,}393 \\
+Batches (views 1 / 2) & 267 (131 / 136) & 56 (26 / 30) & 56 (26 / 30) & 55 (26 / 29) \\
+Measured genes & 8{,}248 & 8{,}749 & 9{,}622 & 8{,}880 \\
+Usable identities & 9{,}205 & 1{,}483 & 881 & 1{,}696 \\
+\quad \begin{tabular}[t]{@{}l@{}}training and development\\ identities on the shared axis\end{tabular} & 7{,}825 & & & \\
+Eligible queries & 342 / 1{,}380 & 502 & 207 & 624 \\
+Pool, evaluation split & 1{,}380 & -- & -- & -- \\
+Pool, zero-shot & -- & 1{,}483 & -- & -- \\
+Pool, masking & 1{,}430 & 1{,}273 & 764 & 1{,}450 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Responses and queries.}
+Counts are normalized to a library size of $10^4$ and transformed by $\log(1+x)$. For an identity
+in view $v$, the goal state is the pseudobulk of the identity's perturbed cells in the batches of
+$v$. The source state is a batch-matched control reference. It is the mean of the per-batch
+non-targeting control profiles, weighted by the identity's cell counts across the batches of $v$.
+The transition is goal minus source. The consensus response $\respc$, which \ced{} uses as its
+target, is the mean of an identity's two view transitions and is computed on training identities
+only. Every gene coordinate is kept. So when the knocked-down gene is on the measured gene axis, its
+own expression is part of the query transition and of every view response.
+
+\paragraph{Batch-disjoint replicate views.}
+A SHA-256 hash of the batch name assigns every batch of a context to view 1 or view 2 (K562: 131
+and 136 batches). A second, independent hash splits each view into two quarters (K562: 66, 65, 63
+and 73 batches), so the four quarters are also batch-disjoint. The same rule is applied to each
+context's own batch names. K562 uses the quarters for the realized-objective analyses; RPE1, HepG2,
+and Jurkat additionally use them for PHR@$B$ on identities with at least 25 cells in
+every quarter (\cref{app:metrics}).
+
+\paragraph{K562 identity split.}
+A SHA-256 hash of the identity name with a fixed salt assigns the 9{,}205 usable K562 identities to
+three splits: 6{,}445 training identities, a development split of 1{,}380 and the K562
+evaluation split of 1{,}380 (\cref{sec:setup}). The splits are identity-disjoint. An
+evaluation-split identity is never a training target, a training query or a training candidate, and
+the split plays no part in checkpoint, penalty or fusion selection.
+
+\paragraph{Query eligibility.}
+\label{app:data-eligibility}
+A transition can grade a ranking only if its two views agree, because one view forms the query and
+the other grades it. Consider a split of $n$ identities with view responses $\mathbf{r}^{(1)}_{g}$ and
+$\mathbf{r}^{(2)}_{g}$ (\cref{sec:problem}). The agreement of query $q$ is
+$E_q = \langle \mathbf{r}^{(1)}_{g_q}, \mathbf{r}^{(2)}_{g_q} \rangle$. Its one-sided permutation
+p-value against mismatched partners is
+\begin{equation}
+    p_q = \frac{1 + \bigl|\{\, g' \neq g_q : \langle \mathbf{r}^{(1)}_{g_q}, \mathbf{r}^{(2)}_{g'} \rangle \geq E_q \,\}\bigr|}{n}.
+    \label{eq:eligibility}
+\end{equation}
+A query is eligible when its Benjamini--Hochberg q-value \citep{benjamini1995fdr} is at most 0.05
+and $E_q > 0$. The rule and its level were set on the K562 training identities and are applied
+to every split and every context. On the evaluation split, 342 of 1{,}380 queries
+($24.78\%$) are eligible. In RPE1, HepG2 and Jurkat, 502 of 1{,}483 (33.9\%), 207 of 881
+(23.5\%) and 624 of 1{,}696 (36.8\%) usable identities are eligible.
+Eligibility filters queries only: on the evaluation split and in RPE1 zero-shot, ineligible identities
+remain in the candidate pool.
+
+\subsection{Metric Definitions}
+\label{app:metrics}
+
+\paragraph{Utility and ranking.}
+The utility $U(q,c)$ is the opposite-view cosine of \cref{eq:utility}. It is signed and continuous,
+and it is never a model input. It is computed from measurements independent of those that formed the
+query, because the grading view shares no batch with the query view. The pool $\Cq$ excludes the
+query's own identity, and $N_q = |\Cq|$. A method's ranking $\pi_q = (c_1, c_2, \dots)$ sorts $\Cq$
+by descending score, with ties broken by ascending candidate identifier.
+
+\paragraph{Budgeted utility.}
+\bu{B} and \mbu{} are defined in \cref{eq:bu} and \cref{sec:problem-eval}, with rank weights $w_j = 1/\log_2(j+1)$ and
+$\mathrm{RU}^{\star}@B$ the rank-weighted utility of the pool sorted by $U$. Two details complete
+the definition. First, the denominator of \cref{eq:bu} is floored at $10^{-8}$, so a query whose best
+prefix equals the random expectation never divides by zero. Second, $\mathrm{RU}_{\mathrm{rand}}(q)$,
+the mean utility of the pool, is the exact expectation of $\mathrm{RU}@B$ under a uniformly random
+ordering, because every rank then has the same expected utility. It therefore does not depend on $B$,
+and it is computed exactly, without sampled orderings.
+
+\paragraph{Replicate ceiling.}
+On the development split, ranking candidates by one replicate view of measured utility and grading
+in the other gives $\bu{10}$ $0.766$ and $0.797$, $\bu{20}$ $0.736$ and $0.738$, and $\bu{50}$
+$0.687$ and $0.698$ for the two grading directions. This reference uses development-split queries
+and candidates measured in all four quarters, so its pool differs from that of the
+evaluation-split measured-response oracle ($+0.8142$).
+
+\paragraph{Secondary metrics.}
+$\muat{B}(q) = \frac{1}{B}\sum_{j=1}^{B} U(q, c_j)$ is the plain mean utility of the top $B$.
+$\hvhit{B}(q) = \bigl|\{\, j \leq B : U(q, c_j) \geq Q_{0.95}(q) \,\}\bigr|$ counts the top-$B$
+candidates at or above $Q_{0.95}(q)$, the 0.95 quantile of $\{U(q,c) : c \in \Cq\}$. Every metric
+is computed per query-view row, and tables report its median over rows.
+
+\paragraph{Paired statistics and win rate.}
+For a first and a second method evaluated on the same $n$ rows, with per-row metric values $m_1(q)$
+and $m_2(q)$, the paired difference of a row is $\Delta_q = m_1(q) - m_2(q)$. We report the median
+and the mean of $\Delta_q$ over rows with 95\% bootstrap intervals (\cref{app:statistics}), and the
+win rate $\frac{1}{n}\sum_{q} \mathbf{1}[\Delta_q > 0]$, the share of rows on which the first
+method is strictly higher.
+
+\paragraph{Four-quarter realized outcomes.}
+This secondary endpoint asks whether executing a top-ranked intervention moves the cell closer to
+the goal than doing nothing. The intervention may be attenuated. For an attenuation $a \in [0, 1]$,
+\begin{equation}
+    J_{qc}(a) = 2a\, \alpha_{qc} - a^2 R_c ,
+\end{equation}
+which in expectation equals $\|\dq\|^2 - \|a\,\mathbf{r}_c - \dq\|^2$, the reduction in squared
+distance to the goal relative to no intervention. Here $\alpha_{qc}$ is the alignment of the
+candidate's response with the query's transition, and $R_c$ is the candidate's response energy.
+Both are computed as products across two batch-disjoint quarters. No measurement then multiplies
+itself, so neither statistic carries a noise-energy bias. For a query formed in view $v$, the
+attenuation $a^\ast$ that maximizes $J$ is chosen on the two quarters of $v$. The value
+$J_{qc}(a^\ast)$ is then realized on the two quarters of the opposite view.
+
+Two summaries are reported. $J$\,RU@$B$ is $\mathrm{RU}@B$ with the realized $J$ in place of $U$,
+averaged over the two views of a query. $J{>}0$@$B$ is the share of top-$B$ picks with positive
+realized $J$, pooled over queries in the first view. On the K562 evaluation split, both are
+computed on the 1{,}053 identities of that split with at least 25 cells in every quarter, which
+form the candidate pool, and on the eligible queries among them; the utility comparisons of
+\cref{app:variants} apply the same four-quarter construction to development-split queries. Values are
+reported in \cref{app:additional}.
+
+PHR@$B$ in the external contexts uses the same construction. For each query view, $a^\ast$ is
+chosen on that view's quarter pair and $J_{qc}(a^\ast)$ is realized on the opposite pair. The
+ranking is restricted to candidates with at least 25 cells in all four quarters, and the query must
+meet the same requirement. For the resulting top-$B$ prefix,
+\begin{equation}
+    \mathrm{PHR}@B(q)=\frac{1}{B}\sum_{j=1}^{B}
+    \mathbf{1}\!\left[J_{q c_j}(a^\ast_{q c_j})>0\right].
+\end{equation}
+\Cref{tab:phr} reports mean PHR@20 levels over query-view rows. Paired contrasts report both the
+mean and the median; pooled inference includes only contexts with at least 200
+four-way candidates.
+
+\paragraph{Latent endpoint value.}
+The endpoint-distance objective compared in \cref{app:variants} is this same construction at full
+strength, $V_{qc} = J_{qc}(1) = 2\alpha_{qc} - R_c$: the estimated reduction in squared distance to
+the goal when the candidate's response is realized undiscounted. It is used there as the utility in
+place of $U$, so a ranking formed on the two quarters of one view is graded by $V$ on the two
+quarters of the other view. Unlike \cref{eq:utility} it keeps effect magnitude, and its second term
+$-R_c$ is a property of the candidate alone.
+
+\section{Implementation Details}
+\label{app:implementation}
+
+This appendix lists every architectural choice and hyperparameter of \vcced{}, and
+\cref{tab:app-hparams} collects the settings in one place. Unless stated otherwise, all components
+operate on log-normalized pseudobulk states over the $8{,}248$ genes of the K562 screen.
+
+\paragraph{Base scorer architecture.} The base scorer has $30{,}111{,}233$ parameters. The source
+encoder maps $x_s$ to the source embedding $\mathbf{h}_s$ through Linear($8248$, $1024$), LayerNorm,
+GELU, Dropout, Linear($1024$, $512$), LayerNorm and GELU. The transition encoder maps
+$\dq = x_t - x_s$ to the transition embedding $\mathbf{h}_d$ through Linear($8248$, $2048$),
+LayerNorm, GELU, Dropout, Linear($2048$, $1024$), LayerNorm, GELU, Dropout, Linear($1024$, $512$)
+and LayerNorm. The FiLM layer~\citep{perez2018film} is one Linear($512$, $1024$) on $\mathbf{h}_s$,
+whose output is split into $\boldsymbol{\gamma}$ and $\boldsymbol{\beta}$. Its weight is initialized
+to zero and its bias to $(\mathbf{1}, \mathbf{0})$, so the modulation is the identity at
+initialization. The query embedding is Linear($512$, $256$) applied to
+$\boldsymbol{\gamma} \odot \mathbf{h}_d + \boldsymbol{\beta}$, followed by $\ell_2$ normalization.
+
+On the candidate side, each knowledge modality with input dimension $d$ has an adapter:
+LayerNorm($d$), Linear($d$, $512$), GELU, Dropout, Linear($512$, $128$) and LayerNorm. A learned
+$128$-dimensional modality embedding, initialized from $\mathcal{N}(0, 0.02^2)$, is added, and each
+token is $\ell_2$-normalized. Tokens are averaged over present modalities, projected by
+Linear($128$, $256$) and $\ell_2$-normalized. A candidate with no present modality receives the zero
+vector. All dropout rates are $0.10$. The temperature is
+$\tau = \min(e^{\theta}, 100)$, with $\theta$ initialized to $\log(1/0.07)$.
+
+\paragraph{Candidate knowledge.} Both knowledge blocks come from public static sources. The STRING
+block is built from the STRING v12.0 physical subnetwork~\citep{szklarczyk2023string}, using the
+experimental and database channels with text mining set to zero. It is compressed to $512$
+dimensions by truncated SVD~\citep{halko2011} and standardized on the K562 training identities where
+present. The MAP-KG block is the $1{,}024$-dimensional output of the released MAP-KG gene
+projector~\citep{feng2026mapkg}, applied to the released ESM-2 gene dictionary~\citep{lin2023esm2}.
+The projector comes from the released knowledge-encoder checkpoint. That checkpoint is pretrained on
+14 public static sources (gene, drug and relation databases), which contain no expression matrix or
+perturbation response. The separately released perturbation-prediction checkpoint is not used.
+
+On the development split, the STRING block covers $0.9232$ of identities and the MAP-KG block
+$0.9333$. Each block has a presence flag, which also serves as the pooling mask of the candidate
+encoder. $376$ of the $6{,}445$ K562 training identities have no modality. They lie outside the
+knowledge universe of both sources, so they score exactly zero in both branches.
+
+The knowledge set is STRING and MAP-KG. Gene-description text, which can restate published
+perturbation phenotypes, is not part of \vcced{}; it enters only comparators (the text-augmented
+ranker, the GenePT baselines and PRESAGE). STRING's experimental channel and MAP-KG's pretraining
+graph both include BioGRID relations, identically in every compared arm.
+
+\paragraph{Base scorer training.} The base scorer learns from pairs of candidates whose utility gap
+exceeds the measurement noise. Each K562 training identity serves as a query in both replicate
+views, and the label is the utility of \cref{eq:utility}, computed among training identities. For
+query-view row $q$, let $\mathcal{S}_q$ be the union of three candidate sets: the utility top $128$,
+the predicted top $128$ under the current weights, and $256$ uniformly random candidates. The
+query's own identity is excluded. The measurement margin $m_q$ is the median over candidates of
+$\bigl|\cos(\mathbf{r}^{(1)}_{g_q}, \mathbf{r}^{(1)}_c) - \cos(\mathbf{r}^{(2)}_{g_q}, \mathbf{r}^{(2)}_c)\bigr|$.
+It is the typical disagreement between the utilities that the two replicate views assign to the
+same candidate. The pair set $\mathcal{P}_q$ holds all ordered pairs $(c, c')$ in $\mathcal{S}_q$
+with $U(q,c) - U(q,c') > m_q$, subsampled uniformly to at most $4{,}096$ pairs. Over a minibatch
+$\mathcal{Q}$, the pairwise loss is
+\begin{align}
+  \label{eq:app-pair}
+  \mathcal{L}_{\mathrm{pair}} &=
+  \frac{\sum_{q \in \mathcal{Q}} \sum_{(c,c') \in \mathcal{P}_q} \omega_{qcc'}\,
+        \log\bigl(1 + e^{\sbase(q,c') - \sbase(q,c)}\bigr)}
+       {\sum_{q \in \mathcal{Q}} \sum_{(c,c') \in \mathcal{P}_q} \omega_{qcc'}},\\
+  \omega_{qcc'} &= \mathrm{clip}\Bigl(\frac{U(q,c) - U(q,c')}{\mathrm{IQR}_q},\, 0.25,\, 4\Bigr)\,
+             \rho\bigl(\mathrm{rank}_q(c)\bigr), \nonumber
+\end{align}
+where $\mathrm{IQR}_q$ is the interquartile range of $U(q,\cdot)$ over the candidate set. The rank
+weight $\rho$ focuses the loss on the top of the ranking. It is $4$, $2$, $1$ and $0.5$ for a better
+candidate at utility rank at most $20$, at most $64$, at most $128$, and beyond.
+
+Training has two phases. Epochs $1$ to $5$ minimize $\mathcal{L}_{\mathrm{pair}}$. Epochs $6$ to
+$10$ minimize $\mathcal{L}_{\mathrm{pair}} + 0.5\,\mathcal{L}_{\mathrm{set}}$, where the set loss is
+\begin{equation}
+  \label{eq:app-set}
+  \mathcal{L}_{\mathrm{set}}(q) = \log\sum_{c \in \Cq} e^{\sbase(q,c)}
+  - \log\sum_{c \in \mathcal{T}_q} e^{\sbase(q,c)},
+\end{equation}
+averaged over the minibatch. It raises the set $\mathcal{T}_q$ of the $20$ highest-utility
+candidates above the rest of $\Cq$. Its size matches the intended budget of about $20$ experiments.
+Training uses AdamW~\citep{loshchilov2019adamw} with learning rate $10^{-4}$ and weight decay
+$10^{-4}$, gradient-norm clipping at $1.0$ and bfloat16 autocast. Each minibatch
+holds $8$ training identities, that is, $16$ query-view rows with both views of each identity.
+Checkpoints from epochs $6$ to $10$ are compared by median \mbu{} on the development split, and epoch
+$8$ is selected. The fused model selects the same epoch under its own score, so \vcced{} and the
+base-scorer arm share every weight.
+
+\paragraph{Text-augmented ranker.} The text-augmented ranker has the dual-encoder architecture of the base
+scorer and is trained with the same recipe: AdamW, the pairwise loss in epochs $1$
+to $5$, and the set loss added in epochs $6$ to $10$. It differs in two ways. Its knowledge also
+includes gene-description text embeddings (NCBI gene descriptions encoded with all-MiniLM-L6-v2,
+$384$ dimensions). A candidate without knowledge receives a learnable token. The base scorer omits
+the text and gives such candidates the zero embedding.
+
+\paragraph{Candidate Effect Distillation.} The consensus response is
+$\respc = \tfrac{1}{2}(\mathbf{r}_c^{(1)} + \mathbf{r}_c^{(2)})$, the mean of the candidate's two
+view transitions. The basis $\Wb$ is the rank-$256$ uncentered randomized SVD of the training
+consensus responses (settings in \cref{tab:app-hparams}). The feature vector
+has $1{,}538$ dimensions: the $512$ STRING and $1{,}024$ MAP-KG values, each multiplied by its
+presence flag, and the two flags. Features are standardized with the mean and standard deviation
+over training rows, and the scale is floored at $10^{-8}$. The intercept is the mean target. The
+ridge is fit on the K562 training identities that carry at least one modality ($376$ of the
+$6{,}445$ carry none). The penalty grid is $\lambda \in \{10^{-2}, 10^{-1}, \dots, 10^{5}\}$ (eight
+values). Five identity folds, with the response basis refitted on each fold's training rows, select the penalty
+with the highest mean held-out gene-space cosine between $\Wb\zhat$ and $\respc$; this is $\lambda = 10^4$ on
+K562 and in all 36 held-context fits (3 contexts, the measured fit and 5 masking folds, raw and unit
+targets). A
+candidate with no modality receives $\ehat = \mathbf{0}$ and an effect score of $0$.
+
+\paragraph{Fusion.} Fusion fits no additional weight. The per-query standardization
+$z_q$ of \cref{eq:fusion} uses the population standard deviation over the candidate set, floored at
+$10^{-12}$, and the effect term enters with unit weight. Fusion form and weight were selected on the
+development split. In the comparison using the text-augmented ranker as the base, equal-weight
+fusion improved top-10 mean utility and realized-objective RU@10; an effect weight of $0.25$ fitted
+on K562 training identities reached a higher median $\mbu$ level but left those two quantities
+unchanged relative to the text-augmented ranker.
+
+\paragraph{Cross-context deployment.} The base scorer is trained once on K562 and is used without
+retraining in every context.
+States of another context are embedded on the $8{,}248$-gene K562 axis at the shared genes, with
+zeros at the remaining genes. The effect predictor depends on the experiment. In the RPE1 zero-shot
+experiment, it is the K562 effect predictor as fitted on K562, and the effect cosine is computed on
+the $7{,}094$ genes that K562 and RPE1 share. In the leave-one-context-out, masking and
+atlas-scaling experiments, it is refit on the shared 6{,}550-gene axis of the four contexts. The
+refit uses one equally weighted row per (context, identity) pair, no context feature, and the rank,
+seed, penalty grid and cross-validation above. Per-fold refits under masking follow the protocol of
+\cref{app:masking-details}.
+
+\paragraph{Compute.} All experiments except the PRESAGE fits of \cref{app:external-baselines} ran on one workstation with a single NVIDIA GeForce RTX 4090
+GPU (24 GB) and an AMD Ryzen 9 7900X CPU, using Python 3.11, PyTorch 2.4.1 and NumPy 1.26.
+The PRESAGE fits ran on NVIDIA H200 GPUs at the National Supercomputing Centre
+Singapore, using Python 3.12, PyTorch 2.14 and NumPy 2.1.
+Training the base scorer takes $213$ seconds for all ten epochs: about $19$ seconds per pairwise
+epoch and $23$ seconds per epoch with the set loss. \ced{} is a closed-form ridge fit. The complete
+leave-one-context-out experiment, which refits \ced{} $28$ times (four held contexts, seven training
+atlases each) and scores and bootstraps every fold, took $4.3$ minutes.
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \caption{Hyperparameters of \vcced{}. The base scorer and \ced{} are trained on the K562 training
+  identities. Cross-validation on these identities selects the ridge penalty, and median \mbu{} on
+  the development split selects the checkpoint epoch.}
+  \label{tab:app-hparams}
+  \begin{tabular}{llr}
+    \toprule
+    Component & Setting & Value \\
+    \midrule
+    Base scorer & parameters & $30{,}111{,}233$ \\
+                & source / transition embedding width & $512$ / $512$ \\
+                & modality token width; joint embedding width & $128$; $256$ \\
+                & dropout & $0.10$ \\
+                & temperature clamp; initial temperature & $100$; $1/0.07$ \\
+    \midrule
+    Training    & optimizer & AdamW \\
+                & learning rate; weight decay & $10^{-4}$; $10^{-4}$ \\
+                & gradient-norm clip & $1.0$ \\
+                & minibatch & $8$ identities ($16$ query-view rows) \\
+                & epochs (pairwise; pairwise + set) & $1$--$5$; $6$--$10$ \\
+                & pair pool: utility top; predicted top; random & $128$; $128$; $256$ \\
+                & max.\ pairs per query & $4{,}096$ \\
+                & gap-weight clip; rank weights & $[0.25, 4]$; $4/2/1/0.5$ \\
+                & set-loss top size; set-loss weight & $20$; $0.5$ \\
+                & selected epoch & $8$ \\
+                & seed & $20260916$ \\
+    \midrule
+    \ced{}      & basis rank $r$ & $256$ \\
+                & SVD seed; oversampling; power iterations & $20260918$; $32$; $4$ \\
+                & feature dimension & $1{,}538$ \\
+                & penalty grid; CV folds; fold seed & $10^{-2}$--$10^{5}$; $5$; $20260918$ \\
+                & selected penalty (K562) & $10^{4}$ \\
+    \midrule
+    Fusion      & effect weight; std.\ floor & $1$; $10^{-12}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Statistical Procedures}
+\label{app:statistics}
+
+Every comparison in the paper is paired. All arms rank the same candidate pool for the same
+query-view rows under the same utility, so each row yields one paired difference per contrast.
+This section states the replicate structure, the statistics and the resampling unit of each
+result family.
+
+\paragraph{Replicate structure.}
+Each usable identity gives two query-view rows. Each row forms its query in one view and grades
+it with the responses of the other (\cref{sec:problem}). A knockdown identity is usable when it has at least $25$ cells in each of two
+batch-disjoint replicate views (\cref{app:data}).
+K562 identities carry about $108$ cells per view. Over all perturbed identities, the median HepG2
+and Jurkat identity has $45$ and $83$ cells summed over both views. Each view is further split into
+two batch-disjoint quarters, which support the K562 realized objective and the external-context
+PHR@20 analysis reported in \cref{app:additional}.
+
+\paragraph{Query eligibility.}
+A query is graded only when its two replicate views reproduce its transition. The rule is a
+permutation test with Benjamini--Hochberg control, defined in \cref{app:data-eligibility}.
+Eligible transitions are far more reproducible than rejected ones. On the development split,
+ranking candidates by their measured-response cosine in one view and grading in the other gives
+\mbu{} $0.7355$ on eligible queries and $0.1571$ on rejected ones.
+
+\paragraph{Statistics.}
+The level of an arm is its median over query-view rows. A contrast between two arms is the
+median of the per-row paired differences. On the K562 evaluation split, the mean paired
+difference is reported beside it (\cref{tab:main}). The win rate is the share of rows with a
+strictly positive paired difference, so ties do not count as wins. Intervals are $95\%$
+percentile bootstrap intervals with $10{,}000$ replicates and seed $20260916$. In each replicate,
+resampling units are drawn with replacement, every row of a drawn unit enters, and the median (or
+mean) is recomputed. \Cref{tab:app-units} lists the resampling unit of each result family.
+Intervals describe variation over queries with the trained models held fixed.
+
+\begin{table}[t]
+\centering
+\small
+\caption{\textbf{Resampling unit of each result family.} All intervals are $95\%$ percentile
+bootstrap intervals of the median paired difference, or of the mean where a mean is reported. A cluster holds every query-view row that shares its label.
+Pooled rows cover RPE1, HepG2 and Jurkat, each held out from training in turn. Families that
+pool contexts resample query genes, so the views and contexts of one gene stay together.}
+\label{tab:app-units}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{0.29\linewidth}p{0.20\linewidth}p{0.20\linewidth}p{0.24\linewidth}@{}}
+\toprule
+Result family & Reported in & Rows & Resampling unit \\
+\midrule
+\raggedright K562 evaluation split & \raggedright \cref{tab:main}, \cref{fig:hero}a,b & \raggedright $684$ ($342$ queries) & \raggedright query identity (both views)\tabularnewline
+\raggedright RPE1 zero-shot, with fusion controls & \raggedright \cref{tab:context,tab:ablation} & \raggedright $1{,}004$ ($502$ queries) & \raggedright query-view row\tabularnewline
+\raggedright Pooled masking gains & \raggedright \cref{tab:masking} & \raggedright $2{,}666$ ($1{,}333$ queries; $976$ genes) & \raggedright query gene (all views, contexts)\tabularnewline
+\raggedright Pooled estimator ablations & \raggedright \cref{tab:ablation}; pooled rows of \cref{tab:app-variants,tab:app-sensitivity} & \raggedright $2{,}666$ ($1{,}333$ queries; $976$ genes) & \raggedright query gene (all views, contexts)\tabularnewline
+\raggedright External-baseline paired contrasts & \raggedright \cref{tab:external-paired}, \cref{fig:generalization}a & \raggedright pooled RPE1, HepG2 and Jurkat & \raggedright query gene (all views, contexts)\tabularnewline
+\raggedright Held-context gains over the base scorer, masking arm differences and estimator variants & \raggedright \cref{fig:design}b, \cref{fig:generalization}b, \cref{fig:evidence}a,b & \raggedright per context and pooled & \raggedright query gene (all views, contexts)\tabularnewline
+\raggedright Mixed-pool routing and candidates the base scorer never trained on & \raggedright \cref{fig:generalization}c, \cref{tab:app-routing,tab:app-routing-contrasts,tab:app-joint-unseen} & \raggedright $2{,}666$ ($1{,}333$ queries; $976$ genes); untrained-query row $1{,}002$ ($361$ genes) & \raggedright query gene (all views, contexts)\tabularnewline
+\raggedright High-value-hit differences & \raggedright \cref{fig:hero}b & \raggedright $684$ ($342$ queries) & \raggedright query identity (both views; mean)\tabularnewline
+\raggedright PHR@20 contrasts & \raggedright \cref{tab:phr} & \raggedright four-way sub-pools; pooled inference uses contexts with at least 200 candidates & \raggedright query gene (all views, contexts)\tabularnewline
+\raggedright Value of historical response exposure & \raggedright \cref{tab:masking} & \raggedright per held context & \raggedright query identity (both views)\tabularnewline
+\raggedright K562 fold at full class size ($6{,}255$ response-unseen, $1{,}570$ measured) & \raggedright \cref{fig:vocab-scaling,tab:app-poolsize,tab:app-variants} & \raggedright development split & \raggedright query-view row\tabularnewline
+\raggedright Development-split contrasts & \raggedright \cref{app:variants} & \raggedright development split & \raggedright query-view row; query identity (views averaged) for utility-choice intervals on the mean\tabularnewline
+\midrule
+\multicolumn{4}{@{}p{\linewidth}@{}}{\emph{Point estimates (median paired difference, no
+interval):} per-context raw-target masking gains; leave-one-context-out transfer; raw-target atlas-scale controls (\cref{fig:scaling})
+(row-sampled arms averaged over five seeds); per-context mixed-pool gains (\cref{tab:app-routing-context}); vocabulary-size curve below
+full class size (median over three random subsamples per size);
+reconstruction cosines; per-context rows of \cref{tab:app-variants,tab:app-sensitivity} (raw
+norm alone, unit-direction targets, retention, win rate); the four-fold context-conditioned map
+and planted residual; CellNavi levels (one fine-tune per context and configuration).} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Prediction and design.}
+The within-context association of \cref{fig:diagnosis}c is the Spearman coefficient over the
+distinct configurations of each held context (18 each, after removing three fits that duplicate
+another because the smallest atlas is already row-matched). Its significance is a stratified
+permutation test: design values are permuted within each held context, the statistic is the mean of
+the three within-context coefficients ($0.572$), and $20{,}000$ permutations with seed $20260916$
+give $p<10^{-4}$. The pooled coefficient over all 57 points, $0.610$ ($0.645$ in the measured setting), treats points as independent
+and is a descriptive summary (\cref{app:external-baselines}).
+
+\paragraph{Runs and randomness.}
+The primary results use one base-scorer training run, with the seed of \cref{tab:app-hparams}; two further seeds are reported in \cref{app:rev-checks}. \vcced{} and the base-scorer arm share its
+epoch-$8$ checkpoint, so the evaluation-split comparison isolates \ced{}. The response basis is computed by
+randomized SVD \citep{halko2011} with the settings of \cref{tab:app-hparams}. The ridge fit and the fusion rule are deterministic. The random-ranking baseline is
+a single draw. The raw-target row-matched atlas controls average five fixed row-sampling seeds per arm. The
+vocabulary-size curve takes the median over three random subsamples per size, and the full class
+is used at its own size. Every other assignment (identity roles, replicate views, context quarters,
+masking folds, the response-unseen share of mixed vocabularies and the row subsamples of the
+unit-direction row-matched atlases) is a SHA-256 hash of an identifier.
+
+Each CellNavi level comes from one fine-tune per context and class-set configuration, so CellNavi
+levels carry no training-seed interval. STATE levels come from one inference seed. Intervals for external comparisons
+resample query genes with the trained models held fixed.
+
+\paragraph{Primary comparisons and model selection.}
+The primary K562 comparison is \vcced{} against the base scorer on \mbu{}; the primary
+cross-context comparison is the same contrast on masked $\bu{20}$. Other contrasts are secondary,
+and their intervals are not adjusted for multiplicity. The K562 configuration (raw-target \ced{}, the checkpoints, the hyperparameters
+of \cref{tab:app-hparams}, the ridge penalty, the fusion rule, the eligibility rule and the metrics)
+is chosen on the training and development splits and applied unchanged to the K562 evaluation
+split. For held contexts, unit-direction and raw targets were first compared on the evaluation pools themselves. A nested selection that never reads the held context picks unit-direction targets in all three contexts, so the reported held-context values equal the nested
+estimate (\cref{app:rev-checks}); \cref{app:variants-target} reports raw-target results beside them. The PHR@20 analysis reports the median paired contrast,
+with pooled inference over contexts with at least $200$ four-way candidates. The protocols of the
+programme and disease-signature targets, the native-scale CellNavi variant, the matched-capacity
+forward model, community-aware masking, PRESAGE and the nested target selection were written down
+before their outcomes were computed. The STRING-to-programme proximity baseline, the STATE query
+shuffle, the forward-model collapse and centred-target analyses, and the comparison of STRING-kNN
+and \ced{} by programme direction were defined afterwards and serve as diagnostics.
+
+\section{Additional Results}
+\label{app:additional}
+
+Unless stated otherwise, entries in this appendix are
+\mbu{} values or paired \mbu{} differences (median over query-view rows), and intervals are
+95\% bootstrap intervals with the resampling unit listed in \cref{app:statistics}.
+
+\subsection{Companion Tables for Main Results}
+\label{app:main-tables}
+\Cref{tab:main} expands the held-out identity column of \cref{tab:solvers}; \cref{tab:masking,tab:ablation}
+are raw-target companions of the masking and ablation results.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{\ced{} improves the base scorer on held-out K562 identities.}
+342 queries (684 query-view rows); each row ranks 1{,}379 candidates. \emph{Top:} median \mbu{},
+\muat{B} and \hvhit{B} over rows. Bold marks a unique best value among deployable rankers; the
+oracle reads measured responses and is a reference. The $\hvhit{50}$ lead of \vcced{} comes from the
+97 candidates without knowledge features: with them demoted, its mean hit gain at $B=50$ falls from
+$+1.94$ to $+0.04$ (\cref{app:rev-k562}). \emph{Bottom:} paired \mbu{} differences (first
+minus second method) with 95\% paired identity-cluster bootstrap intervals (both views of a query resampled together) and win rates.}
+\label{tab:main}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{\muat{B}} & \multicolumn{3}{c}{\hvhit{B}} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-7}
+Method & \mbu{} & $B{=}10$ & $B{=}20$ & $10$ & $20$ & $50$ \\
+\midrule
+Random                  & $-0.0053$ & $+0.0072$ & $+0.0085$ & 0 & 1 & 2 \\
+Goal-blind prior        & $+0.1807$ & $+0.0344$ & $+0.0421$ & 2 & 5 & 10 \\
+CED effect only         & $+0.1245$ & $+0.0279$ & $+0.0256$ & 1 & 2 & 5 \\
+Text-augmented ranker   & $+0.3850$ & $\mathbf{+0.0767}$ & $+0.0642$ & 4 & 7 & 10 \\
+Base scorer             & $+0.3551$ & $+0.0754$ & $+0.0629$ & 4 & 6 & 9 \\
+\vcced{}                & $\mathbf{+0.3905}$ & $+0.0745$ & $\mathbf{+0.0673}$ & 4 & 7 & \textbf{12} \\
+\midrule
+\textit{Measured-response oracle (not deployable)} & \textit{$+0.8142$} & \textit{$+0.1458$} & \textit{$+0.1247$} & \textit{9} & \textit{16} & \textit{30} \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Paired \mbu{} contrast & Median [95\% CI] & Mean [95\% CI] & Win rate \\
+\midrule
+\vcced{} vs.\ base scorer                & $\mathbf{+0.0319}$ \ci{+0.0282}{+0.0378} & $+0.0342$ \ci{+0.0274}{+0.0414} & 0.751 \\
+\quad vs.\ text-augmented ranker          & $+0.0268$ \ci{+0.0140}{+0.0346} & $+0.0254$ \ci{+0.0150}{+0.0360} & 0.582 \\
+\quad vs.\ goal-blind prior               & $+0.2272$ \ci{+0.2020}{+0.2521} & $+0.2243$ \ci{+0.2037}{+0.2450} & 0.836 \\
+Base scorer vs.\ goal-blind prior         & $+0.1912$ \ci{+0.1638}{+0.2175} & $+0.1900$ \ci{+0.1706}{+0.2096} & 0.811 \\
+\quad vs.\ text-augmented ranker          & $-0.0066$ \ci{-0.0164}{+0.0031} & $-0.0088$ \ci{-0.0179}{+0.0004} & 0.465 \\
+\begin{tabular}[t]{@{}l@{}}CED effect only\\\quad vs.\ goal-blind prior\end{tabular} & $+0.0659$ \ci{+0.0206}{+0.1114} & $+0.0845$ \ci{+0.0578}{+0.1115} & 0.576 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{\ced{} keeps most of its gain for response-unseen candidates.} Paired \mbu{}
+differences of raw-target \ced{} against the K562 base scorer, median over the query-view rows of each held context.
+Measured: full atlas. Response-unseen: each candidate's responses removed from the atlas in every
+training context. Retained: response-unseen as a share of measured. Value of response exposure:
+size-controlled minus response-unseen arm at equal atlas size, with 95\% bootstrap intervals over
+query identities. Pooled: RPE1, HepG2 and Jurkat together, with 95\% bootstrap intervals over query
+genes.}
+\label{tab:masking}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Held context & & Response- & & Value of response \\
+(pool) & Measured & unseen & Retained & exposure [95\% CI] \\
+\midrule
+RPE1 ($1{,}273$)   & $+0.0594$ & $+0.0482$ & $81\%$  & $+0.0063$ \ci{+0.0038}{+0.0098} \\
+HepG2 ($764$)      & $+0.0524$ & $+0.0568$ & $108\%$ & $-0.0025$ \ci{-0.0059}{+0.0003} \\
+Jurkat ($1{,}450$) & $+0.0371$ & $+0.0301$ & $81\%$ & $+0.0069$ \ci{+0.0049}{+0.0090} \\
+\midrule
+Pooled & $+0.0488$ & $+0.0430$ & & \\
+       & {\scriptsize\ci{+0.0456}{+0.0526}} & {\scriptsize\ci{+0.0399}{+0.0470}} & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Goal-conditioned direction carries the gain.} Median paired \mbu{} differences
+between each variant and its reference, with 95\% bootstrap intervals. Upper block: terms fused
+with the base scorer in RPE1 zero-shot ($1{,}004$ query-view rows, resampled by query-view row).
+Lower block: unit-direction against raw-target \ced{}, pooled over RPE1, HepG2 and Jurkat, each
+held out in turn ($2{,}666$ query-view rows, resampled by query gene). Win rate: share of rows
+with a strictly positive difference. Only the goal-conditioned effect score adds to the base
+scorer, and unit-direction targets refine it for measured and response-unseen candidates.}
+\label{tab:ablation}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lllcc@{}}
+\toprule
+Variant & Reference & Setting & Median diff.\ [95\% CI] & Win rate \\
+\midrule
+\vcced{} & Base scorer & RPE1 zero-shot & $+0.0196$ \ci{+0.0146}{+0.0242} & $0.629$ \\
+Base + $\|\ehat\|$ & Base scorer & RPE1 zero-shot & $-0.0016$ \ci{-0.0104}{+0.0142} & $0.498$ \\
+Base + random score & Base scorer & RPE1 zero-shot & $-0.0511$ \ci{-0.0578}{-0.0452} & $0.252$ \\
+\midrule
+Unit-direction targets & \ced{} & Pooled, measured & $+0.0048$ \ci{+0.0039}{+0.0056} & -- \\
+Unit-direction targets & \ced{} & Pooled, response-unseen & $+0.0042$ \ci{+0.0032}{+0.0051} & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection{Response-Availability Controls}
+\label{app:response-availability-controls}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_masking.pdf}
+\caption{\textbf{Response availability decides which route serves a candidate, and the response-unseen
+gain is transfer from other candidates' responses.} \textbf{a,}~Pooled $\bu{20}$ with the candidate's own response masked
+from the effect atlas or measured elsewhere; labels are paired median gains; CED: \vcced{}.
+\textbf{b,}~Paired $\bu{20}$ lost at each masking step, 95\% query-gene intervals (most within the
+marker). \textbf{c,}~Pooled $\bu{20}$ gain over the base scorer as 0 to 100\% of each pool becomes
+response-unseen: CED scores every candidate, or measured ones are routed to retrieval;
+both arms are fused with the base scorer (\cref{app:routing}). Bands: 95\%
+query-gene intervals; label: paired median at 50\%.}
+\label{fig:generalization}
+\end{figure}
+
+The unit-direction CED comparisons in \cref{fig:generalization}b separate each candidate's own
+historical response from the overall size of the training atlas. The full-atlas, size-controlled,
+and response-unseen arms share queries, candidate pools, knowledge features, the base
+scorer, and fusion. The size-controlled and response-unseen arms have equal atlas row counts. Their pooled median paired
+$\bu{20}$ gains over the base scorer are $+0.0583$ \ci{+0.0530}{+0.0625},
+$+0.0584$ \ci{+0.0541}{+0.0623}, and $+0.0492$ \ci{+0.0456}{+0.0534}, respectively.
+
+\Cref{fig:generalization}b plots the paired differences between adjacent arms, computed row by row
+on the query-view rows shared by all arms, with the query-gene bootstrap of \cref{app:statistics}.
+Full atlas minus size-controlled atlas (the cost of a smaller atlas) is $+0.0008$
+\ci{+0.0003}{+0.0013} in RPE1, $+0.0001$ \ci{-0.0002}{+0.0004} in HepG2, $-0.0003$
+\ci{-0.0008}{+0.0001} in Jurkat and $+0.0002$ \ci{-0.0001}{+0.0005} pooled. Size-controlled minus
+response-unseen (the value of the candidate's own responses at equal atlas size) is $+0.0138$
+\ci{+0.0100}{+0.0169}, $-0.0029$ \ci{-0.0059}{+0.0006}, $+0.0077$ \ci{+0.0059}{+0.0097} and
+$+0.0078$ \ci{+0.0061}{+0.0096}; its pooled mean is $+0.0154$ \ci{+0.0127}{+0.0182}. These are
+unit-direction $\bu{20}$ counterparts of the raw-target value of historical response exposure in
+\cref{tab:masking}.
+
+In the mixed-pool experiment (\cref{fig:generalization}c), nested identity assignments make 0, 25, 50, 75, or 100\% of
+candidates response-unseen while preserving the query and candidate pools. When \ced{} scores every
+candidate, gains remain positive at every share. The within-context range across shares is
+$0.0164$ for RPE1, $0.0031$ for HepG2, and $0.0055$ for Jurkat. These unit-direction $\bu{20}$
+results accompany the raw-target $\mbu$ vocabulary analyses in \cref{app:vocab-details}; routing
+measured candidates to retrieval is analysed in \cref{app:routing}.
+
+\subsection{Routing Measured Candidates to Retrieval}
+\label{app:routing}
+This comparison uses the pools, queries and nested response-unseen assignment of \cref{fig:generalization}c.
+Both arms give each response-unseen candidate its masked \ced{} cosine. They differ only on
+measured candidates. \emph{\ced{} for all} keeps their unmasked \ced{} cosine; \emph{routed}
+replaces it by the profile-retrieval cosine. Each arm is combined with the base scorer by the
+fusion of \cref{eq:fusion}, which $z$-scores the two sources jointly. Its row $z$-scores span
+every usable identity of the held context ($1{,}483$, $881$ and $1{,}696$), of which only the pool
+is graded. A secondary normalization $z$-scores the two sources separately within each row, over
+pool candidates only. Nothing is trained, and no weight or calibration is fitted. The primary
+contrast is routed minus \ced{} for all at a 50\% response-unseen share (pooled $\bu{20}$). At 100\% the two arms are identical and equal the
+masked result; at 0\% \ced{} for all equals the measured result.
+
+\begin{table}[h]
+\centering
+\caption{\textbf{Routing measured candidates to retrieval in mixed pools.} Pooled paired $\bu{20}$
+gains over the base scorer, and routed minus \ced{} for all, by response-unseen share. Medians
+with 95\% query-gene intervals (976 clusters, 2{,}666 query-view rows). Joint fusion unless
+labelled source-wise.}
+\label{tab:app-routing}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& \multicolumn{2}{c}{Gain over the base scorer} & \multicolumn{2}{c}{Routed minus \ced{} for all} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Unseen share & \ced{} for all & Routed & Joint fusion & Source-wise \\
+\midrule
+0\%   & $+0.058$ & $+0.099$ & -- & -- \\[-2pt]
+      & {\scriptsize\ci{+0.053}{+0.062}} & {\scriptsize\ci{+0.095}{+0.104}} & & \\
+25\%  & $+0.058$ & $+0.083$ & $+0.0229$ & $+0.0226$ \\[-2pt]
+      & {\scriptsize\ci{+0.054}{+0.063}} & {\scriptsize\ci{+0.078}{+0.087}} & {\scriptsize\ci{+0.0197}{+0.0261}} & {\scriptsize\ci{+0.0199}{+0.0257}} \\
+50\%  & $+0.056$ & $+0.071$ & $\mathbf{+0.0125}$ & $+0.0123$ \\[-2pt]
+      & {\scriptsize\ci{+0.052}{+0.061}} & {\scriptsize\ci{+0.067}{+0.075}} & {\scriptsize\ci{+0.0100}{+0.0150}} & {\scriptsize\ci{+0.0096}{+0.0150}} \\
+75\%  & $+0.054$ & $+0.061$ & $+0.0055$ & $+0.0091$ \\[-2pt]
+      & {\scriptsize\ci{+0.051}{+0.059}} & {\scriptsize\ci{+0.057}{+0.065}} & {\scriptsize\ci{+0.0038}{+0.0072}} & {\scriptsize\ci{+0.0071}{+0.0115}} \\
+100\% & $+0.049$ & $+0.049$ & -- & -- \\[-2pt]
+      & {\scriptsize\ci{+0.046}{+0.053}} & {\scriptsize\ci{+0.046}{+0.053}} & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Routing improves selection: at 50\%, the pooled gain is $+0.0125$ \ci{+0.0100}{+0.0150}
+(\cref{tab:app-routing}). The
+full series, by context and for both normalizations, is in
+\cref{tab:app-routing-context,tab:app-routing-contrasts}. At 50\%, the gain is positive in
+every context: $+0.0070$ \ci{+0.0034}{+0.0105} in RPE1, $+0.0097$ \ci{+0.0047}{+0.0137} in HepG2
+and $+0.0188$ \ci{+0.0152}{+0.0222} in Jurkat. It also holds at the other budgets: $+0.0143$
+$\bu{10}$ and $+0.0095$ $\bu{50}$ in median, and $+0.25$ \ci{+0.20}{+0.30} high-value hits among the
+first 20 in mean. The benefit falls as fewer candidates are measured. At 75\%, the RPE1 and HepG2
+intervals include zero. At 25\% and 50\% the two normalizations agree pooled but not per context:
+source-wise scaling helps RPE1 more, and HepG2 and Jurkat less. At 75\% it gives the larger pooled
+gain.
+
+With every candidate measured (0\% unseen), the routed arm is the base scorer fused with retrieval. It reaches $\bu{20}$ $0.567$, against $0.675$ for retrieval alone,
+a paired difference of $-0.1008$ \ci{-0.1051}{-0.0929}. The difference is negative in every
+context: RPE1 $-0.135$, HepG2 $-0.110$, Jurkat $-0.074$. The routed arm still exceeds \vcced{} on
+measured candidates by $+0.0385$ \ci{+0.0357}{+0.0421}.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Routing series by context and normalization.} Median paired $\bu{20}$ gain
+over the base scorer at each response-unseen share. Joint: the fusion of \cref{eq:fusion}
+(primary); source-wise: the secondary normalization. Pooled intervals of the joint
+series are in \cref{tab:app-routing}.}
+\label{tab:app-routing-context}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lllccccc@{}}
+\toprule
+Context & Arm & Fusion & 0\% & 25\% & 50\% & 75\% & 100\% \\
+\midrule
+RPE1 & \ced{} for all & joint & $+0.0691$ & $+0.0675$ & $+0.0653$ & $+0.0620$ & $+0.0526$ \\
+ & \ced{} for all & source-wise & $+0.0771$ & $+0.0757$ & $+0.0727$ & $+0.0710$ & $+0.0601$ \\
+ & Routed & joint & $+0.1179$ & $+0.0888$ & $+0.0731$ & $+0.0634$ & $+0.0526$ \\
+ & Routed & source-wise & $+0.1197$ & $+0.1150$ & $+0.0914$ & $+0.0964$ & $+0.0601$ \\
+\addlinespace
+HepG2 & \ced{} for all & joint & $+0.0672$ & $+0.0703$ & $+0.0692$ & $+0.0701$ & $+0.0698$ \\
+ & \ced{} for all & source-wise & $+0.0810$ & $+0.0817$ & $+0.0789$ & $+0.0820$ & $+0.0770$ \\
+ & Routed & joint & $+0.0891$ & $+0.0824$ & $+0.0797$ & $+0.0700$ & $+0.0698$ \\
+ & Routed & source-wise & $+0.0910$ & $+0.0855$ & $+0.0823$ & $+0.0785$ & $+0.0770$ \\
+\addlinespace
+Jurkat & \ced{} for all & joint & $+0.0434$ & $+0.0445$ & $+0.0434$ & $+0.0428$ & $+0.0390$ \\
+ & \ced{} for all & source-wise & $+0.0501$ & $+0.0474$ & $+0.0476$ & $+0.0473$ & $+0.0430$ \\
+ & Routed & joint & $+0.0892$ & $+0.0761$ & $+0.0672$ & $+0.0544$ & $+0.0390$ \\
+ & Routed & source-wise & $+0.0898$ & $+0.0742$ & $+0.0652$ & $+0.0570$ & $+0.0430$ \\
+\addlinespace
+Pooled & \ced{} for all & joint & $+0.0583$ & $+0.0578$ & $+0.0561$ & $+0.0544$ & $+0.0492$ \\
+ & \ced{} for all & source-wise & $+0.0679$ & $+0.0663$ & $+0.0643$ & $+0.0620$ & $+0.0554$ \\
+ & Routed & joint & $+0.0994$ & $+0.0832$ & $+0.0709$ & $+0.0607$ & $+0.0492$ \\
+ & Routed & source-wise & $+0.1004$ & $+0.0908$ & $+0.0781$ & $+0.0766$ & $+0.0554$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Routed minus \ced{} for all, by context and normalization.} Median paired
+$\bu{20}$ difference with 95\% query-gene interval at each response-unseen share from 25 to
+75\%; at 100\% the arms are identical.}
+\label{tab:app-routing-contrasts}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Context & Fusion & 25\% & 50\% & 75\% \\
+\midrule
+RPE1 & joint & $+0.0222$ & $+0.0070$ & $+0.0030$ \\[-2pt]
+ & & {\scriptsize\ci{+0.0167}{+0.0270}} & {\scriptsize\ci{+0.0034}{+0.0105}} & {\scriptsize\ci{0.0000}{+0.0055}} \\
+ & source-wise & $+0.0341$ & $+0.0152$ & $+0.0170$ \\[-2pt]
+ & & {\scriptsize\ci{+0.0280}{+0.0407}} & {\scriptsize\ci{+0.0090}{+0.0201}} & {\scriptsize\ci{+0.0133}{+0.0208}} \\
+\addlinespace
+HepG2 & joint & $+0.0114$ & $+0.0097$ & $+0.0018$ \\[-2pt]
+ & & {\scriptsize\ci{+0.0063}{+0.0174}} & {\scriptsize\ci{+0.0047}{+0.0137}} & {\scriptsize\ci{-0.0007}{+0.0042}} \\
+ & source-wise & $+0.0093$ & $+0.0052$ & $+0.0023$ \\[-2pt]
+ & & {\scriptsize\ci{+0.0047}{+0.0153}} & {\scriptsize\ci{+0.0018}{+0.0092}} & {\scriptsize\ci{-0.0007}{+0.0063}} \\
+\addlinespace
+Jurkat & joint & $+0.0272$ & $+0.0188$ & $+0.0091$ \\[-2pt]
+ & & {\scriptsize\ci{+0.0233}{+0.0301}} & {\scriptsize\ci{+0.0152}{+0.0222}} & {\scriptsize\ci{+0.0069}{+0.0115}} \\
+ & source-wise & $+0.0205$ & $+0.0133$ & $+0.0056$ \\[-2pt]
+ & & {\scriptsize\ci{+0.0171}{+0.0240}} & {\scriptsize\ci{+0.0105}{+0.0178}} & {\scriptsize\ci{+0.0027}{+0.0089}} \\
+\addlinespace
+Pooled & joint & $+0.0229$ & $+0.0125$ & $+0.0055$ \\[-2pt]
+ & & {\scriptsize\ci{+0.0197}{+0.0261}} & {\scriptsize\ci{+0.0100}{+0.0150}} & {\scriptsize\ci{+0.0038}{+0.0072}} \\
+ & source-wise & $+0.0226$ & $+0.0123$ & $+0.0091$ \\[-2pt]
+ & & {\scriptsize\ci{+0.0199}{+0.0257}} & {\scriptsize\ci{+0.0096}{+0.0150}} & {\scriptsize\ci{+0.0071}{+0.0115}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection{Candidates the Base Scorer Never Trained On}
+\label{app:joint-unseen}
+The base scorer was trained on the K562 training identities. These include 68\% of the masked
+candidates in the held contexts (64 to 70\% per context), so the masked gain of
+\cref{sec:heldout} mixes candidates the base scorer trained on with candidates it did not. We
+regrade the masked scores on the candidates outside the K562 training identities.
+Nothing is refitted or re-normalized. Neither branch trained on these
+candidates' responses or on the held context. Of the 1{,}108, 502 are K562 development identities,
+whose responses selected the checkpoint and the fusion form (\cref{app:implementation}); the row ``Also
+outside development'' excludes them. The strata are built from identities alone. A size-matched control draws three pseudo-random subsamples of
+the trained candidates, each the size of the untrained stratum.
+
+\begin{table}[h]
+\centering
+\caption{\textbf{Masked gain on candidates the base scorer never trained on.} \vcced{} minus the
+base scorer, paired $\bu{20}$, median with 95\% query-gene interval; every query in both views,
+except the last row, which keeps the 361 query genes outside the K562 training identities.
+Levels are medians. Size-matched: untrained minus the mean over three equal-size subsamples of
+trained candidates.}
+\label{tab:app-joint-unseen}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& RPE1 & HepG2 & Jurkat & Pooled \\
+\midrule
+Untrained candidates & 407 of 1{,}273 & 273 of 764 & 428 of 1{,}450 & 1{,}108 of 3{,}487 \\
+Base scorer level & $0.257$ & $0.383$ & $0.387$ & $0.349$ \\
+\vcced{} level & $0.330$ & $0.379$ & $0.422$ & $0.391$ \\
+\midrule
+Paired gain & $+0.0479$ & $+0.0234$ & $+0.0273$ & $\mathbf{+0.0332}$ \\[-2pt]
+& {\scriptsize\ci{+0.0422}{+0.0551}} & {\scriptsize\ci{+0.0099}{+0.0345}} & {\scriptsize\ci{+0.0224}{+0.0314}} & {\scriptsize\ci{+0.0295}{+0.0373}} \\
+Minus size-matched & $+0.0035$ & $-0.0459$ & $-0.0079$ & $-0.0086$ \\[-2pt]
+& {\scriptsize\ci{-0.0042}{+0.0138}} & {\scriptsize\ci{-0.0567}{-0.0251}} & {\scriptsize\ci{-0.0143}{+0.0009}} & {\scriptsize\ci{-0.0152}{-0.0026}} \\
+Also outside development & $+0.0359$ & $+0.0009$ & $+0.0327$ & $+0.0313$ \\[-2pt]
+& {\scriptsize\ci{+0.0299}{+0.0428}} & {\scriptsize\ci{-0.0174}{+0.0187}} & {\scriptsize\ci{+0.0282}{+0.0387}} & {\scriptsize\ci{+0.0265}{+0.0356}} \\
+Untrained queries only & $+0.0449$ & $+0.0287$ & $+0.0243$ & $+0.0314$ \\[-2pt]
+& {\scriptsize\ci{+0.0339}{+0.0572}} & {\scriptsize\ci{+0.0095}{+0.0460}} & {\scriptsize\ci{+0.0184}{+0.0314}} & {\scriptsize\ci{+0.0265}{+0.0390}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The gain persists, positive in every context (\cref{tab:app-joint-unseen}), so the masked gain does
+not require the base scorer to have trained on the candidate. It is smaller than on size-matched
+trained candidates, mostly in HepG2. Both rankers score lower on the untrained candidates. On them,
+the base scorer reaches $0.349$, against $0.450$ to $0.483$ on the size-matched subsamples, and
+\vcced{} reaches $0.391$, against $0.512$ to $0.528$. The size-matched contrast compares candidate sets that differ in base-scorer training and possibly
+also in effect size and annotation depth. In HepG2, excluding the development identities as well leaves 157 candidates and
+an unresolved gain, $+0.0009$ \ci{-0.0174}{+0.0187}. On the untrained stratum at $\bu{50}$, HepG2 gives $-0.0036$
+\ci{-0.0186}{+0.0145}. Restricting the queries to untrained identities leaves the pooled gain at
+$+0.0314$.
+
+\subsection{External-Baseline and Realized-Outcome Companions}
+\label{app:external-baselines}
+The external comparison follows one evaluation protocol across RPE1, HepG2, and Jurkat.
+CellNavi reproduces its released tutorial (accuracy $0.5101$, weighted F1 $0.4979$ against
+$0.510$ and $0.498$) and is evaluated only in the measured setting because its closed-set head has no class for a
+masked candidate~\citep{wang2025cellnavi}. Each context uses one fine-tune from the released
+pretrained weights at the official recipe (global batch 128, 1,050 steps, step-1000 checkpoint), on
+cells of the identities the measured-setting effect atlas may use; the held context is never used for training.
+The official adaptation uses about 7,000 classes; the native-scale variant uses the candidate library itself (1,273, 764, and 1,450 classes), raising per-class exposure about
+six-fold without changing the trainer or step budget. Both versions learn: the final cross-entropy
+of the native version is $6.83$, $6.16$ and $6.86$ against chance values of $7.15$, $6.64$ and
+$7.28$.
+
+GEARS~\citep{roohani2024gears} can score response-unseen candidates and reproduces its reference
+Top-20 differential-gene MSE ($0.2456$ against $0.2540$), but each of its six adaptation fits predicts
+the same shift for every candidate, so it cannot rank a candidate library and has no score. The
+forward comparisons in the response-unseen setting are the CED effect-only arm and PRESAGE retrained
+under masking (below). PDGrapher and TxPert are not compared. PDGrapher's genetic mode requires a mutation vector that RPE1
+lacks, and only 45\% of its PPI nodes lie on the shared gene axis~\citep{gonzalez2026pdgrapher}.
+TxPert's public release supports inference only, from checkpoints trained on the K562 screen, so it
+cannot be retrained with candidates masked~\citep{txpert2025}.
+
+\begin{table}[h]
+\centering
+\caption{\textbf{Unified external-baseline evaluation.} Entries are median $\bu{20}$ over
+query-view rows. Response-unseen: the candidate's own responses are masked from the effect atlas; measured: they may enter it. The oracle reads held-context responses and is not deployable. PRESAGE is
+retrained per masking fold and scored in the response-unseen setting only, as the mean of two training seeds' rows. --:
+incompatible with the regime, not run in it, or companion not reported as a level.}
+\label{tab:external-unified}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+& Response-unseen & \multicolumn{4}{c}{Measured} \\
+\cmidrule(lr){2-2}\cmidrule(l){3-6}
+Method & pooled & RPE1 & HepG2 & Jurkat & pooled \\
+\midrule
+Random & $+0.002$ & $-0.005$ & $-0.010$ & $-0.003$ & $-0.005$ \\
+Goal-blind prior & 0.170 & 0.437 & 0.310 & 0.108 & 0.194 \\
+CellNavi, official class set & -- & 0.114 & $-0.098$ & $-0.047$ & $-0.020$ \\
+CellNavi, native class scale & -- & 0.279 & 0.196 & $-0.116$ & 0.015 \\
+STATE (ST-HVG, zero-shot) & -- & 0.146 & 0.633 & 0.483 & 0.369 \\
+PRESAGE, static sources & 0.261 & -- & -- & -- & -- \\
+PRESAGE, all released sources & 0.276 & -- & -- & -- & -- \\
+CED effect only & 0.294 & 0.326 & 0.427 & 0.438 & 0.396 \\
+Base scorer & 0.440 & 0.389 & 0.413 & 0.495 & 0.440 \\
+Base $+$ PRESAGE, static sources & 0.468 & -- & -- & -- & -- \\
+Base $+$ PRESAGE, all released sources & 0.489 & -- & -- & -- & -- \\
+\vcced{} & \textbf{0.499} & 0.462 & 0.485 & 0.556 & 0.508 \\
+Base $+$ STATE & -- & 0.491 & 0.567 & 0.587 & 0.545 \\
+Profile retrieval & -- & 0.666 & 0.658 & 0.691 & \textbf{0.675} \\
+\emph{Measured-response oracle} & \emph{0.951} & \emph{0.964} & \emph{0.937} & \emph{0.938} & \emph{0.951} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Native-scale CellNavi improves over its official adaptation in RPE1 and HepG2 but not Jurkat. Its
+pooled $\bu{20}$ remains below the base scorer. The query's own class has median rank 618 of 1,273 in RPE1, 238 of
+764 in HepG2, and 816 of 1,450 in Jurkat, even when other candidates achieve useful design scores.
+Identity recovery and outcome-based design therefore measure different orderings.
+
+\begin{table}[h]
+\centering
+\caption{\textbf{Paired contrasts under the unified protocol.} Values are median
+per-row $\Delta\bu{20}$ with 95\% query-gene bootstrap intervals.}
+\label{tab:external-paired}
+\footnotesize
+\begin{tabular}{@{}lc@{}}
+\toprule
+Contrast & Pooled difference [95\% CI] \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Response-unseen}} \\
+\vcced{} $-$ base scorer & $+0.0492$ \ci{+0.0456}{+0.0534} \\
+Base $+$ PRESAGE, static sources $-$ \vcced{} & $-0.0098$ \ci{-0.0124}{-0.0071} \\
+Base $+$ PRESAGE, all released sources $-$ \vcced{} & $+0.0013$ \ci{-0.0007}{+0.0036} \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Measured}} \\
+\vcced{} $-$ CellNavi, native scale & $+0.3363$ \ci{+0.3025}{+0.3652} \\
+\vcced{} $-$ Profile retrieval & $-0.1519$ \ci{-0.1602}{-0.1424} \\
+Base $+$ STATE $-$ \vcced{} & $+0.0264$ \ci{+0.0212}{+0.0310} \\
+STATE $-$ Profile retrieval & $-0.1456$ \ci{-0.1641}{-0.1308} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{STATE in the measured setting.} We also scored STATE
+\citep{state2026}, using the released \texttt{ST-HVG-Replogle} zero-shot checkpoints, which
+exclude the held cell line from their own training split. A candidate is represented by the model's
+one-hot perturbation index and scored by the cosine between its predicted response and the target,
+on the 2{,}000 highly variable genes the model outputs. Alone it reaches pooled $\bu{20}$ $0.369$,
+below the base scorer and far below retrieval, and it is uneven across contexts ($0.146$ in RPE1, $0.633$ in
+HepG2). Fused with the base scorer it reaches $0.545$, above \vcced{} by $+0.0264$
+\ci{+0.0212}{+0.0310} and below retrieval. Shuffling its query rows removes the fused gain, so the
+gain is goal-conditioned rather than a candidate prior. These checkpoints train on the other
+contexts' measured responses to the same perturbation identities, so the comparison belongs in the measured setting, with retrieval and CellNavi, and not in the
+response-unseen regime of the main results. The \texttt{ST-SE-Replogle} variant is not used, because
+the pretraining corpus of its input embedder is undocumented.
+
+\paragraph{PRESAGE in the response-unseen setting.} We retrained PRESAGE
+\citep{littman2025presage} under the masked protocol of the main results: for each held context
+and masking fold, on exactly the training rows of \ced{}, so no candidate's own response reaches its
+score. We use the released code, embedding cache and K562 genome-wide configuration, chosen because its training-set size matches ours. The
+coexpression source needs single-cell data and is omitted. The primary arm uses the 35 released
+static knowledge sources (MSigDB, STRING, GenePT, BioGPT and ESM2 embeddings) and a source built from
+the fold's training responses. No MSigDB gene-set name refers to the held screens. A secondary arm adds the five released sources measured in fitness or imaging screens
+(DepMap gene effect and four optical pooled screens). Fused with the base scorer, the
+primary arm gains $+0.0409$ \ci{+0.0364}{+0.0449} over the base scorer and is below \vcced{} by $-0.0098$
+\ci{-0.0124}{-0.0071}, in each held context and seed; alone it is below \ced{} alone by $-0.0414$
+\ci{-0.0501}{-0.0312}. The secondary arm shows no detectable difference from \vcced{} when pooled
+($+0.0013$ \ci{-0.0007}{+0.0036}): it is ahead in RPE1 ($+0.0106$ \ci{+0.0071}{+0.0179}) and behind
+in HepG2 ($-0.0097$ \ci{-0.0149}{-0.0013}). Both arms are below the STRING-neighbour average ($k=20$) fused with the base
+scorer, by $-0.0251$ \ci{-0.0279}{-0.0215} and $-0.0148$ \ci{-0.0175}{-0.0119}. PRESAGE does not
+collapse onto a shared response: its predictions have mean cosine $0.67$ to $0.77$ to the mean
+prediction, near the ridge's $0.74$ to $0.78$ and below the forward MLP's $0.90$ to $0.96$ in
+\cref{app:rev-forward}, which were measured on a different candidate set. Two training seeds; rows
+are the mean of the two seeds' rows. These runs used the GPU's default TF32 matrix products. A rerun in strict fp32 gives $-0.0137$ \ci{-0.0167}{-0.0108} for the
+primary contrast, below 0 in every context and seed, and $-0.0001$ \ci{-0.0029}{+0.0026} for the
+secondary arm.
+
+\paragraph{Four-quarter realized-outcome endpoint.}
+PHR@$B$ is the fraction of the selected prefix with independently realized positive endpoint
+improvement (\cref{app:metrics}). It is available only when the query and candidate have at least
+25 cells in each of four batch-disjoint quarters. Pooled inference uses the
+contexts with at least 200 candidates, RPE1 and Jurkat; HepG2 (74 candidates) is reported
+separately.
+
+\begin{table}[h]
+\centering
+\caption{\textbf{PHR@20 on the four-way sub-pool.} The base scorer and \vcced{} use response-unseen rankings. The
+oracle is not deployable. HepG2 is below the 200-candidate threshold and is excluded
+from the pooled contrast.}
+\label{tab:phr}
+\footnotesize
+\begin{tabular}{@{}lrrrccc@{}}
+\toprule
+Context & Candidates & Queries & Pooled & Base & \vcced{} & Oracle \\
+\midrule
+RPE1 & 247 & 86 & yes & 0.477 & 0.503 & 0.787 \\
+HepG2 & 74 & 16 & no & 0.648 & 0.670 & 0.798 \\
+Jurkat & 342 & 135 & yes & 0.692 & 0.703 & 0.835 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Across the pooled contexts, the \vcced{} minus base-scorer contrast has mean $+0.0171$
+\ci{+0.0083}{+0.0258} and median $0.000$. PHR@20 changes in steps of $0.05$. The oracle contrast is $+0.208$
+\ci{+0.186}{+0.232}, showing that the endpoint itself has headroom.
+
+\paragraph{Prediction and design.}
+Within a fixed atlas, prediction and design changes agree in sign for 3 of 15 response-unseen
+variant-context cells (9 of 15 in the measured setting): ranks 64 and 128 predict better but design
+worse, and rank 512 and dropping MAP-KG predict worse but design better, in every held context.
+
+\subsection{K562 Evaluation Split: Secondary Endpoints}
+\label{app:locked-secondary}
+
+\Cref{tab:app-secondary} adds the four-quarter realized objective (\cref{app:metrics}) to the
+evaluation-split comparison of \cref{tab:main}. It is computed on the $1{,}053$ candidates and the
+eligible queries measured in all four batch-disjoint quarters, so its population is a subset of
+the main table's. \vcced{} raises the realized-objective RU@10 over the base scorer by $+0.0201$
+(difference of medians) and raises the share of top-$10$ picks with a positive realized
+objective from $0.501$ to $0.513$; the text-augmented ranker is highest among deployable
+rankers on both quantities. Deeper in the budget the realized-objective difference is slightly
+negative ($-0.0049$ at $B=20$, $-0.0053$ at $B=50$), while the share of positive picks still
+rises at $B=20$. Paired mean utility of the top $20$ rises by a median of $+0.0043$ (mean
+$+0.0066$); for the top $10$ the median paired change is $-0.0009$ and the mean $+0.0052$.
+
+\begin{table}[h]
+\centering
+\caption{\textbf{Four-quarter realized objective on the K562 evaluation split.} Median
+realized-objective RU@10 and the share of top-$10$ picks with a positive realized objective,
+computed on the $1{,}053$ candidates and the eligible queries measured in all four quarters.}
+\label{tab:app-secondary}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Method & Realized RU@10 & Share with $J>0$ in top $10$ \\
+\midrule
+Random & $-0.03145$ & $0.269$ \\
+Goal-blind prior & $+0.01529$ & $0.374$ \\
+CED effect only & $+0.01029$ & $0.383$ \\
+Text-augmented ranker & $+0.08307$ & $0.517$ \\
+Base scorer & $+0.05286$ & $0.501$ \\
+\vcced{} & $+0.07296$ & $0.513$ \\
+\midrule
+\emph{Measured-response oracle (not deployable)} & \emph{$+0.36692$} & \emph{$0.732$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Context Transfer Details}
+\label{app:rpe1}
+\label{app:context-details}
+
+In the RPE1 zero-shot experiment (\cref{tab:context}, first row), the mean utility of the top $10$ rises from
+$+0.2426$ (base scorer) to $+0.2682$ (\vcced{}) and that of the top $20$ from $+0.2163$ to
+$+0.2437$; the measured-response oracle reaches \mbu{} $+0.9606$ on the same pool. The base
+scorer alone already exceeds random ranking by $+0.3085$ \ci{+0.2811}{+0.3309} with a win rate of
+$0.843$, so the effect branch improves a ranker that is already useful in RPE1. The split of RPE1
+queries by whether their knockdown is a K562 training identity ($313$ and $189$ queries) separates
+queries only: both groups rank the same $1{,}483$ candidates. The zero-shot
+experiment uses the K562 map on the K562 gene axis, whereas the leave-one-context-out
+experiments refit the map on the shared 6,550-gene axis, so the two K562-only values for RPE1
+($+0.0196$ and $+0.0201$) come from different maps on different gene axes.
+
+\paragraph{Leave-one-context-out atlases.}
+\Cref{tab:context} gives every leave-one-context-out atlas and the zero-shot entry. Which contexts enter the atlas
+matters. A Jurkat-only atlas gives $+0.0488$ on held RPE1, more than twice the K562-only gain of
+$+0.0201$. A HepG2-only atlas contributes little ($+0.0057$ on RPE1, $+0.0012$ on Jurkat); HepG2
+has $881$ usable identities and its median perturbed identity $45$ cells (both views, all
+identities), against $1{,}696$ and $83$ for Jurkat. In K562, where the base scorer was trained and already exceeds random by $+0.6382$,
+transfer adds little: $+0.0076$ with the three-context atlas and $+0.0005$ for response-unseen
+candidates under masking (development-split queries).
+
+\begin{table}[h]
+\centering
+\caption{\textbf{Context transfer.} \mbu{} differences of \vcced{} against the K562 base
+scorer (median over query-view rows of the held context). Zero-shot: the K562 map on the
+K562 gene axis, nothing trained on RPE1, 95\% bootstrap interval over query-view rows.
+Leave-one-context-out: the held context contributes no training row, \ced{} is refit on the shared
+6,550-gene axis, point estimates. --: the atlas contains the held context; empty: not reported.
+$^\dagger$Base scorer trained on K562; development-split queries.}
+\label{tab:context}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Effect atlas & Held RPE1 & Held HepG2 & Held Jurkat & Held K562$^\dagger$ \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Zero-shot, K562 gene axis}} \\
+K562 map, unchanged & $+0.0196$ \ci{+0.0146}{+0.0242} & & & -- \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Leave one context out, shared 6,550-gene axis}} \\
+K562 only & $+0.0201$ & $+0.0318$ & $+0.0277$ & -- \\
+Jurkat only & $+0.0488$ & & -- & $+0.0071$ \\
+RPE1 only & -- & & $+0.0259$ & $-0.0021$ \\
+HepG2 only & $+0.0057$ & -- & $+0.0012$ & $-0.0015$ \\
+Three other contexts & $\mathbf{+0.0594}$ & $\mathbf{+0.0518}$ & $\mathbf{+0.0343}$ & $\mathbf{+0.0076}$ \\
+\midrule
+Pool (usable identities) & $1{,}483$ & $881$ & $1{,}696$ & $7{,}825$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection{Controlled Masking Details}
+\label{app:masking-details}
+
+\paragraph{Masking protocol.}
+A SHA-256 hash of the gene symbol assigns every candidate to one of five folds. For each fold, the
+response-unseen arm removes the fold's responses from the distillation atlas in every training
+context, recomputes the response basis $\Wb$ from the remaining rows, and refits the ridge by the
+recipe of \cref{app:implementation} to predict effects for the fold. Cross-fitting over the five
+folds makes every candidate in the pool response-unseen. Removing a fold also shrinks the atlas, so
+the size-controlled arm scores each fold with the next fold's masked predictor: its atlas is reduced
+by the same amount, but the evaluated candidates stay measured. The measured arm uses the full
+atlas. All three arms share the knowledge features $\kc$, the pool, the queries, the utility, the
+fusion rule and the metric, so the size-controlled and response-unseen arms differ only in whether a
+candidate's own responses supervised its predicted effect. A held context's pool holds its usable
+candidates that some training context measured and that carry at least one knowledge modality. All arms also share the K562 base scorer.
+
+\paragraph{Reconstruction accuracy and design value.}
+\Cref{tab:app-reconstruction} compares the median cosine between predicted and measured
+consensus response, $\cos(\ehat, \respc)$, with the design gain retained under masking. Masking
+costs $14$ to $21\%$ of reconstruction accuracy but $0$ to $19\%$ of the design gain in RPE1,
+HepG2 and Jurkat; in HepG2 it costs $16\%$ of accuracy and none of the design gain. Ranking uses
+the direction of a predicted effect relative to the other candidates, which is more robust to
+masking than its absolute accuracy.
+
+\begin{table}[h]
+\centering
+\caption{\textbf{Reconstruction accuracy and design value under masking.} Median
+$\cos(\ehat, \respc)$ on the evaluated candidates, its relative drop under masking, and the
+share of the measured design gain that response-unseen candidates retain (\cref{tab:masking}).}
+\label{tab:app-reconstruction}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Held context & Measured & Response-unseen & Accuracy drop & Design gain retained \\
+\midrule
+RPE1   & $0.2981$ & $0.2360$ & $21\%$ & $81\%$ \\
+HepG2  & $0.3738$ & $0.3155$ & $16\%$ & $108\%$ \\
+Jurkat & $0.2158$ & $0.1847$ & $14\%$ & $81\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Mixed Vocabularies and Vocabulary Size}
+\label{app:vocab-details}
+
+In the mixed vocabularies of \cref{sec:vocabulary}, a nested hash of the gene symbol makes $25$,
+$50$ or $75\%$ of each masking pool response-unseen, with the same queries; these candidates take
+their predicted effect from the masking predictor that excluded them, and the rest keep the
+measured arm's prediction. The \ced{}-for-all arm of \cref{fig:generalization}c applies this design
+to the unit-direction estimator and $\bu{20}$; its routed arm scores the measured candidates by
+profile retrieval instead (\cref{app:routing}).
+\Cref{fig:vocab-scaling,tab:app-poolsize} report the separate raw-target vocabulary-size stress test for the
+response-unseen class, the measured class and all candidates of the K562 fold, whose queries are
+development-split identities and whose $7{,}825$ candidates are K562 training and development
+identities. The three subsamples disagree by more than the effect at $250$ and $500$ candidates
+for the response-unseen class and for all candidates, and at $250$ to $1{,}000$ for the measured
+class (vertical ranges in \cref{fig:vocab-scaling}); at $6{,}255$ its
+interval is \ci{-0.0154}{-0.0048}, and the full measured class ($1{,}570$) gives $+0.0095$
+\ci{+0.0066}{+0.0120}. At matched size the response-unseen class gains more than the measured
+class ($+0.0472$ against $+0.0023$ at $1{,}000$ candidates, $+0.0198$ against $+0.0095$ at
+$1{,}570$), so the decline with vocabulary size is not a cost of missing responses.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{figures/figS_vocab_scaling.pdf}
+\caption{\textbf{Vocabulary-scale stress test on the K562 development fold.} Paired
+$\Delta\mbu$ over the K562 base scorer for raw-target CED as measured or
+response-unseen candidate vocabularies grow. Points below the complete class size are medians over
+three subsamples and vertical lines span the three values; complete-class points show
+95\% row-bootstrap intervals. The shaded range contains the candidate-pool sizes of the main
+held-context experiments.}
+\label{fig:vocab-scaling}
+\end{figure}
+
+
+\begin{table}[h]
+\centering
+\caption{\textbf{\ced{} gain against vocabulary size (K562 fold, development-split queries).}
+Paired \mbu{} differences against the K562 base scorer, median over three random
+subsamples per size (the full class at its own size). --: size exceeds the class.
+$^\ast$The three subsamples disagree by more than the effect.}
+\label{tab:app-poolsize}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Class & $250$ & $500$ & $1{,}000$ & $1{,}570$ & $3{,}000$ & $6{,}255$ \\
+\midrule
+Response-unseen & $+0.0329^\ast$ & $+0.0416^\ast$ & $+0.0472$ & $+0.0198$ & $+0.0057$ & $-0.0103$ \\
+Measured        & $+0.0108^\ast$ & $+0.0024^\ast$ & $+0.0023^\ast$ & $+0.0095$ & -- & -- \\
+All             & $+0.0401^\ast$ & $+0.0213^\ast$ & $+0.0217$ & $+0.0052$ & $-0.0023$ & $+0.0057$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Atlas Scale: Row- and Identity-Matched Controls}
+\label{app:scaling-regression}
+
+An unmasked, raw-target version of the row-matched comparison ($\mbu$; evaluated candidates keep
+their own training-context rows) gives, at a matched number of rows, gains over the RPE1, HepG2 and
+Jurkat folds of $+0.01679$ with one training context, $+0.02263$ with two and
+$+0.02190$ with three; over all four folds, including the K562 fold, it is $+0.01265$, $+0.01730$
+and $+0.01675$. With all available rows the all-fold gains are $+0.01388$, $+0.01990$ and
+$+0.02034$. With all rows the gain rises with every added context; at a matched row count it rises
+from one context to two and levels off at three. With no context feature, the ridge fit of
+\cref{eq:ridge} makes the $3M$ arm equivalent to fitting context-averaged targets at triple weight
+(the basis and penalty are recomputed for each arm). Against the average single context rather
+than the best, the spread wins in three of the four folds.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[font=\scriptsize]
+\begin{axis}[
+  scale only axis, width=5.2cm, height=2.6cm,
+  label style={font=\footnotesize},
+  axis line style={black!70}, tick style={black!70},
+  tick align=outside, tick pos=left,
+  scaled y ticks=false,
+  yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill,
+                    /pgf/number format/precision=2},
+  ymajorgrids, grid style={black!10},
+  ybar, bar width=6pt,
+  xmin=0.5, xmax=3.5,
+  xtick={1,2,3}, xticklabels={RPE1,HepG2,Jurkat},
+  xlabel={held-out context},
+  ylabel={$\Delta$\mbu{} vs.\ base scorer},
+  ymin=0, ymax=0.06, ytick={0,0.02,0.04,0.06},
+  restrict x to domain=1:3,
+  legend style={font=\scriptsize, at={(1.03,0.5)}, anchor=west, draw=none,
+                cells={anchor=west}},
+  legend image code/.code={\fill[#1] (0pt,-2pt) rectangle (5pt,2.5pt);},
+  clip=false,
+]
+\addplot[fill={rgb,255:red,221;green,116;blue,51}, draw=none]
+  table[x=idx, y=same_ids_3x, col sep=comma]{figures/data/scaling_matched.csv};
+\addlegendentry{$3M$: all three measurements}
+\addplot[fill=black!25, draw=none]
+  table[x=idx, y=best_single, col sep=comma]{figures/data/scaling_matched.csv};
+\addlegendentry{$M$: best single context}
+\addplot[fill=black!50, draw=none]
+  table[x=idx, y=spread_3ctx, col sep=comma]{figures/data/scaling_matched.csv};
+\addlegendentry{$M$: spread over three}
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Same-identity atlas-scale control (raw-target \ced{}).} Median paired \mbu{} gain
+of \vcced{} over the K562 base scorer, over query-view rows, using only identities measured in all
+three training contexts. $3M$: all three measurements of each. $M$: the same number of rows from
+the best single context of each fold (an oracle choice on the evaluated data), or spread over the three contexts (mean of five row-sampling seeds; the other bars are
+one fit each). Tripling the measurements gains more than spreading them over contexts. No masking
+is applied, so an evaluated candidate's own training-context rows are in both arms; the closest
+response-unseen comparison, which does not fix identities, is \cref{fig:evidence}a.}
+\label{fig:scaling}
+\end{figure}
+
+
+The natural-atlas and row-matched unit-direction experiments of \cref{fig:evidence}a answer the
+same question on response-unseen candidates. Natural atlases add perturbation rows whenever a
+context is added, whereas the row-matched arm keeps 840 response-unseen training rows on average.
+Their pooled gains are $+0.0247$, $+0.0421$, and $+0.0492$ across one, two, and three contexts for
+natural atlases, versus $+0.0123$, $+0.0070$, and $+0.0012$ for row-matched atlases. The
+same-identity control of \cref{fig:scaling} fixes the identity universe instead; it uses raw
+targets and does not mask, so each evaluated candidate's own training-context rows are in both of
+its arms (one row in the spread arm, three in the $3M$ arm). Both designs agree that added
+measurements raise the gain. The context-count comparison at a fixed number of rows depends on the
+design: under masking with unit-direction targets it falls with each added context, whereas in the
+unmasked raw-target arms above it rises from one context to two and levels off.
+
+\subsection{Context-Specific Response Structure}
+\label{app:context-structure}
+
+On the $468$ candidates usable in all four contexts, $0.5655$ of the unit-normalized response is
+context specific. This residual is reproducible across batch-disjoint replicate views (median
+cosine $+0.2419$, against $-0.0279$ for a permuted control), and the median cross-context cosine
+of one knockdown's response ranges from $+0.1828$ (HepG2 and Jurkat) to $+0.2658$ (RPE1 and
+HepG2). A cross-fitted, context-specific measured-response oracle exceeds a context-blind one by
+$+0.0948$ (HepG2), $+0.0807$ (Jurkat), $+0.0788$ (RPE1) and $+0.0485$ (K562) on this pool. This
+is the open direction named in \cref{sec:limitations}; the context-conditioned effect map cannot
+learn it from three training contexts (\cref{app:variants}).
+
+\section{Effect-Model and Utility Variants}
+\label{app:variants}
+
+This appendix defines each variant behind \cref{tab:ablation} and \cref{sec:analysis}. \Cref{tab:app-variants} collects the numbers not shown in \cref{tab:ablation}. Unless stated otherwise, a variant changes exactly one component of the method. The K562 base scorer, candidate knowledge, pools, queries, fusion rule, utility and metric stay fixed. Effect-model variants are evaluated in the pooled held-context setting of \cref{sec:context}, where RPE1, HepG2 and Jurkat are held out in turn. There each value is a median paired difference over $1{,}333$ queries ($2{,}666$ query-view rows) from $976$ query genes, with a 95\% interval over query-gene clusters. Utility variants were compared on the development split. Results on the K562 evaluation split use raw-target \ced{}, and held-context results use unit-direction targets (\cref{app:statistics}).
+
+\subsection{Effect target and score form}
+\label{app:variants-target}
+
+\paragraph{Unit-direction targets.}
+Unit-direction targets give a small \mbu{} refinement that is positive in every held context. The ridge of \cref{eq:ridge} is refit with each training target replaced by its direction $\respc/\|\respc\|$. The response basis $\Wb$ is rebuilt from the unit targets, and the penalty is re-selected by the same five-fold identity cross-validation. The effect score is the cosine of \cref{eq:eff}. Fused with the base scorer, unit targets improve on raw targets by $+0.0048$ \ci{+0.0039}{+0.0056} for measured and $+0.0042$ \ci{+0.0032}{+0.0051} for response-unseen candidates. Per context (measured, then response-unseen), the improvement is $+0.0045$ and $+0.0022$ in RPE1, $+0.0034$ and $+0.0051$ in HepG2, and $+0.0053$ and $+0.0049$ in Jurkat, so it is positive in all six cells. Against the base scorer, unit-direction CED adds $+0.0470$ \mbu{} for pooled response-unseen candidates. On masked pooled $\bu{20}$, raw-target \ced{} gains $+0.0454$ \ci{+0.0419}{+0.0497} over the base scorer and unit-direction \ced{} $+0.0492$ \ci{+0.0456}{+0.0534}, a paired difference of $+0.0026$ \ci{+0.0017}{+0.0036}; per context, raw and unit targets give $+0.0527$ and $+0.0526$ in RPE1, $+0.0627$ and $+0.0698$ in HepG2, and $+0.0292$ and $+0.0390$ in Jurkat. The refinement holds on the masking pools of 764 to 1{,}450 candidates. It does not carry over to the 6{,}255-candidate K562 response-unseen vocabulary of \cref{fig:vocab-scaling}. There raw-target CED already gives $-0.0103$ \ci{-0.0154}{-0.0048}, and unit-direction CED gives $-0.0250$.
+
+\paragraph{Keep predicted norm.}
+The predicted norm acts as a context-dependent candidate prior, so \vcced{} uses directional cosine for its effect branch. With unit-direction targets, the score $\|\ehat\|\cos(\dq,\ehat)$ keeps the predicted norm as a per-candidate factor and changes nothing else. It helps measured candidates ($+0.0142$ \ci{+0.0088}{+0.0181}) but not response-unseen ones ($-0.0004$ \ci{-0.0043}{+0.0044}). The norm by itself ignores the query. Fused with the base scorer, the unit-target norm alone changes \mbu{} by $-0.0116$ \ci{-0.0180}{-0.0062} for response-unseen candidates, whereas the goal-conditioned unit-direction score adds $+0.0470$. Two scores that carry the norm do gain on pooled rows against raw-target \ced{}. Keeping the norm with unit targets gives $+0.0215$ \ci{+0.0159}{+0.0261} for measured and $+0.0069$ \ci{+0.0023}{+0.0117} for response-unseen candidates. Scoring by the raw-target dot product $\langle \dq, \ehat \rangle$ gives $+0.0393$ \ci{+0.0322}{+0.0451} and $+0.0295$ \ci{+0.0240}{+0.0353}. A per-context control shows where these gains come from. Fused with the base scorer, the goal-blind raw predicted norm alone gives $+0.0434$, $+0.0679$ and $-0.0790$ for response-unseen candidates in RPE1, HepG2 and Jurkat. \ced{} gives $+0.0482$, $+0.0568$ and $+0.0301$ in the same cells (\cref{tab:masking}). The norm is therefore strong in RPE1 and HepG2 and harmful in Jurkat, whereas the goal-conditioned cosine gains in every held context.
+
+\paragraph{Supervision restricted to measurable identities.}
+Restricting the ridge's training targets to the K562 training identities whose two replicate views
+agree (\cref{app:data-eligibility}) lowers the development-split \mbu{} of the effect score alone
+from $+0.1377$ to $+0.0691$.
+
+\subsection{Effect map}
+
+No richer effect map improves detectably on the unit-direction ridge (\cref{tab:app-variants}).
+Reweighting the penalty per basis axis by its cross-view reliability changes \mbu{} by $-0.0001$
+\ci{-0.0002}{+0.0000}, because reliability is nearly uniform across axes (median cross-view
+correlation $0.49$ to $0.50$). A nonlinear effect memory, which routes knowledge features to sparse
+learned response programs and adds responses transported from similar training candidates, changes
+$\bu{20}$ by $-0.0233$ \ci{-0.0257}{-0.0208} when trained end to end and by $+0.0000$
+\ci{-0.0010}{+0.0011} when anchored to the ridge. A context-invariant adapter on the ridge's predicted
+direction gives $+0.0008$ \ci{-0.0003}{+0.0019} $\bu{20}$ with pooled risk and $-0.0012$
+\ci{-0.0019}{-0.0003} with an invariance penalty; $0.287$ to $0.322$ of the ridge's reproducible
+residual is shared across training contexts. A context-conditioned map, a low-rank modulation by a
+context representation built from control cells, is shrunk to the context-blind map by
+cross-validation in all four leave-one-context-out folds. With a context residual of its own form
+planted at share 0.25, it recovers $+0.3885$ of the residual and gains at most $+0.00001$ \mbu{}.
+
+\subsection{Response basis, modality, rank and atlas size}
+\label{app:variants-sensitivity}
+
+The ridge depends mainly on STRING and on atlas size, and little on the response basis or the rank. Each variant in \cref{tab:app-sensitivity} changes one input of the unit-direction ridge and is scored on pooled response-unseen candidates, fused with the base scorer. The alternative response bases change \bu{20} relative to the randomized-SVD basis of \cref{sec:method-ced} by the amounts in \cref{tab:app-sensitivity}. Out of fold, $0.012$ to $0.018$ of the centred candidate-specific response signal is predictable from the knowledge features in any basis. STRING carries most of the transferable signal. Dropping MAP-KG changes \bu{20} by $-0.0013$, and dropping STRING changes it by $-0.0211$. The rank matters little: ranks $64$ to $512$ move \bu{20} by at most $0.0023$ from rank $256$. Atlas size, rather than context count, tracks the gain. Natural atlases gain more with each added training context. At a matched row count and with these targets, however, added contexts lower the gain. Transfer is positive in 20 of the 21 combinations of held context and source atlas (unit-direction targets, \bu{20}). The source atlases are every non-empty subset of the held context's three training contexts, and the one null is HepG2 alone predicting Jurkat. Response-unseen candidates retain $0.76$, $1.04$ and $0.90$ of the measured-candidate gain in RPE1, HepG2 and Jurkat.
+
+\begin{table}[h]
+\centering
+\caption{\textbf{Sensitivity of the unit-direction ridge.} Median paired \bu{20} differences on
+pooled response-unseen candidates (RPE1, HepG2 and Jurkat held out in turn), fused with the base
+scorer, with 95\% intervals over query-gene clusters; rows without an interval are point estimates. Atlas arms average per query
+over the atlases in each class; row-matched arms subsample every atlas to the smallest
+single-context atlas. The transfer row counts, per held context, the source atlases formed by
+every non-empty subset of its three training contexts (21 cells, each against the base scorer).
+Retention is the response-unseen over the measured \bu{20} gain against the base scorer.
+STRING and atlas size move the gain; the response basis and the rank barely do.}
+\label{tab:app-sensitivity}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Variant & Reference & Result \\
+\midrule
+Shared-covariance basis & Unit-direction ridge & $-0.0050$ \ci{-0.0072}{-0.0034} \\
+Predictive basis & Unit-direction ridge & $+0.0009$ \ci{+0.0006}{+0.0013} \\
+Shared and predictive basis combined & Unit-direction ridge & $+0.0013$ \ci{-0.0003}{+0.0030} \\
+\midrule
+Drop MAP-KG (STRING only) & Unit-direction ridge & $-0.0013$ \ci{-0.0026}{-0.0002} \\
+Drop STRING (MAP-KG only) & Unit-direction ridge & $-0.0211$ \ci{-0.0235}{-0.0177} \\
+\midrule
+Rank $64$ / $128$ / $512$ & Rank $256$ & $-0.0023$ / $-0.0006$ / $+0.0008$ \\
+\midrule
+Natural atlas, 1 training context & Base scorer & $+0.0247$ \ci{+0.0212}{+0.0273} \\
+Natural atlas, 2 training contexts & Base scorer & $+0.0421$ \ci{+0.0378}{+0.0457} \\
+Natural atlas, 3 training contexts & Base scorer & $+0.0492$ \ci{+0.0456}{+0.0534} \\
+Row-matched, 1 training context & Base scorer & $+0.0123$ \ci{+0.0089}{+0.0154} \\
+Row-matched, 2 training contexts & Base scorer & $+0.0070$ \ci{+0.0046}{+0.0095} \\
+Row-matched, 3 training contexts & Base scorer & $+0.0012$ \ci{-0.0011}{+0.0036} \\
+\midrule
+Transfer, held context $\times$ source subset & Base scorer & positive in 20 of 21 \\
+Retention, RPE1 / HepG2 / Jurkat & Measured candidates & $0.76$ / $1.04$ / $0.90$ \\
+Win rate, RPE1 / HepG2 / Jurkat & Base scorer & $0.805$ / $0.877$ / $0.740$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[p]
+\centering
+\caption{\textbf{Effect-model and utility variants not shown in \cref{tab:ablation}.}
+Each row gives the variant and, in parentheses, its reference. Held-context rows are median paired
+differences with 95\% intervals over query-gene clusters, pooled over $1{,}333$ queries
+($2{,}666$ query-view rows) unless a context is named; rows without an interval are point
+estimates. Development-split rows are median
+paired differences, except rows written ``a vs b'', which give the levels of the variant and its
+reference. Pairs a / b give two regimes or two grading directions as labelled in the text.
+Measured resp.: rankings built from measured responses, nothing trained. Real.\ obj.: graded by
+the four-quarter realized objective.}
+\label{tab:app-variants}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lllr@{}}
+\toprule
+Variant (reference) & Setting & Metric & Result \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Score composition and effect target}} \\
+Effect score alone (base scorer) & Pooled, measured & \mbu{} & $-0.0272$ \ci{-0.0439}{-0.0116} \\
+Effect score alone (base scorer) & Pooled, unseen & \mbu{} & $-0.1003$ \ci{-0.1137}{-0.0831} \\
+Goal-blind norm, unit targets (base) & Pooled, unseen & \mbu{} & $-0.0116$ \ci{-0.0180}{-0.0062} \\
+Unit-direction \ced{} (base scorer) & Pooled, unseen & \mbu{} & $+0.0470$ \\
+Unit targets, effect only (raw targets) & Pooled, measured & \mbu{} & $+0.0396$ \ci{+0.0362}{+0.0433} \\
+Unit targets, effect only (raw targets) & Pooled, unseen & \mbu{} & $+0.0262$ \ci{+0.0236}{+0.0305} \\
+Keep predicted norm (unit targets) & Pooled, measured & \mbu{} & $+0.0142$ \ci{+0.0088}{+0.0181} \\
+Keep predicted norm (unit targets) & Pooled, unseen & \mbu{} & $-0.0004$ \ci{-0.0043}{+0.0044} \\
+Keep norm, unit targets (raw targets) & Pooled, measured & \mbu{} & $+0.0215$ \ci{+0.0159}{+0.0261} \\
+Keep norm, unit targets (raw targets) & Pooled, unseen & \mbu{} & $+0.0069$ \ci{+0.0023}{+0.0117} \\
+Raw-target dot product (raw targets) & Pooled, measured & \mbu{} & $+0.0393$ \ci{+0.0322}{+0.0451} \\
+Raw-target dot product (raw targets) & Pooled, unseen & \mbu{} & $+0.0295$ \ci{+0.0240}{+0.0353} \\
+Raw norm alone (base) & RPE1, unseen & \mbu{} & $+0.0434$ \\
+Raw norm alone (base) & HepG2, unseen & \mbu{} & $+0.0679$ \\
+Raw norm alone (base) & Jurkat, unseen & \mbu{} & $-0.0790$ \\
+Unit-direction targets (raw targets) & RPE1 & \mbu{} & $+0.0045$ / $+0.0022$ \\
+Unit-direction targets (raw targets) & HepG2 & \mbu{} & $+0.0034$ / $+0.0051$ \\
+Unit-direction targets (raw targets) & Jurkat & \mbu{} & $+0.0053$ / $+0.0049$ \\
+Unit-direction \ced{} (base scorer) & K562, 6{,}255 unseen & \mbu{} & $-0.0250$ \\
+Raw-target \ced{} (base scorer) & K562, 6{,}255 unseen & \mbu{} & $-0.0103$ \ci{-0.0154}{-0.0048} \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Effect map (unit-direction ridge; pooled, response-unseen)}} \\
+Reliability-weighted ridge & Pooled & \mbu{} & $-0.0001$ \ci{-0.0002}{+0.0000} \\
+Nonlinear effect memory & Pooled & \mbu{} & $-0.0253$ \ci{-0.0282}{-0.0228} \\
+Nonlinear effect memory & Pooled & \bu{20} & $-0.0233$ \ci{-0.0257}{-0.0208} \\
+Nonlinear memory, anchored to ridge & Pooled & \mbu{} & $+0.0002$ \ci{-0.0007}{+0.0012} \\
+Nonlinear memory, anchored to ridge & Pooled & \bu{20} & $+0.0000$ \ci{-0.0010}{+0.0011} \\
+Memory, parametric branch, anchored & Pooled & \bu{20} & $-0.0016$ \\
+Memory, memory branch, anchored & Pooled & \bu{20} & $-0.0053$ \\
+Invariant adapter, pooled risk & Pooled & \bu{20} & $+0.0008$ \ci{-0.0003}{+0.0019} \\
+Invariant adapter, invariance penalty & Pooled & \bu{20} & $-0.0012$ \ci{-0.0019}{-0.0003} \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Context-conditioned map (raw-target context-blind map; four leave-one-context-out folds)}} \\
+Context-conditioned map (context-blind) & Four held contexts & \mbu{} & $0.0000$ in every fold \\
+Planted residual, share 0.25 & Jurkat held & recovery & $+0.3885$ \\
+Planted residual: best design value & Jurkat held & \mbu{} & $+0.00001$ \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Development split}} \\
+Measurable-identity targets (all) & Effect score alone & \mbu{} & $+0.0691$ vs $+0.1377$ \\
+Latent endpoint utility (cosine) & Measured resp. & \mbu{} & $-0.1222$ \\
+Attenuation-aware ranking (direction) & Measured resp. & real.\ obj.\ \mbu{} & $-0.1778$ / $-0.2662$ \\
+Kernel distributional transition & Measured resp. & real.\ obj.\ \mbu{} & $-0.0202$ / $-0.0133$ \\
+Distributional tie-breaking (mean only) & Measured resp. & real.\ obj.\ \mbu{} & $+0.000018$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\subsection{Alternative Utilities and Response Representations}
+
+\paragraph{Utility and score form.}
+The directional utility of \cref{sec:utility} was compared with four alternatives to the utility or
+response representation. All four rank candidates from measured responses alone, on development-split
+queries restricted to identities measured in all four batch-disjoint quarters; no model is trained. The latent endpoint value replaces the direction cosine as the
+utility, so a ranking formed on one quarter pair is graded by that quantity on the other pair
+(\cref{app:metrics}). The attenuation-aware ranking scores a candidate by realized
+$J_{qc}(a^\ast)$ rather than by direction and, like the two distributional variants, is graded by
+the realized objective rather than $U$. The kernel (RBF) distributional transition replaces each
+pseudobulk transition by a kernel mean embedding of the identity's single-cell population in a
+fixed low-dimensional projection of the gene axis. The tie-breaking variant keeps the pseudobulk
+ordering and reorders only within a fixed score tolerance, using the directly measured
+distributional score to bound what tie-breaking could contribute. Intervals for these contrasts
+resample query identities with both grading directions averaged and are reported on the mean
+(\cref{app:statistics}).
+
+Each utility is normalized by its own oracle, so these contrasts measure how reproducibly a ranking
+under that utility carries over between quarter pairs, not which objective is preferable. By this
+test the alternatives score lower or change little, so we use the signed direction cosine of
+pseudobulk transitions as the benchmark utility and effect score. A latent endpoint utility changes
+$\mbu$ by a median of $-0.1222$ against the cosine, and $80.8\%$ of its
+variance does not depend on the query. An attenuation-aware objective that also selects
+per-candidate knockdown strength changes realized-objective $\mbu$ by medians of $-0.1778$ and
+$-0.2662$ in the two grading directions. Kernel distributional transitions change it by $-0.0202$
+and $-0.0133$; using distributional scores only to break mean-ordering ties changes it by
+$+0.000018$ in the first direction.
+
+\section{Scope and Limitations}
+\label{app:scope}
+\label{sec:limitations}
+Our evidence concerns single-gene CRISPRi in four cell lines with transcriptomic readouts. Three
+target types were tested: transitions derived from single-gene responses, Hallmark programme
+targets and disease-versus-normal signatures, the last scored by direction in cell lines rather
+than in the diseased tissue.
+Evaluated queries are those whose transitions reproduce across replicate views, 23.5 to 36.8\% of
+usable identities (\cref{app:data-eligibility}). Directional $\bu{B}$ is the primary endpoint because
+the measurements support reproducible directional evaluation. Realized-outcome analyses are mixed:
+PHR@20 improves in mean but not in median, and the K562 realized-objective gain is $+0.020$ at
+$B=10$ and slightly negative at larger budgets (\cref{app:external-baselines,app:locked-secondary}).
+Whether directional ranking gains translate into realized endpoint improvements therefore remains
+open.
+
+The forward-model comparisons cover one architecture trained on a cosine loss and PRESAGE; forward
+models trained with ranking or contrastive objectives remain untested, and STATE was scored only in
+the measured setting, because a response-unseen version needs one retrained model per masking fold.
+STRING accounts for most of the observed knowledge-feature contribution, and community-aware masking
+shows that about half of each gain depends on measured functional neighbours. Because 40\% of a
+candidate's nearest neighbours stay measured under that masking, the surviving half cannot be
+assigned to longer-range structure (\cref{app:rev-community}). The held-context evidence covers eligible libraries of 764 to 1{,}450 candidates. In the routing
+analysis, response availability is assigned at random across genes; in real libraries, well-studied
+genes are measured more often. In the K562 stress test, whose context trained the base
+scorer, the candidate library contains $6{,}255$ identities absent from the other screens. The gain
+declines from $+0.047$ at $1{,}000$ candidates to $+0.006$ at $3{,}000$ and becomes negative at full
+size: $-0.0103$ \ci{-0.0154}{-0.0048} $\mbu$ with raw targets and $-0.0250$ with unit targets
+(\cref{fig:vocab-scaling}), and $-0.0026$ with raw targets standardized within each subset
+(\cref{app:rev-checks}). Three directions remain open: preserving retrieval's advantage when
+combining it with \ced{}, extending reliable ranking to genome-scale libraries, and learning
+context-aware effect maps (\cref{app:routing,app:context-structure}).
+
+\section{Additional Controls and Robustness Analyses}
+\label{app:revision}
+
+Unless stated otherwise, analyses below use the held-context masked protocol of \cref{sec:setup}:
+no model is fitted on a held-context response, and each evaluated candidate's own responses are removed from the effect
+atlas in every training context. Single-gene statistics are pooled over $2{,}666$ query-view rows
+from $976$ query genes with query-gene clusters; programme statistics are pooled over $468$ rows
+(39 programmes $\times$ 2 directions $\times$ 3 contexts $\times$ 2 views) with programme clusters.
+
+\subsection{Programme targets}
+\label{app:rev-programme}
+
+\paragraph{Programme set and inclusion.} The 50 MSigDB Hallmark programmes (v2025.1)
+were mapped onto the shared 6{,}550-gene readout axis, each as an up and a down target. Inclusion
+used K562 alone, over the 1{,}570 K562 candidates whose genes appear in the held-context
+libraries; no RPE1, HepG2 or Jurkat response was read. A programme was kept if it had at least 15
+genes on the axis, a split-half Spearman correlation of at least 0.3 between its K562 utilities in
+the two batch-disjoint views, and $|\rho|<0.7$ between its K562 utilities and those of the mean K562
+response. Thirty-nine
+programmes passed. Six had fewer than 15 genes; five followed the shared response axis (E2F targets,
+G2M checkpoint, mTORC1 signalling, MYC targets v1 and v2); none failed reliability. Included
+programmes have split-half correlations of 0.38 to 0.83 (median 0.575). Inside the held contexts,
+the median split-half correlation of the graded utility is 0.62, 0.53 and 0.53 in RPE1, HepG2 and
+Jurkat.
+
+\paragraph{Utility and arms.} The utility omits the candidate's own gene from both vectors
+(\cref{sec:problem-eval}); 1{,}207 of 1{,}273, 763 of 764 and 1{,}394 of 1{,}450 eligible
+candidates have their gene on the axis. The base scorer receives the mean control state of the
+context and a target state shifted from it along the programme direction, scaled to the median
+query-response norm of that context and view. \ced{} and STRING-kNN reuse the masked effects of the
+single-gene analyses unchanged. The primary gain is robust to standardization over the eligible
+pool and to half and double the base-input scale ($+0.062$ to $+0.071$, every interval above zero).
+
+\begin{table}[h]
+\centering
+\caption{Programme targets by context and direction. Levels and paired differences in $\bu{20}$,
+95\% Hallmark-programme intervals. Measured: the candidate's own held-context response from the
+other replicate half (not deployable).}
+\label{tab:app-programme}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Stratum & Measured & Base & \begin{tabular}[b]{@{}c@{}}\ced{}\\alone\end{tabular} & \begin{tabular}[b]{@{}c@{}}kNN\\alone\end{tabular} & \vcced{} & \begin{tabular}[b]{@{}c@{}}\vcced{}\\$-$ Base\end{tabular} & \begin{tabular}[b]{@{}c@{}}Base + kNN\\$-$ \vcced{}\end{tabular} \\
+\midrule
+RPE1 & 0.755 & 0.052 & 0.119 & 0.136 & 0.112 & \sci{$+0.038$}{+0.024}{+0.065} & \sci{$+0.009$}{-0.008}{+0.025} \\
+HepG2 & 0.632 & 0.047 & 0.180 & 0.171 & 0.140 & \sci{$+0.104$}{+0.075}{+0.137} & \sci{$-0.006$}{-0.018}{+0.005} \\
+Jurkat & 0.696 & 0.049 & 0.082 & 0.130 & 0.096 & \sci{$+0.048$}{+0.020}{+0.077} & \sci{$+0.011$}{-0.005}{+0.030} \\
+Up, pooled & 0.653 & 0.013 & 0.108 & 0.123 & 0.085 & \sci{$+0.090$}{+0.051}{+0.117} & \sci{$-0.011$}{-0.023}{-0.002} \\
+Down, pooled & 0.736 & 0.097 & 0.139 & 0.167 & 0.142 & \sci{$+0.045$}{+0.023}{+0.075} & \sci{$+0.022$}{+0.009}{+0.042} \\
+All & 0.697 & 0.049 & 0.126 & 0.145 & 0.115 & \sci{$+0.066$}{+0.042}{+0.087} & \sci{$+0.002$}{-0.005}{+0.015} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two of six context-direction cells have intervals that include zero: RPE1 down, $+0.024$
+\ci{-0.008}{+0.058}, and Jurkat down, $+0.027$ \ci{-0.006}{+0.050}. Thirty-three of 39 programmes
+have a positive median gain. The median paired difference \ced{} alone minus \vcced{} is $+0.028$ \ci{-0.014}{+0.077}: on
+programme targets the base scorer carries little signal, and fusion does not add to \ced{} alone.
+\ced{} alone exceeds the base scorer by $+0.115$ \ci{+0.042}{+0.176}. STRING-kNN is ahead on down
+programmes and \ced{} on up programmes. Ranking by programme
+membership, which like proximity carries no direction, scores $0.000$ ($+0.032$ on up and $-0.040$ on
+down programmes). Whole-pool rank concordance with the utility, per target, is $0.549$ for
+the measured response, $0.150$ for STRING-kNN ($k=20$), $0.143$ ($k=200$), $0.120$ for \ced{} and
+$0.034$ \ci{-0.015}{+0.081} for the base scorer.
+
+\paragraph{Correlated programmes.} Over the K562 inclusion candidates, the 39 programmes' utility
+vectors have median $|r|$ $0.42$ (maximum $0.90$), although their gene lists barely overlap
+(median Jaccard index $0.009$, maximum $0.34$). Their participation ratio, an effective number of
+programmes, is 4.5 in K562 and 6.6, 7.0 and 4.2 in RPE1, HepG2 and Jurkat. Average-linkage clustering
+on $1-|r|$, cut at 0.5 before any gain was examined, gives 12 groups: one holds 22 programmes,
+three hold 2 to 4 (inflammatory; interferon and cytokine; allograft, unfolded-protein response and
+xenobiotic metabolism) and eight are single programmes. \Cref{tab:app-programme-groups} resamples
+these groups.
+
+\begin{table}[h]
+\centering
+\caption{Programme contrasts with programme clusters and with clusters of correlated programmes.}
+\label{tab:app-programme-groups}
+\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Contrast & Median & 39 programme clusters & 12 group clusters \\
+\midrule
+\vcced{} $-$ Base & $+0.0659$ & \ci{+0.042}{+0.087} & \ci{+0.031}{+0.080} \\
+Base + STRING-kNN $-$ \vcced{} & $+0.0023$ & \ci{-0.005}{+0.015} & \ci{-0.010}{+0.012} \\
+\ced{} alone $-$ Base & $+0.115$ & \ci{+0.042}{+0.176} & \ci{+0.005}{+0.150} \\
+STRING-kNN alone $-$ \ced{} alone & $+0.014$ & \ci{-0.009}{+0.035} & \ci{-0.025}{+0.025} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Leaving out one group at a time, the primary gain ranges from $+0.047$ (without the 22-programme
+group) to $+0.075$.
+
+\paragraph{STRING-to-programme proximity.} This baseline asks whether the effect branch's
+programme gain reduces to ranking candidates whose genes lie near the programme in STRING. A candidate's score is the mean of its 20 largest STRING cosines to the programme's genes,
+leaving out its own gene; a candidate without a STRING embedding scores 0. The score carries no
+direction, so the up and the down target receive the same ranking. A secondary variant uses the
+cosine to the programme's mean embedding.
+
+\begin{table}[h]
+\centering
+\caption{STRING-to-programme proximity. Top: levels; bottom: contrasts with programme
+and group intervals.}
+\label{tab:app-proximity}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Arm & All & Up & Down \\
+\midrule
+Proximity alone & $0.000$ & $-0.008$ & $+0.008$ \\
+Centroid alone & $0.000$ & $+0.014$ & $-0.014$ \\
+Base + proximity & $0.037$ & $0.002$ & $0.061$ \\
+Base & $0.049$ & $0.013$ & $0.097$ \\
+\vcced{} & $0.115$ & $0.085$ & $0.142$ \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Contrast & Median & Programme interval & Group interval \\
+\midrule
+\vcced{} $-$ Base + proximity & $+0.090$ & \ci{+0.061}{+0.117} & \ci{+0.056}{+0.121} \\
+\ced{} alone $-$ proximity alone & $+0.130$ & \ci{+0.104}{+0.152} & \ci{+0.075}{+0.147} \\
+Base + proximity $-$ Base & $-0.014$ & \ci{-0.042}{+0.014} & \ci{-0.045}{-0.001} \\
+Base + kNN $-$ Base + proximity & $+0.096$ & \ci{+0.069}{+0.124} & \ci{+0.054}{+0.123} \\
+\vcced{} $-$ Base + centroid & $+0.089$ & \ci{+0.067}{+0.118} & \ci{+0.069}{+0.119} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The effect branch adds information beyond network proximity to
+the programme: proximity alone ranks at chance in both directions and does not help the base
+scorer.
+
+\paragraph{Disease-versus-normal signatures.} The programme protocol was applied
+unchanged to the 569 human disease-versus-normal signatures extracted from GEO by
+\citet{wang2016creeds}, as distributed in the Enrichr libraries Disease\_Perturbations\_from\_GEO\_up and
+Disease\_Perturbations\_from\_GEO\_down (downloaded 13 November 2026). Each signature enters as a reversal target, with its down-regulated genes
+positive and its up-regulated genes negative at equal weights, and as the opposite (mimic) target.
+Utility, own-gene removal, arms and the K562 inclusion rule are those above. Inclusion kept 514
+signatures: 2 failed on coverage, 19 on reliability and 34 followed the shared response axis
+(included split-half median 0.63). Intervals resample 180 clusters of signatures that share a
+disease identifier, a disease name or a GEO series; clustering by disease identifier alone gives the
+same intervals to three decimals. \vcced{} improves on the base scorer by $+0.037$
+\ci{+0.030}{+0.044}, by about the same amount in the reversal and mimic directions, in all three contexts
+and in 144 of 180 clusters (\cref{tab:app-disease}); one of six context-direction cells includes
+zero (RPE1 reversal, $+0.012$ \ci{-0.004}{+0.026}). Unlike on Hallmark programmes, the base scorer
+carries signal ($0.118$), fusion improves on \ced{} alone (\ced{} alone minus \vcced{}, $-0.020$
+\ci{-0.031}{-0.009}), and STRING-kNN is ahead of \ced{} at every $k$ (pooled fused difference
+$+0.008$ to $+0.018$; $+0.012$ \ci{+0.009}{+0.015} at $k=20$), in RPE1 and Jurkat but not in HepG2,
+where the interval includes zero. The gain is robust to standardization over the eligible pool and
+to half and double the base-input scale ($+0.037$ to $+0.039$, every interval above zero). The
+signatures come from tissues and are scored in cell lines, so the utility measures agreement of
+direction, as in connectivity mapping~\citep{cmap}, not whether a cell line can reach a healthy
+tissue state. For reference, the candidate's own held-context response reaches
+$0.755$, against at most $0.214$ for a predictor (the neighbour average alone at $k=200$).
+
+\begin{table}[h]
+\centering
+\caption{Disease-versus-normal signature targets by context and direction. Levels and paired
+differences in $\bu{20}$, 95\% intervals over 180 signature clusters. Reversal: disease to normal;
+mimic: the opposite direction. Measured: the
+candidate's own held-context response from the other replicate half (not deployable).}
+\label{tab:app-disease}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Stratum & Measured & Base & \begin{tabular}[b]{@{}c@{}}\ced{}\\alone\end{tabular} & \begin{tabular}[b]{@{}c@{}}kNN\\alone\end{tabular} & \vcced{} & \begin{tabular}[b]{@{}c@{}}\vcced{}\\$-$ Base\end{tabular} & \begin{tabular}[b]{@{}c@{}}Base + kNN\\$-$ \vcced{}\end{tabular} \\
+\midrule
+RPE1 & 0.810 & 0.096 & 0.104 & 0.134 & 0.104 & \sci{$+0.015$}{+0.002}{+0.022} & \sci{$+0.026$}{+0.021}{+0.031} \\
+HepG2 & 0.702 & 0.110 & 0.187 & 0.207 & 0.184 & \sci{$+0.066$}{+0.057}{+0.074} & \sci{$-0.003$}{-0.008}{+0.001} \\
+Jurkat & 0.740 & 0.158 & 0.149 & 0.203 & 0.200 & \sci{$+0.027$}{+0.019}{+0.038} & \sci{$+0.014$}{+0.010}{+0.019} \\
+Reversal, pooled & 0.773 & 0.130 & 0.148 & 0.182 & 0.165 & \sci{$+0.038$}{+0.029}{+0.045} & \sci{$+0.010$}{+0.006}{+0.015} \\
+Mimic, pooled & 0.736 & 0.107 & 0.142 & 0.172 & 0.141 & \sci{$+0.037$}{+0.027}{+0.046} & \sci{$+0.013$}{+0.008}{+0.018} \\
+All & 0.755 & 0.118 & 0.145 & 0.177 & 0.151 & \sci{$+0.037$}{+0.030}{+0.044} & \sci{$+0.012$}{+0.009}{+0.015} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{STRING-kNN}
+\label{app:rev-knn}
+
+\paragraph{Definition.} Each gene's STRING feature (512 dimensions) is unit-normalized. For a
+candidate, the $k$ genes with the largest cosine among those with a measured response in its masked
+atlas are its neighbours, and its predicted effect is the mean of their consensus responses, each
+weighted by its cosine clipped at zero. A
+masked identity never enters its own atlas. A candidate without a STRING
+embedding receives no prediction and an effect score of 0. The effect score and the fusion are those
+of \ced{} (\cref{eq:eff,eq:fusion}). No $k$ is selected: every $k$ is reported.
+
+\begin{table}[h]
+\centering
+\caption{STRING-kNN minus \ced{} across $k$ ($\bu{20}$; single-gene: query-gene intervals;
+programme: Hallmark-programme intervals).}
+\label{tab:app-knn-curve}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+& \multicolumn{2}{c}{Single-gene targets} & \multicolumn{2}{c}{Programme targets} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+$k$ & fused & effect alone & fused & effect alone \\
+\midrule
+1 & \sci{$+0.0107$}{+0.0057}{+0.0154} & \sci{$+0.0464$}{+0.0352}{+0.0605} & \sci{$-0.0048$}{-0.0244}{+0.0105} & \sci{$-0.0170$}{-0.0420}{+0.0115} \\
+5 & \sci{$+0.0269$}{+0.0234}{+0.0302} & \sci{$+0.0630$}{+0.0552}{+0.0699} & \sci{$+0.0109$}{+0.0021}{+0.0182} & \sci{$+0.0084$}{-0.0061}{+0.0260} \\
+10 & \sci{$+0.0146$}{+0.0118}{+0.0179} & \sci{$+0.0503$}{+0.0429}{+0.0568} & \sci{$+0.0012$}{-0.0100}{+0.0150} & \sci{$+0.0105$}{-0.0145}{+0.0307} \\
+20 & \sci{$+0.0159$}{+0.0130}{+0.0187} & \sci{$+0.0409$}{+0.0343}{+0.0468} & \sci{$+0.0023$}{-0.0050}{+0.0150} & \sci{$+0.0144$}{-0.0091}{+0.0348} \\
+50 & \sci{$+0.0116$}{+0.0083}{+0.0143} & \sci{$+0.0382$}{+0.0316}{+0.0445} & \sci{$+0.0053$}{-0.0037}{+0.0147} & \sci{$+0.0030$}{-0.0135}{+0.0193} \\
+100 & \sci{$+0.0072$}{+0.0050}{+0.0099} & \sci{$+0.0357$}{+0.0298}{+0.0422} & \sci{$+0.0025$}{-0.0049}{+0.0134} & \sci{$+0.0195$}{+0.0047}{+0.0393} \\
+200 & \sci{$+0.0036$}{+0.0014}{+0.0056} & \sci{$+0.0328$}{+0.0280}{+0.0395} & \sci{$+0.0031$}{-0.0064}{+0.0130} & \sci{$+0.0345$}{+0.0163}{+0.0504} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Single-gene targets.} Base + STRING-kNN ($k=20$) reaches $0.473$, $0.508$ and $0.585$ in
+RPE1, HepG2 and Jurkat (pooled $0.530$), and STRING-kNN alone $0.311$, $0.408$ and $0.423$ (pooled
+$0.383$). The fused advantage over \vcced{} holds at every $k$ under eligible-pool standardization
+and with unit-direction neighbour responses. Per context it is not uniform: it is negative in HepG2
+at $k=200$ with raw responses and at $k=1$ under eligible-pool standardization. The kNN's own inner
+cross-validation, which maximizes held-out cosine, selects the largest $k$ in the grid, whereas
+$\bu{20}$ peaks at $k=5$. The top-20 selections of \ced{} and STRING-kNN overlap by 0.40 effect
+alone and 0.80 fused; the base scorer sets most of the fused list.
+
+\paragraph{Query strata.} A query gene measured in a training
+context could reach its STRING neighbours' predicted effects and favour them. \Cref{tab:app-knn-strata}
+stratifies the single-gene comparison by the query's STRING module density (mean of its 20 largest
+STRING cosines among eligible candidates) and by whether the query gene is in the training atlas.
+The kNN edge is present in every stratum, does not grow with module density (Spearman $-0.04$ fused,
+$+0.05$ effect alone) and is larger when the query gene is absent from the atlas.
+
+\begin{table}[h]
+\centering
+\caption{STRING-kNN ($k=20$) minus \ced{} by query stratum (left) and response fit by candidate
+neighbour support (right). Fit: cosine of the masked predicted effect to the measured held-context
+response; support: mean of a candidate's 20 largest positive STRING cosines to genes left in its
+masked atlas.}
+\label{tab:app-knn-strata}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrcc@{\hspace{10pt}}lccc@{}}
+\toprule
+Query stratum & Rows & Fused & Effect alone & Support & \ced{} fit & kNN fit & kNN $-$ \ced{} fit \\
+\midrule
+Low density & 770 & $+0.018$ & $+0.024$ & Low & 0.183 & 0.127 & $-0.012$ \ci{-0.018}{-0.008} \\
+Mid density & 770 & $+0.018$ & $+0.050$ & Mid & 0.257 & 0.188 & $-0.013$ \ci{-0.017}{-0.008} \\
+High density & 768 & $+0.009$ & $+0.037$ & High & 0.233 & 0.173 & $-0.011$ \ci{-0.015}{-0.007} \\
+No STRING & 358 & $+0.020$ & $+0.066$ & No STRING & $-0.006$ & -- & -- \\
+In training atlas & 2{,}190 & $+0.015$ & $+0.037$ & & & & \\
+Not in atlas & 476 & $+0.019$ & $+0.057$ & & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Every query-stratum interval excludes zero (lowest bound $+0.004$, high-density fused). The ridge
+predicts the measured response better than STRING-kNN in every support stratum, yet STRING-kNN
+ranks better (effect alone, paired $+0.041$). Coverage strata do not separate the two methods; community-aware masking (\cref{app:rev-community}) varies coverage directly.
+
+\paragraph{Other knowledge sources.} The same estimator was run with MAP-KG gene vectors (1,024
+dimensions) or GenePT embeddings (text-embedding-ada-002 embeddings of NCBI gene summaries, 1,536
+dimensions)~\citep{chen2024genept} in place of STRING. A GenePT linear head is the \ced{} ridge with
+GenePT vectors as its features. Masking, fusion, grading and statistics are those above. A candidate
+is masked whenever its own response is in the arm's atlas or training pool. MAP-KG covers every graded
+candidate and GenePT all but four of 3,487. \Cref{tab:app-knowledge} reports every $k$. No
+knowledge-source variant beats STRING-kNN at any $k$. GenePT-kNN shows no detectable difference from \vcced{} at $k=10$, 20 and 50
+(\cref{tab:app-knowledge}) and is below it at the other $k$. MAP-KG-kNN is below \vcced{} at every $k$, and the GenePT linear head
+is below it by $-0.0235$ \ci{-0.0267}{-0.0212}. Every variant is above the base scorer. On programme
+targets at $k=20$, GenePT-kNN differs from \vcced{} by $-0.0004$ \ci{-0.0185}{+0.0136} and is below STRING-kNN
+($-0.0136$ \ci{-0.0259}{-0.0044}). MAP-KG-kNN and the GenePT head are below both. Among the static
+sources tested, STRING neighbourhoods carry the most transferable response information, consistent with
+the feature ablation in \cref{sec:analysis}.
+
+\begin{table}[h]
+\centering
+\caption{Knowledge-source variants of the neighbour average, fused with the base scorer, minus
+\vcced{} and minus Base + STRING-kNN at the same $k$ ($\bu{20}$, single-gene targets, query-gene
+intervals). GenePT linear head: $-0.0235$ \ci{-0.0267}{-0.0212} against \vcced{}, and $-0.0263$
+($k=200$) to $-0.0533$ ($k=5$) against Base + STRING-kNN, every interval below zero.}
+\label{tab:app-knowledge}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+& \multicolumn{2}{c}{MAP-KG-kNN} & \multicolumn{2}{c}{GenePT-kNN} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+$k$ & $-$ \vcced{} & $-$ STRING-kNN & $-$ \vcced{} & $-$ STRING-kNN \\
+\midrule
+1 & \sci{$-0.0283$}{-0.0354}{-0.0220} & \sci{$-0.0480$}{-0.0540}{-0.0431} & \sci{$-0.0144$}{-0.0192}{-0.0103} & \sci{$-0.0283$}{-0.0324}{-0.0249} \\
+5 & \sci{$-0.0108$}{-0.0149}{-0.0066} & \sci{$-0.0388$}{-0.0431}{-0.0350} & \sci{$-0.0094$}{-0.0133}{-0.0056} & \sci{$-0.0340$}{-0.0378}{-0.0305} \\
+10 & \sci{$-0.0092$}{-0.0139}{-0.0051} & \sci{$-0.0256$}{-0.0305}{-0.0219} & \sci{$-0.0012$}{-0.0048}{+0.0024} & \sci{$-0.0155$}{-0.0188}{-0.0125} \\
+20 & \sci{$-0.0094$}{-0.0126}{-0.0059} & \sci{$-0.0263$}{-0.0305}{-0.0231} & \sci{$+0.0010$}{-0.0018}{+0.0037} & \sci{$-0.0157$}{-0.0188}{-0.0124} \\
+50 & \sci{$-0.0098$}{-0.0129}{-0.0062} & \sci{$-0.0210$}{-0.0244}{-0.0182} & \sci{$-0.0032$}{-0.0069}{+0.0002} & \sci{$-0.0137$}{-0.0174}{-0.0104} \\
+100 & \sci{$-0.0120$}{-0.0147}{-0.0092} & \sci{$-0.0194$}{-0.0229}{-0.0153} & \sci{$-0.0040$}{-0.0081}{-0.0003} & \sci{$-0.0128$}{-0.0168}{-0.0085} \\
+200 & \sci{$-0.0258$}{-0.0297}{-0.0222} & \sci{$-0.0288$}{-0.0324}{-0.0248} & \sci{$-0.0147$}{-0.0187}{-0.0113} & \sci{$-0.0178$}{-0.0214}{-0.0139} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Matched-capacity forward model}
+\label{app:rev-forward}
+
+\paragraph{Protocol.} The forward model mirrors the base scorer's encoders: a source
+encoder (Linear($G$, 1024), LayerNorm, GELU, dropout, Linear(1024, 512), LayerNorm, GELU, with
+$G=6{,}550$), the base scorer's candidate encoder over STRING and MAP-KG features, and a response
+decoder that mirrors its transition encoder (Linear(512, 1024), Linear(1024, 2048), Linear(2048,
+$G$), with LayerNorm, GELU and dropout 0.1). It has 24{,}900{,}246 parameters; the gap to the base
+scorer's 30.1M is the two gene-axis layers (6{,}550 genes here, 8{,}248 there). It is trained with
+AdamW (learning rate $3\times10^{-4}$, weight decay 0.01, batch 256) on $1-\cos(\hat{\mathbf r},
+\mathbf r)$ for at most 60 epochs, with early stopping on mean cosine over a gene-grouped 10\% of
+the training rows (patience 8). It trains on the same rows as \ced{} in each masking fold, and each eligible candidate is scored by the model of its fold. Two seeds,
+three held contexts, three masking schemes and six fits give 108 fits. Contrasts use the per-row
+mean of the two seeds; each seed separately has the same sign.
+
+\begin{table}[h]
+\centering
+\caption{Forward model contrasts ($\bu{20}$, query-gene intervals) under the main masking and
+the two community-masking schemes of \cref{app:rev-community}.}
+\label{tab:app-forward}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Contrast & Main & Random-gene folds & Community folds \\
+\midrule
+Forward alone $-$ \vcced{} (primary) & \sci{$-0.3300$}{-0.3439}{-0.3094} & \sci{$-0.3446$}{-0.3612}{-0.3287} & \sci{$-0.3328$}{-0.3494}{-0.3141} \\
+Forward alone $-$ \ced{} alone & \sci{$-0.1888$}{-0.2042}{-0.1726} & & \\
+Base + forward $-$ Base & \sci{$+0.0009$}{-0.0005}{+0.0021} & \sci{$-0.0001$}{-0.0014}{+0.0017} & \sci{$+0.0037$}{+0.0015}{+0.0051} \\
+Base + forward $-$ \vcced{} & \sci{$-0.0504$}{-0.0534}{-0.0469} & \sci{$-0.0477$}{-0.0509}{-0.0445} & \sci{$-0.0254$}{-0.0286}{-0.0221} \\
+Base + forward $-$ Base + kNN & \sci{$-0.0627$}{-0.0680}{-0.0589} & \sci{$-0.0673$}{-0.0706}{-0.0626} & \sci{$-0.0298$}{-0.0335}{-0.0263} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The community-fold row Base + forward $-$ Base is positive for the seed mean; per seed it is
+positive for one seed and $+0.0008$ \ci{-0.0015}{+0.0034} for the other. Per context and seed, the forward model alone
+reaches $0.079$ and $0.031$ in RPE1, $0.168$ and $0.141$ in HepG2, and $0.165$ and $0.178$ in Jurkat,
+against $0.227$, $0.375$ and $0.352$ for \ced{} alone. On the gene-grouped validation split, its
+held-out cosine is at least the ridge's in every context and seed: $0.139$ and $0.140$ (RPE1),
+$0.166$ and $0.167$ (HepG2), $0.165$ and $0.165$ (Jurkat), against $0.136$, $0.153$ and $0.154$;
+best epochs were 2 to 16.
+
+\paragraph{Collapse with measured candidates.} Fitted with every candidate's own response in the
+atlas (one seed), the forward model's predictions have mean cosine $0.946$, $0.963$ and $0.902$ to the
+mean prediction in RPE1, HepG2 and Jurkat ($0.907$ to $0.941$ in a training context), against
+$0.742$, $0.766$ and $0.779$ for the ridge. Alone, these models reach $0.160$, $0.234$ and $0.273$,
+against $0.326$, $0.427$ and $0.438$ for the ridge with the same information.
+
+\paragraph{Centred targets.} The same model, budget, rows and seeds, trained on targets
+$\mathbf u_c-\mathbf m$, where $\mathbf u_c$ is the unit response and $\mathbf m$ its mean over the
+training rows, reaches $0.154$, $0.216$ and $0.145$ alone and $-0.125$ \ci{-0.144}{-0.108} relative
+to \ced{} alone. Its predictions have mean cosine $0.52$ to $0.98$ to their mean, by seed and context.
+Under this architecture and training recipe, the forward model ranks below \ced{} alone. Fused with
+the base scorer it adds at most $+0.0037$ under any masking scheme, and the centred variant $+0.0160$
+\ci{+0.0121}{+0.0187}, against $+0.049$ for \ced{}.
+
+\subsection{Community-aware masking}
+\label{app:rev-community}
+
+\paragraph{Protocol.} Communities come from the Leiden algorithm on the STRING
+physical-interaction graph~\citep{traag2019leiden}, with no response data. The resolution was the
+largest value on a fixed ladder that met two rules on the STRING graph alone (largest fold at most 25\% of the
+8{,}248-gene universe; median retained share of a candidate's 20 nearest STRING neighbours at most
+0.5); this gave $\gamma=16$. Community folds hold whole communities; random-gene folds have
+identical sizes (1{,}650 genes in three folds, 1{,}649 in two). In fold $f$, every gene of the fold
+loses its responses in every training context, from the training rows and response basis of \ced{} and from the neighbour atlas of STRING-kNN; training-row counts are matched between schemes, and the base scorer is not refitted. The
+median retained share of the 20 nearest neighbours is 0.40 under community folds, 0.80 under
+random-gene folds and 0.95 under the main masking. Retention is the community-fold gain over
+the base scorer divided by the random-gene-fold gain.
+
+\begin{table}[h]
+\centering
+\caption{Community-aware masking: gain over the base scorer, drop and retention ($\bu{20}$,
+query-gene intervals). The main text uses unit targets.}
+\label{tab:app-community}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Arm & Random-gene folds & Community folds & Drop & Retention \\
+\midrule
+\ced{}, unit targets & \sci{$+0.0473$}{+0.0433}{+0.0519} & \sci{$+0.0269$}{+0.0235}{+0.0307} & \sci{$0.0146$}{0.0116}{0.0177} & \sci{$0.569$}{0.508}{0.645} \\
+\ced{}, raw targets & \sci{$+0.0440$}{+0.0402}{+0.0475} & \sci{$+0.0189$}{+0.0145}{+0.0225} & \sci{$0.0178$}{0.0150}{0.0204} & \sci{$0.430$}{0.335}{0.502} \\
+STRING-kNN, $k=1$ & $+0.0700$ & $+0.0177$ & $0.0490$ & \sci{$0.253$}{0.166}{0.337} \\
+STRING-kNN, $k=5$ & $+0.0718$ & $+0.0392$ & $0.0276$ & \sci{$0.546$}{0.469}{0.621} \\
+STRING-kNN, $k=20$ & \sci{$+0.0690$}{+0.0643}{+0.0733} & \sci{$+0.0358$}{+0.0313}{+0.0397} & \sci{$0.0272$}{0.0230}{0.0306} & \sci{$0.518$}{0.461}{0.574} \\
+STRING-kNN, $k=200$ & $+0.0534$ & $+0.0176$ & $0.0259$ & \sci{$0.329$}{0.268}{0.396} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The primary contrast, the difference in drops between \ced{} and STRING-kNN ($k=20$),
+is $-0.0134$ \ci{-0.0166}{-0.0106}; its sign agrees at $k=5$ and $k=50$, for unit-direction
+neighbour responses and under eligible-pool standardization. Under community folds, Base +
+STRING-kNN minus \vcced{} is $+0.0055$ \ci{+0.0024}{+0.0091} at $k=20$, positive at $k=5$ and
+$k=10$, near zero at $k=50$ and negative at $k=1$, $100$ and $200$. Neither hypothesis stated before the run holds. Purely local transfer required both retentions
+below 0.5; they are $0.569$ and $0.518$, with overlapping intervals. Longer-range transfer by \ced{}
+required it to drop less and at least match the kNN under community folds; it drops less, mostly
+because its gain is smaller, but the kNN stays ahead at $k=20$.
+
+\subsection{Robustness of the held-context gain}
+\label{app:rev-checks}
+
+\paragraph{Standardization pool.} The fusion standardizes each branch over the full context pool
+(1{,}483, 881 and 1{,}696 candidates) and grades on the eligible pool. Standardizing over the
+eligible pool instead gives a pooled gain of $+0.0548$ \ci{+0.0508}{+0.0580}. Recomputing the K562
+pool-size analysis (\cref{tab:app-poolsize}) with standardization inside each subset keeps its shape:
+for response-unseen candidates the gain is $+0.0366$, $+0.0466$, $+0.0537$, $+0.0290$, $+0.0147$ and
+$-0.0026$ \mbu{} at 250, 500, 1{,}000, 1{,}570, 3{,}000 and 6{,}255 candidates, against $+0.0329$,
+$+0.0416$, $+0.0472$, $+0.0198$, $+0.0057$ and $-0.0103$ with standardization over the full pool.
+The two standardizations select nearly the same candidates. Over the 2{,}666 query-view rows, their
+top-20 lists share a median of 19 of 20 candidates (mean $0.963$ \ci{0.961}{0.965}), are identical
+in 48\% of rows and differ in the top candidate in 5.2\%. Adding the effect branch to the base
+scorer moves the list much further (mean overlap $0.666$, top candidate changed in 35.6\%).
+
+\paragraph{Nested selection of the training target.} For each held context, unit-direction and raw targets are compared on the other two non-K562 contexts
+under the masked protocol, with the training atlas restricted to K562 and the remaining context; the
+held context is never loaded.
+
+\begin{table}[h]
+\centering
+\caption{Nested target selection: unit minus raw $\bu{20}$ gain on the inner contexts.}
+\label{tab:app-nested}
+\footnotesize
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Held context & Inner contexts & Unit $-$ raw & Per inner context & Chosen \\
+\midrule
+RPE1 & HepG2, Jurkat & $+0.0065$ \ci{+0.0048}{+0.0079} & $+0.0076$, $+0.0060$ & unit \\
+HepG2 & RPE1, Jurkat & $+0.0039$ \ci{+0.0023}{+0.0054} & $+0.0019$, $+0.0060$ & unit \\
+Jurkat & RPE1, HepG2 & $+0.0007$ \ci{-0.0010}{+0.0026} & $-0.0003$, $+0.0030$ & unit \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The nested choice reproduces the reported held-context gain exactly ($+0.0492$; $+0.0548$ under
+eligible-pool standardization).
+
+\paragraph{Masking assignment and base-scorer seeds.} A second masking hash gives $+0.0506$
+\ci{+0.0462}{+0.0543}. Two further base-scorer seeds give $+0.0525$ \ci{+0.0494}{+0.0559} and
+$+0.0500$ \ci{+0.0458}{+0.0539}. With the same two seeds, \vcced{} minus the base scorer is
+$+0.0638$ \ci{+0.0445}{+0.0791} and $+0.0608$ \ci{+0.0384}{+0.0779} on programme targets (main seed $+0.0659$) and $+0.0420$ \ci{+0.0330}{+0.0480} and $+0.0333$ \ci{+0.0269}{+0.0402} on disease
+signatures (main seed $+0.0372$). Under every seed, the STRING-neighbour average ($k=20$) shows no detectable difference from \vcced{}
+on programme targets and leads it on disease signatures.
+
+\subsection{Further analyses}
+\label{app:rev-k562}
+
+\paragraph{STRING-proximity reranker.} Taking the base scorer's top $m$ candidates as stand-ins for
+the unknown query gene and ranking by mean positive STRING cosine to them uses no response. Alone it
+lowers $\bu{20}$ relative to the base scorer by $0.1535$, $0.0747$ and $0.0202$ at $m=1$, 5 and 20.
+Fused with the base scorer it gives $-0.0588$, $-0.0359$ and $+0.0122$ \ci{+0.0074}{+0.0166}, and it
+stays $0.0335$ \ci{0.0278}{0.0383} below \vcced{} at $m=20$. What transfers is the measured response
+of functionally related genes, not STRING proximity to likely query genes.
+
+\paragraph{Complex membership.} With Complex Portal annotations, 591 of 976 query genes belong to at
+least one complex. The gain of \vcced{} over the base scorer is $+0.0600$ \ci{+0.0545}{+0.0670} for
+query genes in a complex of at least 10 genes, $+0.0432$ \ci{+0.0348}{+0.0496} for smaller complexes
+and $+0.0443$ \ci{+0.0386}{+0.0510} for genes in no annotated complex (large minus none $+0.0157$
+\ci{+0.0072}{+0.0248}). The STRING-kNN advantage shows no detectable difference between strata ($+0.0027$
+\ci{-0.0041}{+0.0097}). Complex membership enlarges both methods' gains, and the gain is not
+confined to complexes.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/figS_k562_v3.pdf}
+\caption{\textbf{\vcced{} on held-out K562 identities, and the effect of candidates without knowledge
+features.} \textbf{a,}~K562 evaluation split
+(raw-target \ced{}): row-level $\mbu$ (density; bars: interquartile and 5th to 95th percentiles),
+axis cut at $-0.25$ with the share of rows below; right, median paired gains. \textbf{b,}~Mean
+paired gain in high-value (top-5\%) candidates among the first $B$. Intervals: 95\% over query
+identities; intervals narrower than a marker are hidden.}
+\label{fig:hero}
+\end{figure}
+
+
+\paragraph{Candidates without knowledge features in K562 (sensitivity analysis).} On the K562
+evaluation split the base scorer assigns all 97 candidates without STRING or MAP-KG features a score
+of exactly zero, above the median candidate ($-2.94$). After per-query standardization they fill a
+third of its top 50, although their utility is unremarkable (median percentile 0.45 to 0.47).
+Fusion moves them down (\cref{fig:hero}). With them demoted to the bottom of every ranking,
+\vcced{} minus the base scorer is $+0.0148$ \ci{+0.0108}{+0.0199} in $\mbu$, against $+0.0319$ with them in place; the gains at $B=10$ and 20 are essentially unchanged, and the high-value-hit gain at $B=50$ ($+1.94$)
+falls to $+0.04$.
+
+
+
+\end{document}
