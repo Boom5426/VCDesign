@@ -17,7 +17,7 @@ RELEASE_DATE = "2026-11-14"
 ROOT_FILES = (
     "CODE_PACKAGE_README.md",
     "PROJECT_STRUCTURE.md",
-    "assets/vcdesign_overview.png",
+    "assets/vcdesign_overview_v2.png",
     "pyproject.toml",
     "requirements.txt",
     "requirements-cpu.txt",

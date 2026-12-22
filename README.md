@@ -31,7 +31,7 @@
 **VCDesign** evaluates cellular intervention design by the outcomes an experiment would observe. Given source and target states, a library of feasible interventions and a budget $B$, a solver ranks the library and its first $B$ candidates are tested; each is scored by its transcriptomic response measured in held-out replicates. On this objective, retrieval, identification, forward simulation and direct scoring sit on one scale. Candidates whose own responses were never available for effect learning can still be ranked from the measured responses of related genes, by a learned map (**VCDesign-CED**) or a simple STRING neighbour average (**STRING-kNN**).
 
 <p align="center">
-  <a href="paper/VCDesign.pdf"><img src="assets/vcdesign_overview.png" alt="VCDesign overview. a, a screening question (source and target states, a library of N knockdowns, a budget B) and how prediction, identification, retrieval and VCDesign approach it. b, the first B picks scored by their measured responses in a held-out replicate (BU@B). c, measured candidates go to profile retrieval; response-unseen candidates are ranked from related genes by VCDesign-CED or STRING-kNN." width="960"></a>
+  <a href="paper/VCDesign.pdf"><img src="assets/vcdesign_overview_v2.png" alt="VCDesign overview. a, a screening question (source and target states, a library of N knockdowns, a budget B) and how prediction, identification, retrieval and VCDesign approach it. b, the first B picks scored by their measured responses in a held-out replicate (BU@B). c, measured candidates go to profile retrieval; response-unseen candidates are ranked from related genes by VCDesign-CED or STRING-kNN." width="960"></a>
   <br>
   <sub>Figure 1 · VCDesign evaluates intervention design by the measured outcomes of budgeted selections · <a href="paper/VCDesign.pdf">Read the paper ↗</a></sub>
 </p>
@@ -185,9 +185,10 @@ The processed feature matrices, four-context packs, comparator scores, selected 
 Download the frozen processed inputs, checkpoints, and run records into the repository root, then verify every released byte:
 
 ```bash
-python -m pip install "huggingface_hub>=0.35"
+python -m pip install "huggingface_hub>=2.2"
 hf download Boom5426/VCDesign --repo-type dataset --local-dir . \
-  --include 'inputs/**' 'checkpoints/**' 'records/**' 'DATA_MANIFEST.json'
+  --include 'inputs/**' --include 'checkpoints/**' \
+  --include 'records/**' --include 'DATA_MANIFEST.json'
 python tools/verify_processed_data.py --root .
 ```
 

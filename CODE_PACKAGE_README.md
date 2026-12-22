@@ -6,7 +6,7 @@ VCDesign ranks a variable set of feasible interventions toward a target under a 
 
 The manuscript reports a pooled paired BU@20 gain of `+0.0492` over the same base scorer on held-context response-masked pools and `1.11` more top-5% candidates among 20 selections on average. When candidate responses are already measured in other contexts, direct retrieval is stronger (`0.675` versus `0.508` pooled BU@20). Response masking does not mean the base scorer has never seen every candidate identity: the fixed base scorer was trained on 68% of the masked identities. These results concern retrospective directional prioritization, not prospective biological endpoints.
 
-<p align="center"><img src="assets/vcdesign_overview.png" alt="VCDesign overview: a screening question and how prediction, identification, retrieval and VCDesign approach it; the first B picks scored by measured held-out responses; routes for measured and response-unseen candidates" width="960"></p>
+<p align="center"><img src="assets/vcdesign_overview_v2.png" alt="VCDesign overview: a screening question and how prediction, identification, retrieval and VCDesign approach it; the first B picks scored by measured held-out responses; routes for measured and response-unseen candidates" width="960"></p>
 
 ## Scope of this package
 

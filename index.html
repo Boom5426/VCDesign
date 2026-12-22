@@ -8,7 +8,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="VCDesign: Finite-Budget Intervention Design for Virtual Cells">
   <meta property="og:description" content="Rank the experiments worth running, including candidates whose perturbational responses have not yet been measured.">
-  <meta property="og:image" content="https://boom5426.github.io/VCDesign/assets/vcdesign_overview.png">
+  <meta property="og:image" content="https://boom5426.github.io/VCDesign/assets/vcdesign_overview_v2.png">
   <meta property="og:image:alt" content="VCDesign overview: a screening question and how prediction, identification, retrieval and VCDesign approach it; the first B picks scored by measured held-out responses; routes for measured and response-unseen candidates">
   <link rel="canonical" href="https://boom5426.github.io/VCDesign/">
   <title>VCDesign: Finite-Budget Intervention Design for Virtual Cells</title>
@@ -61,7 +61,7 @@
       <figure class="figure-shell">
         <div class="figure-head"><span>Framework overview</span><span>Figure 1</span></div>
         <a href="paper/VCDesign.pdf" target="_blank" rel="noopener">
-          <img src="assets/vcdesign_overview.png" alt="VCDesign overview: a screening question and how prediction, identification, retrieval and VCDesign approach it; the first B picks scored by measured held-out responses; routes for measured and response-unseen candidates">
+          <img src="assets/vcdesign_overview_v2.png" alt="VCDesign overview: a screening question and how prediction, identification, retrieval and VCDesign approach it; the first B picks scored by measured held-out responses; routes for measured and response-unseen candidates">
         </a>
         <figcaption>Which knockdowns should be tested under a budget? Any solver can rank the library; VCDesign scores only the first B picks by their measured held-out responses, and which route a candidate can use depends on what was measured.</figcaption>
       </figure>
@@ -227,7 +227,7 @@ python -m pytest -q</code></pre>
           </div>
         </div>
         <div class="download-bar">
-          <code id="download-command">hf download Boom5426/VCDesign --repo-type dataset --local-dir .</code>
+          <code id="download-command">hf download Boom5426/VCDesign --repo-type dataset --local-dir . --include 'inputs/**' --include 'checkpoints/**' --include 'records/**' --include 'DATA_MANIFEST.json'</code>
           <button class="copy-button light" data-copy-target="download-command">Copy command</button>
         </div>
       </div>

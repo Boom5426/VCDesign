@@ -29,7 +29,7 @@
 **VCDesign** 用实验真正会观测到的结果来评价细胞干预设计。给定起始状态、目标状态、一个可行干预库和预算 $B$，求解器对干预库排序，排在前 $B$ 位的候选被拿去实验；每个候选按它在 held-out replicate 中实测的转录组响应来计分。在这一目标下，retrieval、identification、forward simulation 和 direct scoring 落在同一把尺子上。对于自身响应从未用于效应学习的候选（response-unseen），仍可以借助相关基因的实测响应来排序：用学习得到的映射（**VCDesign-CED**），或者用 STRING 邻居的简单平均（**STRING-kNN**）。
 
 <p align="center">
-  <a href="paper/VCDesign.pdf"><img src="assets/vcdesign_overview.png" alt="VCDesign 概览。a：干预筛选问题（起始与目标状态、N 个 knockdown 组成的干预库、预算 B），以及 prediction、identification、retrieval 和 VCDesign 各自的做法；b：用 held-out replicate 中的实测响应给前 B 个候选计分（BU@B）；c：已在别处测过的候选走 profile retrieval，response-unseen 候选借助相关基因由 VCDesign-CED 或 STRING-kNN 排序。" width="960"></a>
+  <a href="paper/VCDesign.pdf"><img src="assets/vcdesign_overview_v2.png" alt="VCDesign 概览。a：干预筛选问题（起始与目标状态、N 个 knockdown 组成的干预库、预算 B），以及 prediction、identification、retrieval 和 VCDesign 各自的做法；b：用 held-out replicate 中的实测响应给前 B 个候选计分（BU@B）；c：已在别处测过的候选走 profile retrieval，response-unseen 候选借助相关基因由 VCDesign-CED 或 STRING-kNN 排序。" width="960"></a>
   <br>
   <sub>Figure 1 · VCDesign 用预算内所选候选的实测结果来评价干预设计 · <a href="paper/VCDesign.pdf">阅读论文 ↗</a></sub>
 </p>
@@ -140,18 +140,19 @@ RPE1、HepG2 和 Jurkat 轮流作为 held-out context，effect atlas 由其余 c
 将冻结的 processed inputs、checkpoints 和 run records 下载到仓库根目录，然后验证发布内容：
 
 ~~~bash
-python -m pip install "huggingface_hub>=0.35"
-hf download Boom5426/VCDesign --repo-type dataset --local-dir . \\
-  --include 'inputs/**' 'checkpoints/**' 'records/**' 'DATA_MANIFEST.json'
+python -m pip install "huggingface_hub>=2.2"
+hf download Boom5426/VCDesign --repo-type dataset --local-dir . \
+  --include 'inputs/**' --include 'checkpoints/**' \
+  --include 'records/**' --include 'DATA_MANIFEST.json'
 python tools/verify_processed_data.py --root .
 ~~~
 
 训练 primary base scorer：
 
 ~~~bash
-python -m gene_open_inverse.final_clean_model_v1.train \\
-  --config configs/paper_run_v1.json \\
-  --output outputs/final_clean_train \\
+python -m gene_open_inverse.final_clean_model_v1.train \
+  --config configs/paper_run_v1.json \
+  --output outputs/final_clean_train \
   --device cuda
 ~~~
 

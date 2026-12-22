@@ -7,9 +7,10 @@ the long-running stages refuse to overwrite an existing output directory.
 
 ```bash
 python3 -m pip install -e ".[model,data,dev]"
-python3 -m pip install "huggingface_hub>=0.35"
+python3 -m pip install "huggingface_hub>=2.2"
 hf download Boom5426/VCDesign --repo-type dataset --local-dir . \
-  --include 'inputs/**' 'checkpoints/**' 'records/**' 'DATA_MANIFEST.json'
+  --include 'inputs/**' --include 'checkpoints/**' \
+  --include 'records/**' --include 'DATA_MANIFEST.json'
 python3 tools/verify_processed_data.py --root .
 ```
 
