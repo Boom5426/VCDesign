@@ -10,6 +10,7 @@
   <img alt="Single-cell" src="https://img.shields.io/badge/scope-single--cell-7B61FF?logo=cell&logoColor=white">
   <img alt="Intervention design" src="https://img.shields.io/badge/task-intervention%20design-008C95?logo=target&logoColor=white">
   <a href="pyproject.toml"><img alt="Python 3.11" src="https://img.shields.io/badge/python-3.11-3776AB?logo=python&logoColor=white"></a>
+  <a href="https://arxiv.org/abs/2612.33392"><img alt="arXiv preprint" src="https://img.shields.io/badge/arXiv-2612.33392-B31B1B?logo=arxiv&logoColor=white"></a>
   <a href="paper/VCDesign.pdf"><img alt="Paper PDF" src="https://img.shields.io/badge/paper-PDF-B31B1B?logo=adobeacrobatreader&logoColor=white"></a>
   <a href="https://huggingface.co/datasets/Boom5426/VCDesign"><img alt="Hugging Face dataset" src="https://img.shields.io/badge/data-Hugging%20Face-FFD21E?logo=huggingface&logoColor=black"></a>
 </p>
@@ -23,7 +24,8 @@
   <a href="#how-it-works">🧭 How it works</a> ·
   <a href="https://huggingface.co/datasets/Boom5426/VCDesign">🤗 Data</a> ·
   <a href="#reproduce">🧪 Reproduce</a> ·
-  <a href="paper/VCDesign.pdf">📄 Paper</a>
+  <a href="https://arxiv.org/abs/2612.33392">📄 Paper (arXiv)</a> ·
+  <a href="paper/VCDesign.pdf">Local PDF</a>
 </p>
 
 </div>
@@ -232,6 +234,24 @@ paper/                                 manuscript PDF and LaTeX source
 
 > [!IMPORTANT]
 > GitHub contains the source, configuration, synthetic demo, and manuscript. Large processed inputs and frozen artifacts live in the companion Hugging Face release; raw H5AD matrices remain with their original public repositories.
+
+## 📖 Cite this paper
+
+**Li et al. (2026).** *VCDesign: Finite-Budget Intervention Design for Virtual Cells.* arXiv:2612.33392. [arXiv](https://arxiv.org/abs/2612.33392) · [PDF](https://arxiv.org/pdf/2612.33392)
+
+```bibtex
+@misc{li2026vcdesign,
+  title         = {VCDesign: Finite-Budget Intervention Design for Virtual Cells},
+  author        = {Li, Bo and Wang, Lin and Zhang, Bob and Li, Mengran and Tang, Zhenchao and Zhang, Chengyang and Sun, Minghao and Liu, Chengliang and Liu, Zhiyuan and Zhang, Yang},
+  year          = {2026},
+  eprint        = {2612.33392},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CE},
+  url           = {https://arxiv.org/abs/2612.33392}
+}
+```
+
+For GitHub's **Cite this repository** menu, see [CITATION.cff](CITATION.cff).
 
 ---
 
