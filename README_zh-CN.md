@@ -9,6 +9,7 @@
   <img alt="单细胞" src="https://img.shields.io/badge/scope-single--cell-7B61FF?logo=cell&logoColor=white">
   <img alt="干预设计" src="https://img.shields.io/badge/task-intervention%20design-008C95?logo=target&logoColor=white">
   <a href="pyproject.toml"><img alt="Python 3.11" src="https://img.shields.io/badge/python-3.11-3776AB?logo=python&logoColor=white"></a>
+  <a href="https://arxiv.org/abs/2612.33392"><img alt="arXiv 预印本" src="https://img.shields.io/badge/arXiv-2612.33392-B31B1B?logo=arxiv&logoColor=white"></a>
   <a href="paper/VCDesign.pdf"><img alt="论文 PDF" src="https://img.shields.io/badge/paper-PDF-B31B1B?logo=adobeacrobatreader&logoColor=white"></a>
   <a href="https://huggingface.co/datasets/Boom5426/VCDesign"><img alt="Hugging Face 数据集" src="https://img.shields.io/badge/data-Hugging%20Face-FFD21E?logo=huggingface&logoColor=black"></a>
 </p>
@@ -21,7 +22,8 @@
   <a href="#从预测到设计">🧭 工作原理</a> ·
   <a href="https://huggingface.co/datasets/Boom5426/VCDesign">🤗 数据</a> ·
   <a href="#复现实验">🧪 复现实验</a> ·
-  <a href="paper/VCDesign.pdf">📄 论文</a>
+  <a href="https://arxiv.org/abs/2612.33392">📄 论文（arXiv）</a> ·
+  <a href="paper/VCDesign.pdf">仓库 PDF</a>
 </p>
 
 </div>
@@ -186,6 +188,24 @@ paper/                                 论文 PDF 与 LaTeX 源码
 
 > [!IMPORTANT]
 > GitHub 仓库包含源码、配置、合成 demo 和论文。大型 processed inputs 与冻结产物存放在配套 Hugging Face release 中；原始 H5AD 矩阵仍保留在其原始公共数据仓库中。
+
+## 📖 引用论文
+
+**Li 等（2026）.** *VCDesign: Finite-Budget Intervention Design for Virtual Cells.* arXiv:2612.33392。[arXiv](https://arxiv.org/abs/2612.33392) · [PDF](https://arxiv.org/pdf/2612.33392)
+
+```bibtex
+@misc{li2026vcdesign,
+  title         = {VCDesign: Finite-Budget Intervention Design for Virtual Cells},
+  author        = {Li, Bo and Wang, Lin and Zhang, Bob and Li, Mengran and Tang, Zhenchao and Zhang, Chengyang and Sun, Minghao and Liu, Chengliang and Liu, Zhiyuan and Zhang, Yang},
+  year          = {2026},
+  eprint        = {2612.33392},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CE},
+  url           = {https://arxiv.org/abs/2612.33392}
+}
+```
+
+GitHub 的 **Cite this repository** 功能使用 [CITATION.cff](CITATION.cff) 中的论文引用信息。
 
 ---
 
