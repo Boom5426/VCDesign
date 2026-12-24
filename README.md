@@ -11,7 +11,6 @@
   <img alt="Intervention design" src="https://img.shields.io/badge/task-intervention%20design-008C95?logo=target&logoColor=white">
   <a href="pyproject.toml"><img alt="Python 3.11" src="https://img.shields.io/badge/python-3.11-3776AB?logo=python&logoColor=white"></a>
   <a href="https://arxiv.org/abs/2612.33392"><img alt="arXiv preprint" src="https://img.shields.io/badge/arXiv-2612.33392-B31B1B?logo=arxiv&logoColor=white"></a>
-  <a href="paper/VCDesign.pdf"><img alt="Paper PDF" src="https://img.shields.io/badge/paper-PDF-B31B1B?logo=adobeacrobatreader&logoColor=white"></a>
   <a href="https://huggingface.co/datasets/Boom5426/VCDesign"><img alt="Hugging Face dataset" src="https://img.shields.io/badge/data-Hugging%20Face-FFD21E?logo=huggingface&logoColor=black"></a>
 </p>
 
